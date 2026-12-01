@@ -46,3 +46,55 @@ At a story's close task:
    diff with the reviewer's brief, and its findings end as in "What happens to
    a finding". Otherwise the story closes without a review: the feature's
    close reviews its diff.
+
+### The feature's close
+
+At the `Close the feature` task, in this order:
+
+1. Run the full checks.
+2. A fresh context runs `/speckit-converge`.
+3. Read what converge appended and sort it. A task that closes a gap between
+   the code and the spec is built, tests first as inside a story. A task that
+   would decide behaviour the spec never decided is not built: it goes on the
+   owner's list, because converge may not decide what the owner did not. Then
+   run the full checks again.
+4. A fresh context reviews the whole diff, once, with the reviewer's brief.
+5. Its findings end as in "What happens to a finding".
+6. After the last change to the code, run the full checks and, if the
+   project has a mutation check, run it on the feature's code. This run is the
+   one the pull request stands on.
+
+Converge and the whole-diff review each run once. Neither is repeated after
+the fixes.
+
+### What happens to a finding
+
+- **Above LOW**: fix it. Each fix then gets a scoped check in a fresh
+  context, given the finding and the fix's diff, which answers two questions
+  only: is the finding closed, and did the fix break what it touched.
+  - Closed and nothing broken: done.
+  - Not closed, or the fix broke something it touched: fix that, once, and
+    the scoped check runs again. What it still reports goes on the owner's
+    list.
+  - The scoped check raises nothing else: what it notices outside the finding
+    and the fix is not reported.
+- **LOW**: on the owner's list.
+
+The owner's list also holds what a second scoped check left open and the
+undecided tasks from converge. Report it at the end; the owner fixes, defers
+or dismisses each item, and a fix the owner picks gets the same scoped check.
+
+There is no further full review. A fresh reviewer asked to find problems
+finds some every time, so a loop that waits for a clean pass does not end.
+
+### The reviewer's brief
+
+Give the reviewer the diff, the spec, the plan and `tasks.md`, and not the
+conversation that produced them. The reviewer:
+
+- judges correctness and whether the diff does what the spec says; style
+  belongs to the formatter and the linter;
+- reports every test that was deleted, skipped or made weaker, each as a
+  finding of its own;
+- gives each finding a severity, and the input or state that makes it fail;
+- edits nothing.
