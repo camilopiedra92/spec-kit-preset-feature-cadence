@@ -42,6 +42,10 @@ new core passage is named, so `tests/anchors.tsv` is unchanged.
   rule, not how a case is made to pass.
 - **Terms**, "Fresh context": the brief goes to a story's review, the
   whole-diff review and the combined-diff review; the scoped check goes.
+  **Terms** gains "Setup": the install command the agent context file names,
+  as it names the checks; none when it names none.
+- **Inside a story** and converge's sorting: a found case and a gap task are
+  pairs (the row "A case found while building…" of research R8).
 - **Sorting converge's tasks**: "is built, tests first" becomes "is built as a
   test task and its implementation task".
 - **A story's close**, step 3: a `with review` close's findings end as in "What

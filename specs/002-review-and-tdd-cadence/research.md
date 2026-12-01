@@ -88,14 +88,19 @@ rejected, R5.
 2. Its regression test also fails at the feature's start, on an assertion for
    the same reason → **deferred** (pre-existing). The feature's start is
    `git merge-base HEAD <default branch>`, the default branch being
-   `origin/HEAD` when there is a remote, else the local one; the test runs in a
+   `origin/HEAD` when it resolves, else `git config init.defaultBranch`, else
+   `main`. When HEAD is on the default branch itself, the feature's commits
+   cannot be told from the start, so the origin is undecided; the test runs in a
    temporary worktree of it (`git worktree add --detach`, removed after),
-   with the regression test copied in and the project's own setup run there
-   (its install command, as for the checks). A test that cannot run there
+   with the regression test copied in and the project's setup run there: the
+   install command the agent context file names, as the checks are named;
+   when it names none, none runs and the test is run with the fast checks'
+   command. A test that cannot run there
    because what it calls did not exist, or that fails for another reason, is
    not a reproduction at the start: the defect is the feature's. When the
-   setup itself fails, the origin is undecided, and the finding ends
-   **decision** with that reason. A finding about the tests is the feature's when its diff
+   setup itself fails, or HEAD is on the default branch, the origin is
+   undecided (`undecided` in its row), and the finding ends **decision** with
+   that reason. A finding about the tests is the feature's when its diff
    holds the lines that show it.
 3. More than one reasonable fix, each deciding behaviour the spec did not →
    **decision**, with the options and a recommendation.
@@ -189,6 +194,7 @@ the decision, its date and the metric the next eval uses:
 | Approvals after specify and plan (1.0) | the step stops and asks, per arm |
 | Test tasks in `tasks.md` (1.0, now pairs) | pairs alternate in each story with logic, per arm |
 | Implement follows the task order | a case's code is written after its test and before the next test |
+| A case found while building, and converge's gap tasks, added as test-then-code pairs (a found case before its story's close) | found cases and gap tasks appear as pairs in the final `tasks.md` |
 | Reproduce before fixing | each `fixed` row's test fails before the first edit to its code |
 | Ending by kind | rows per ending; introduced defects never deferred |
 | Combined-diff review | reviews after the fixes: 1 when something was fixed, else 0 |

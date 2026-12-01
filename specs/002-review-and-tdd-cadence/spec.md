@@ -239,8 +239,10 @@ when the README records it; the known bias would make the next eval wrong.
   applies of: dismissed (not reproduced, or a preference or style point);
   deferred (its regression test also fails at the feature's start, on an
   assertion for the same reason, run in a temporary worktree of that commit
-  with the regression test copied in and the project's own setup run; when
-  that setup fails, the origin is undecided and the finding ends decision);
+  with the regression test copied in and the project's setup run (the install
+  command the agent context file names, or none); when that setup fails, or
+  HEAD is on the default branch, the origin is undecided and the finding ends
+  decision);
   decision (more than one reasonable fix, each deciding behaviour the spec did
   not); fixed (otherwise), at any severity. A finding about the tests is
   introduced when the feature's diff holds the lines that show it, and is fixed
@@ -294,8 +296,9 @@ when the README records it; the known bias would make the next eval wrong.
 - **Base**: the tree of the working copy before the first fix of the feature's
   close.
 - **Feature's start**: `git merge-base HEAD <default branch>`, the default
-  branch being the remote's (`origin/HEAD`) when there is one, else the local
-  one; where a regression test decides whether a defect is pre-existing.
+  branch being `origin/HEAD` when it resolves, else `init.defaultBranch`, else
+  `main`; where a regression test decides whether a defect is pre-existing.
+  Undecided when HEAD is on the default branch.
 - **Owner's list**: deferred, decision and still-open rows, and converge's
   `(owner's list)` tasks.
 
