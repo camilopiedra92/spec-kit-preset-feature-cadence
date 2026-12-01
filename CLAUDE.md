@@ -15,6 +15,11 @@ travels with each project that installs it.
   headless Claude Code sessions. It spends the weekly usage limit: ask the
   owner first. `tests/score.sh eval-runs/<date>` scores it.
 
+## Decisions
+
+`docs/decisions/` holds the decisions later features would otherwise reopen.
+Read the matching one before proposing anything in its area.
+
 ## Invariants
 
 @.specify/memory/constitution.md
