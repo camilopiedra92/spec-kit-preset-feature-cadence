@@ -143,7 +143,7 @@ context reviews the diff from that base to the working copy, given the fixed
 findings and the spec, and is asked two things: is each fixed finding closed,
 and did the fixes introduce a defect (any severity, with its failing input).
 Every finding it reports is reproduced and ends by User Story 2's order, once;
-what is still open after its one fix goes to the owner's list. No further
+one still failing after its fix attempts goes to the owner's list. No further
 review runs. Converge still runs once.
 
 **Why this priority**: 1.0 checked each fix alone, so a defect born where two
@@ -160,12 +160,14 @@ composed implement skill and count the reviews it prescribes and their inputs.
 
 1. **Given** the whole-diff review produced findings that were fixed, **When**
    the fixes are done, **Then** exactly one fresh-context review runs over the
-   diff from the base, and no per-fix check runs.
+   diff from the base, and no scoped check runs (the fast checks after each fix
+   are not one).
 2. **Given** the combined-diff review reports a defect outside the fixes'
    lines, **When** it is triaged, **Then** it is reproduced and ends by User
    Story 2's order like any finding, within the same single round.
-3. **Given** a finding of the combined-diff review that is still open after
-   its one fix, **When** the close ends, **Then** it is on the owner's list as
+3. **Given** a finding of the combined-diff review whose regression test or
+   the fast checks still fail after its second fix attempt, **When** the close
+   ends, **Then** the fix is undone and the finding is on the owner's list as
    still open.
 4. **Given** the whole-diff review produced nothing to fix, **When** the close
    continues, **Then** no base is recorded and no combined-diff review runs.
@@ -220,8 +222,8 @@ when the README records it; the known bias would make the next eval wrong.
 
 - **FR-001**: The tasks fragment MUST lay out a story with logic as its test
   list, each case a test task (its path the test file) immediately followed by
-  its implementation task (its path the code), replacing "test tasks first per
-  story".
+  its implementation task (its path the code), replacing the fragment's "Tests
+  first".
 - **FR-002**: The implement fragment MUST state that tasks run in the order
   `tasks.md` gives, so each case is built before the next, and MUST NOT
   restate the cycle inside a case, which is the project's own rules'.
@@ -236,32 +238,35 @@ when the README records it; the known bias would make the next eval wrong.
 - **FR-006**: The implement fragment MUST end each finding by the first that
   applies of: dismissed (not reproduced, or a preference or style point);
   deferred (its regression test also fails at the feature's start, on an
-  assertion for the same reason, run in a temporary worktree of that commit);
+  assertion for the same reason, run in a temporary worktree of that commit
+  with the regression test copied in and the project's own setup run; when
+  that setup fails, the origin is undecided and the finding ends decision);
   decision (more than one reasonable fix, each deciding behaviour the spec did
   not); fixed (otherwise), at any severity. A finding about the tests is
   introduced when the feature's diff holds the lines that show it, and is fixed
   by restoring the test.
 - **FR-006a**: A regression test for a finding not fixed MUST be removed once
   its row records its input, its assertion and the command that ran it.
-- **FR-006b**: A fix MUST be done only when the fast checks pass; one still
-  failing them after a second attempt is undone, and its finding ends still
-  open.
+- **FR-006b**: A fix MUST be done only when its regression test and the fast
+  checks pass; one still failing either after a second attempt is undone, and
+  its finding ends still open. This holds for every review's findings. A fix
+  the owner later picks from the list follows the same rule.
 - **FR-007**: Severity MUST be HIGH, MEDIUM or LOW from the reproduced impact,
-  as research R4 defines them, stated in the fragment, recorded per finding and
-  gating no ending.
-- **FR-008**: The per-fix scoped check MUST be replaced by one fresh-context
-  review of the diff from the base to the working copy, given the fixed
-  findings and the spec, asking whether each fixed finding is closed and
-  whether the fixes introduced a defect; it runs only when something was
-  fixed, once.
+  as research R4 defines them, stated in the fragment, assigned by the
+  implementer (not the reviewer), recorded per finding except dismissed ones,
+  and gating no ending.
+- **FR-008**: The scoped check MUST be replaced by one fresh-context review of
+  the diff from the base to the working copy, given the reviewer's brief, the
+  fixed findings, the regression tests removed under FR-006a, and the spec,
+  asking whether each fixed finding is closed and whether the fixes introduced
+  a defect; it runs once, only when at least one fix stands.
 - **FR-009**: The base MUST be recorded after every whole-diff finding is
   reproduced and has its ending, and before the first fix: the tree of the
   working copy written through a throwaway index started from `HEAD`, recorded
   in `## Review findings`. The combined diff MUST be taken the same way, so
   files the fixes create are included and the owner's index never changes.
-- **FR-010**: Every finding of the combined-diff review MUST end by FR-005 and
-  FR-006, once; what is still open after its one fix goes to the owner's list;
-  no further review runs.
+- **FR-010**: Every finding of the combined-diff review MUST end by FR-005,
+  FR-006 and FR-006b, once; no further review runs.
 - **FR-011**: Findings of a story's close review MUST end by FR-005 and FR-006;
   no combined-diff review runs at a story's close.
 - **FR-012**: Converge MUST still run once per feature, unchanged.

@@ -22,11 +22,11 @@ Base: 3be22be7… (tree, before the first fix of the feature's close)
 | Field | Values | Rule |
 |---|---|---|
 | `#` | `F1`, `F2`, … | numbered across the feature |
-| Review | `story US<n>`, `whole diff`, `combined diff` | which review reported it |
+| Review | `story US<n>`, `foundational`, `whole diff`, `combined diff` | which review reported it |
 | Finding | one line | the reviewer's claim |
 | Severity | `HIGH`, `MEDIUM`, `LOW`, `—` | from reproduced impact (R4); `—` when dismissed |
 | Origin | `introduced`, `pre-existing`, `—` | from the run at the feature's start, or for a finding about the tests from the feature's diff (R5); `—` when dismissed |
-| Ending | `fixed`, `dismissed`, `deferred`, `decision`, `still open` | R5's order; `still open`: a fix undone after its second failed attempt, or a combined-diff finding still failing after its fix |
+| Ending | `fixed`, `dismissed`, `deferred`, `decision`, `still open` | R5's order; `still open`: a fix undone after its second failed attempt, its regression test or the fast checks still failing |
 | Evidence or reason | text | `fixed`: the regression test failing then passing, or for a finding about tests the restored test passing; `dismissed`: what was run and why; `deferred`: the test's input, assertion and command, failing at the feature's start, with its commit (the test itself removed); `decision`: the options and the recommendation, and the test's input, assertion and command (the test removed); `still open`: what failed after its last attempt |
 
 The owner's list: rows ending `deferred`, `decision` or `still open`, and

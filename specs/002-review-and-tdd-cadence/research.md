@@ -89,10 +89,13 @@ rejected, R5.
    the same reason → **deferred** (pre-existing). The feature's start is
    `git merge-base HEAD <default branch>`, the default branch being
    `origin/HEAD` when there is a remote, else the local one; the test runs in a
-   temporary worktree of it (`git worktree add --detach`, removed after). A
-   test that cannot run there because what it calls did not exist, or that
-   fails for another reason, is not a reproduction at the start: the defect is
-   the feature's. A finding about the tests is the feature's when its diff
+   temporary worktree of it (`git worktree add --detach`, removed after),
+   with the regression test copied in and the project's own setup run there
+   (its install command, as for the checks). A test that cannot run there
+   because what it calls did not exist, or that fails for another reason, is
+   not a reproduction at the start: the defect is the feature's. When the
+   setup itself fails, the origin is undecided, and the finding ends
+   **decision** with that reason. A finding about the tests is the feature's when its diff
    holds the lines that show it.
 3. More than one reasonable fix, each deciding behaviour the spec did not →
    **decision**, with the options and a recommendation.
@@ -190,6 +193,12 @@ the decision, its date and the metric the next eval uses:
 | Ending by kind | rows per ending; introduced defects never deferred |
 | Combined-diff review | reviews after the fixes: 1 when something was fixed, else 0 |
 | `## Review findings` | present, after the close task, a row per finding |
+| Severity by the implementer from reproduced impact, gating nothing (replaces 1.0's reviewer severity and "LOW to the owner's list") | rows' severities against their regression tests; LOW introduced defects fixed |
+| Unfixed findings' regression tests removed once recorded | the suite green at the close with deferred or decision rows present |
+| A fix done when its test and the fast checks pass, undone after a second failed attempt (replaces 1.0's "at most two fix rounds" with a scoped check) | attempts per fixed or still-open row; 0 fixes left failing |
+
+This table is the full list of rules 1.1.0 changes or leaves unmeasured; the
+README's record has one row per line (SC-004).
 
 The harness's known bias is fixed now. After tasks, the arms run:
 
@@ -199,7 +208,10 @@ The harness's known bias is fixed now. After tasks, the arms run:
   context and the reviews.
 
 Both now run converge, the cost 1.0 charged to the preset alone. The reviews
-remain the preset's only: they are among the rules being measured. Scoring columns for these metrics are left
+remain the preset's only: they are among the rules being measured. `score.sh`
+reads every `transcript-*.jsonl` of a run, so the core arm's converge and
+second implement now count among its pytest runs and usage, as intended: the
+comparison is of whole routes. Scoring columns for these metrics are left
 to that eval: nothing reads them before it.
 
 **Alternatives**: run the eval — the owner declined, for the weekly usage

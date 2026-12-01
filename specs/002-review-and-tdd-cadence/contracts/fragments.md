@@ -4,6 +4,19 @@ Only the tasks and implement fragments change; specify, plan and converge keep
 1.0.2's text. Every fragment keeps its form (001 R5) and anchors (001 R4); no
 new core passage is named, so `tests/anchors.tsv` is unchanged.
 
+## Manifest descriptions (`preset.yml`)
+
+- `preset.description`: "What runs when in a Spec Kit feature: the owner's
+  approval of spec and plan, a test task then its code per case, checks per
+  task, story and feature, findings reproduced and ended by kind, and one
+  review of the combined fixes at the close"
+- `speckit.tasks`: "A story's cases as test-then-code pairs; a close task per
+  story, with or without review, one for the feature, and the Review findings
+  section after it"
+- `speckit.implement`: "Tasks in order, the tests a task touches, fast checks
+  per story, findings reproduced and ended by kind, one combined-diff review,
+  and the feature's close"
+
 ## speckit.tasks
 
 - **Replaces** "Tests first": a story with logic is laid out as its test list,
@@ -12,7 +25,9 @@ new core passage is named, so `tests/anchors.tsv` is unchanged.
   core's "Tests are OPTIONAL" for such a story; a wiring-only story, getters,
   wrappers and one-line delegations get none.
 - **Adds**: right after `Close the feature`, an empty `## Review findings`
-  section with the table header of data-model.md (R7).
+  section with exactly this header row and separator (R7):
+  `| # | Review | Finding | Severity | Origin | Ending | Evidence or reason |`
+  and `|---|---|---|---|---|---|---|`.
 - **Keeps**: close tasks per story with or without review, the foundational
   phase's close, the feature's close, a close task naming no file, and what a
   close runs being implement's.
@@ -22,7 +37,13 @@ new core passage is named, so `tests/anchors.tsv` is unchanged.
 - **Inside a story** gains: tasks run in `tasks.md`'s order, so each case is
   built before the next; a case found while building is added as a pair at the
   end of its story, before its close task (R2). The cycle within a case is the
-  project's own rules' and is not restated (R1).
+  project's own rules' and is not restated (R1). "After each refactoring step,
+  run only the tests it touches" stays: it says which tests run, the preset's
+  rule, not how a case is made to pass.
+- **Terms**, "Fresh context": the brief goes to a story's review, the
+  whole-diff review and the combined-diff review; the scoped check goes.
+- **Sorting converge's tasks**: "is built, tests first" becomes "is built as a
+  test task and its implementation task".
 - **A story's close**, step 3: a `with review` close's findings end as in "What
   happens to a finding"; no combined-diff review runs there.
 - **The feature's close**, after converge and the whole-diff review: reproduce
@@ -35,11 +56,16 @@ new core passage is named, so `tests/anchors.tsv` is unchanged.
   reproduced impact, defined, gating nothing (R4); a fix is done when the fast
   checks pass, undone after a second failed attempt (still open); a regression
   test for a finding not fixed removed once its row records it; each finding a
-  row of `## Review findings` (data-model.md); the owner's list as defined
-  there. The scoped check and "above LOW / LOW" go.
-- **The reviewer's brief** keeps its rules and gains, for the combined-diff
-  review: the diff from the base, the fixed findings and the spec, and only
-  R6's two questions.
+  row of `## Review findings` with data-model.md's fields and their allowed
+  values; the owner's list as defined there, reported with the section at the
+  close; a fix the owner later picks follows the same attempts rule. The scoped
+  check and "above LOW / LOW" go.
+- **The reviewer's brief**: the reviewer no longer assigns severity; it gives
+  each finding the input or state that makes it fail, and the implementer
+  rates it (R4). The combined-diff review gets the whole brief plus the diff
+  from the base, the fixed findings, the regression tests removed under the
+  unfixed-findings rule (not to be reported as deleted tests), and R6's two
+  questions.
 - **Keeps**: the terms, the fast and full checks and when each runs, converge
   in a fresh context, the sorting of converge's tasks, "a fresh reviewer asked
   to find problems finds some every time".
