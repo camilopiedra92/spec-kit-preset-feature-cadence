@@ -47,7 +47,7 @@ the others.
 A rule added to a fragment, or one whose meaning changes, MUST ship with its
 evidence, and `README.md` records which. A rule that the shape of a file the
 cadence writes, or the git history, can show MUST have a command that checks
-it, and that command MUST fail on what core alone writes. A rule only an
+it, and that command MUST fail on the shape core alone writes. A rule only an
 agent's behaviour can show MUST ship with an eval run that shows its effect
 against core alone, or with the owner's recorded decision to release it
 unmeasured: the README then names the rule, why its effect is unknown, the

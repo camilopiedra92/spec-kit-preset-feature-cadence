@@ -348,8 +348,9 @@ building it alone leaves the project's full checks green.
 A project that installs the preset reads, in each composed command and in
 the tasks template, one statement of each rule. The passages the fragments
 countermand today — tests optional, a story's tests all first, the order
-models then services, the parallel examples, the validation of coverage —
-are no longer in the composed text. The default for which code deserves a
+models then services, the parallel markers and examples inside a story — are
+no longer in the composed text. Core text that stays is written to, not
+against. The default for which code deserves a
 test is stated once.
 
 **Why this priority**: an instruction followed by its own contradiction
@@ -395,7 +396,7 @@ its metric.
 1. **Given** the release, **When** the README's record is read, **Then**
    every rule this version adds or changes has a row.
 2. **Given** a rule a command checks, **When** its row is read, **Then** it
-   names the command and the scenario that saw it fail.
+   names the command and the test case that was seen to fail.
 
 ---
 
@@ -422,6 +423,9 @@ its metric.
 - **EC-008**: a test task that names no file: the commands cannot tell which
   file is its test; the cadence command names the line and fails, and the
   other commands skip that task rather than fail it a second time.
+- **EC-009**: an amendment the owner rejects: the spec keeps its text, the
+  rejected amendment stays recorded as rejected, and the case goes to the
+  owner's list.
 - **EC-010**: the preset installed without the extension: a fragment that
   needs a command's output finds the script missing, says the extension is
   not installed, and stops; it does not go on without the output.
@@ -434,9 +438,6 @@ its metric.
   a shallow clone: they fail with the unreadable status and say why.
 - **EC-014**: an id defined twice in the spec: the coverage command names it
   and fails.
-- **EC-009**: an amendment the owner rejects: the spec keeps its text, the
-  rejected amendment stays recorded as rejected, and the case goes to the
-  owner's list.
 
 ## Requirements *(mandatory)*
 
@@ -459,8 +460,11 @@ its metric.
   command that reads `tasks.md` MUST do the same.
 - **FR-004**: The implement fragment MUST have each test task and each
   implementation task committed on its own, the test's first, each commit
-  holding only that task's paths and its message starting with the task's
-  id, and each close committed the same way.
+  holding only that task's paths and its checkbox in `tasks.md`, and its
+  message starting with the task's id; each close, and its refactor step,
+  committed under the close task's id; a finding's fix under the finding's
+  number (`F<n>: `); a wrong test corrected as its own step under its test
+  task's id, the reason in the subject.
 - **FR-005**: The implement fragment MUST define a story's diff and the
   feature's diff as commit ranges, and hand each review its range.
 - **FR-006**: The preset MUST provide a command that lists, over a commit
@@ -475,7 +479,9 @@ its metric.
   acceptance scenarios, its edge cases and each functional requirement no
   scenario exercises; MUST give a wiring-only story one test through its
   outermost interface; and MUST have each test task name every id its test
-  exercises. A story is wiring-only when, by the project's rule for which
+  exercises. A requirement no scenario exercises goes to the story it
+  serves, or to the foundational phase when it serves none. A story is
+  wiring-only when, by the project's rule for which
   code deserves a test, none of its code has logic of its own, and it is
   reached through an interface a test can call.
 - **FR-009**: An id left without a test MUST be recorded in `tasks.md` as not
@@ -517,7 +523,7 @@ its metric.
   it against fixtures and has been seen to fail with the behaviour broken by
   hand.
 - **FR-021**: The README MUST record each rule added or changed: the command
-  that checks it, or that it ships unmeasured on the owner's decision of
+  that checks it with the test case seen to fail, or that it ships unmeasured on the owner's decision of
   2026-12-01, with the next eval's metric.
 - **FR-022**: Which tests run after a step, how a red is judged and which
   code deserves a test MUST stay the installing project's rules

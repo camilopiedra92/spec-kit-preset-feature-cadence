@@ -36,6 +36,10 @@ follows the markers is the task's text.
 | Owner's-list task | contains `(owner's list)` | |
 | Other task | anything else | `- [ ] T019 [US1] Wire check-tasks.sh into extension.yml` |
 
+A task has one kind, the first that applies of: owner's-list, close, test,
+implementation, other. So a test task directly after a test task is a test
+task, and the one before it breaks `pair`.
+
 `<path>` is what follows the last ` in ` of the line, a path with no spaces.
 `<id>` is `US<n>-AS<m>`, `EC-<nnn>` or `FR-<nnn>`. A test task names every id
 its test exercises: its case, and each requirement that case exercises.
@@ -56,7 +60,7 @@ Each violation prints `<file>:<line>: <rule>: <detail>`.
 | Rule | Violation | Line reported |
 |---|---|---|
 | `test-task` | A test task that is not well formed: no id, an id of no known form, or no path. | the task |
-| `pair` | The task directly after a test task is not well formed as its implementation task, or names another `T<nnn>`; a test task is the last task of its phase; a task well formed as `Pass T<nnn> in <path>` that does not directly follow test task `T<nnn>`, in any phase. | the offending task |
+| `pair` | The task directly after a test task is not well formed as its implementation task, or names another `T<nnn>`; a test task is the last task of its phase; a task well formed as `Pass T<nnn> in <path>` that does not directly follow test task `T<nnn>`, in any phase. | the task after the test task; the test task when it is the last; the stray `Pass` task |
 | `order` | In a phase laid out as pairs, an other task before the phase's last pair. | the task |
 | `parallel` | `[P]` on any task of a phase laid out as pairs. | the task |
 | `close` | A story phase or the foundational phase whose last task is not a close task; no task starting `Close the feature`. | the phase's heading; line 1 for the feature |

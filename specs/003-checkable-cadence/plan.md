@@ -66,7 +66,8 @@ branch carries and the first pull request merges.
   `extension.yml` joins the versions that move with the pin. Pass.
 - **III. Cheapest evidence**: every rule a file's shape or the history can
   show gets a command (the table "Evidence per rule"); each command's test
-  includes a core-written fixture it must fail on. The rest (amendments, the
+  includes a fixture with the shape core alone writes, under this layout's
+  declaration, which it must fail. The rest (amendments, the
   refactor step, the converge/review split, per-story delivery) ships on the
   owner's recorded decision of 2026-12-01, each with its metric, in the
   README (US10). Pass.

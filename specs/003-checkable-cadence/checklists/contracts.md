@@ -1,6 +1,6 @@
 # Contracts Checklist: A checkable cadence, and tighter practices inside it
 
-**Purpose**: Requirement quality of the contract the three commands and the `tasks.md` layout expose to an installing project's checks, for the reviewer before `/speckit-tasks`
+**Purpose**: Requirement quality of the contract the four commands and the `tasks.md` layout expose to an installing project's checks, for the reviewer before `/speckit-tasks`
 **Created**: 2026-12-01
 **Feature**: [spec.md](../spec.md)
 
@@ -21,19 +21,19 @@
 - [x] CHK008 - Is "a story laid out as pairs" defined by something a command can read? [Clarity, Spec §FR-002]
 - [x] CHK009 - Is "immediately followed" defined with respect to blank lines, prose lines and sub-bullets between two tasks? [Clarity, Spec §US1-AS2]
 - [x] CHK010 - Is the path of a test task defined unambiguously when the description itself contains " in "? [Clarity, contracts/tasks-layout.md]
-- [ ] CHK011 - Is "introduced" defined for a test file that exists before the range begins? [Clarity, Spec §FR-006]
+- [ ] CHK011 - Is the listing rule defined for a test file that exists before the range begins? [Clarity, Spec §FR-006]
 - [x] CHK012 - Is where an id is defined in `spec.md` specified so that a mention of the id elsewhere in the spec is not read as a definition? [Clarity, research R5]
 - [ ] CHK013 - Is "a wiring-only story" defined so that two people classify the same story the same way? [Clarity, Spec §FR-008]
 - [ ] CHK014 - Is the feature's range defined for a repository whose default branch is not `main`, or that has no remote? [Clarity, research R6]
 
 ## Requirement Consistency
 
-- [x] CHK015 - Do the exit statuses in the commands contract agree with FR-001 and US1-AS9 for all three commands? [Consistency, Spec §FR-001]
+- [x] CHK015 - Do the exit statuses in the commands contract agree with FR-001 and US1-AS9 for all four commands? [Consistency, Spec §FR-001]
 - [ ] CHK016 - Is EC-008 (a test task naming no file) consistent between the spec, which gives it to the cadence command, and the commands that depend on that path? [Consistency, Spec §EC-008]
 - [x] CHK017 - Does the spec's rule that the listing command reports rather than fails agree with the commands contract and research R6? [Consistency, Spec §US2-AS4]
 - [x] CHK018 - Are the id forms identical in the spec's clarifications, FR-007, the layout contract and research R5? [Consistency]
 - [ ] CHK019 - Does the close rule in the layout contract agree with FR-002 on which phases need a close task, convergence phases included? [Consistency, Spec §EC-005]
-- [ ] CHK020 - Is the US3-AS3 rule (a wiring story's test names its first acceptance scenario) consistent with coverage asking a test or a not-tested record for every id? [Consistency, Spec §US3-AS3, §FR-010]
+- [ ] CHK020 - Is the US3-AS3 rule (a wiring story's one test names the ids it exercises) consistent with coverage asking a test or a not-tested record for every id? [Consistency, Spec §US3-AS3, §FR-010]
 
 ## Acceptance Criteria Quality
 

@@ -70,11 +70,20 @@ One manifest entry per (name, type) is all the CLI accepts
 | `speckit.implement` | `append` | With `[P]` absent from a story laid out as pairs (checked by `check-tasks.sh`), core's "parallel tasks [P] can run together" holds as written; the fragment stops overriding it. |
 | `speckit.specify`, `speckit.plan`, `speckit.converge` | `append` | They add; nothing above them is contradicted. |
 
-Two sentences stay in `speckit.tasks`' Outline, which no second entry can
-reach: "tests (if requested)" and "Create parallel execution examples per
-user story". Neither is contradicted: the cadence is what requests the tests,
-and stories may still run in parallel with each other. Both are listed in
-`tests/anchors.tsv` so a change to them is noticed.
+Where each countermanded passage goes: "Tests are OPTIONAL", the `[P]`
+examples inside a story, "If tests requested … contract test task [P]" and
+"Tests (if requested) → Models → Services" leave with the replaced section
+of `speckit.tasks`; "Tests for User Story n (OPTIONAL)", "Within Each User
+Story" and "Parallel Example: User Story 1" leave with core's template.
+
+Three core sentences stay and are written to, not against. In
+`speckit.tasks`' Outline, which no second entry can reach: "tests (if
+requested)", true because the cadence is what requests them, and "Create
+parallel execution examples per user story", which the owned template
+answers with which stories can be built in parallel with each other. In
+`speckit.implement`: "Validate that tests pass and coverage meets
+requirements", which the feature's close does. All three are `passage` rows
+of `tests/anchors.tsv`, so a change to them is noticed.
 
 **Alternative**: replacing `outline` too, by forking the command whole:
 rejected by principle I, and it would stop upstream's changes to the
@@ -113,7 +122,10 @@ specify fragment adds the scenario form. `coverage.sh` reads definitions from
 
 ## R6. Commits and ranges
 
-A task's commit subject starts `T<nnn>: `. The feature's base is `git
+A task's commit subject starts `T<nnn>: `, and the commit holds the task's
+paths and its checkbox in `tasks.md`. A close task's refactor step and the
+close itself are commits with the close task's id; a finding's fix is
+`F<n>: `, the finding's number. The feature's base is `git
 merge-base HEAD <default branch>`, the default branch found as the implement
 fragment already finds it and keeps finding it: `origin/HEAD` when it
 resolves; else the local branch `git config init.defaultBranch` names; else
@@ -154,13 +166,14 @@ Six pull requests in order, each green on its own, the tag only after the
 last: (1) the two-primitive layout, the constitution at 2.0.0 and the checks
 it names (`compose.sh`, `anchors.tsv`, `check.sh` discovering
 `tests/*-test.sh`); (2) `check-tasks.sh`, the tasks fragment and the owned
-template (US1, US4, US9); (3) commits, ranges and `changed-tests.sh` (US2);
+template (US1, US4, US9); (3) commits, ranges, `check-commits.sh` and
+`changed-tests.sh` (US2);
 (4) ids, `coverage.sh` and the converge/review split (US3, US5); (5)
 amendments, the refactor step and per-story delivery (US6, US7, US8); (6)
 the README's record and the release (US10).
 
 **Alternative**: one pull request, as the installed 1.2.0 cadence would have
-it. Rejected by the finding this feature answers: a 22-requirement diff is
+it. Rejected by the finding this feature answers: a 23-requirement diff is
 not reviewable in one sitting.
 
 ## R9. The eval harness
