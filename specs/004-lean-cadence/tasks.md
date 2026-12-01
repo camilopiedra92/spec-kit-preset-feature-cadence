@@ -43,7 +43,7 @@ inside a story, close tasks.
 [contracts/fragments.md § speckit.tasks](contracts/fragments.md); `tests/check.sh` green.
 
 - [X] T004 [US1] Rewrite commands/speckit.tasks.md to the contract's § speckit.tasks rows, ≤ 35 lines, and set the `speckit.tasks` rows of tests/anchors.tsv to the passages it refers to; covers US1-AS1–AS5, FR-001–FR-003, EC-002
-- [ ] T005 [US1] Close US1 with review
+- [X] T005 [US1] Close US1 with review
 
 **Checkpoint**: tasks come out as slices.
 
