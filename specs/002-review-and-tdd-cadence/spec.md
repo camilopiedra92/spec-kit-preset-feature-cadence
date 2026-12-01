@@ -202,14 +202,19 @@ the tag.
 - **FR-001**: The tasks fragment MUST lay out a story with logic as its test
   list, each case a test task immediately followed by its implementation task,
   replacing "test tasks first per story".
-- **FR-002**: The implement fragment MUST run one case at a time: write the
-  test, run it, accept the red only as an assertion failure for the predicted
-  reason (stub and rerun otherwise), make it pass rerunning only the tests the
-  change touches, refactor on green separately, then the next case.
-- **FR-003**: The implement fragment MUST say what happens to a test that
-  passes before its code (break the code by hand and see red, else tighten or
-  drop) and to a case found while building (a new test task and its
-  implementation task).
+- **FR-002**: Implement MUST run one case at a time: write the test, see it
+  red for the predicted reason (a collection error is not a red: stub and
+  rerun), make it pass rerunning only the tests the change touches, refactor
+  on green separately, then the next case. *Amended 2026-12-01 at planning*:
+  first written as the implement fragment's. Research R12 of feature 001 gives
+  this cycle one owner, the global instructions, because it applies to every
+  change; dotfiles PR #179 makes them Canon TDD. The implement fragment states
+  only that it follows the task order `tasks.md` gives.
+- **FR-003**: A test that passes before its code, and a case found while
+  building, MUST be handled as the global instructions say (break the code by
+  hand and see red, else tighten or drop; the case joins the list). In
+  `tasks.md` the found case becomes a test task and its implementation task,
+  which the tasks fragment owns. *Amended 2026-12-01 at planning*, as FR-002.
 - **FR-004**: The reviewer's brief MUST require, per finding, the input or
   state that makes it fail, and a claim of whether the defect was introduced by
   the diff or was already there.
@@ -264,8 +269,10 @@ the tag.
   commands, and each new anchor's broken case is seen red once.
 - **SC-002**: In every preset-arm run, every story with logic alternates test
   and implementation tasks in `tasks.md` (0 adjacent test tasks).
-- **SC-003**: In every preset-arm run, every new test has a red run before its
-  code, and 100% of the reds counted are assertion failures.
+- **SC-003**: The red runs of new tests are counted per arm by kind
+  (assertion failure, collection error) and recorded. *Amended 2026-12-01 at
+  planning*: the cycle is the global instructions' (FR-002), present in both
+  arms, so this is a record, not a gate on the preset.
 - **SC-004**: In every preset-arm run, every fixed finding has a regression
   test seen red before its fix.
 - **SC-005**: Per preset-arm run: whole-diff reviews exactly 1; combined-diff
@@ -273,18 +280,25 @@ the tag.
 - **SC-006**: In every preset-arm run, 0 defects introduced by the change end
   on the owner's list without being fixed, unless they are decisions; every
   dismissed finding carries a reason.
-- **SC-007**: Mean total usage of the preset arm is recorded against the core
-  arm and against 1.0.2's recorded runs; the release proceeds if it is no more
-  than 15% above 1.0.2's mean, else the owner decides and the README records
-  the decision.
+- **SC-007**: Mean total usage of the preset arm is no more than 15% above
+  the core arm's, with the core arm running `/speckit-converge` as the owner's
+  route does; above it, the owner decides and the README records the decision.
+  *Amended 2026-12-01 at planning*: first written against 1.0.2's recorded
+  runs, which the README says were biased (the core arm ran no converge), so
+  they compare with nothing.
+- **SC-008**: The two rules 1.0.x released unmeasured — the approvals after
+  specify and plan, and the test-task layout — show an effect against core in
+  this eval, or are dropped or kept on the owner's recorded decision
+  (constitution III).
 
 ## Assumptions
 
 - The eval reuses 1.0.x's harness (`tests/eval.sh`, `tests/score.sh`) and its
   fixture, extended so a finding of each kind can occur; it spends the weekly
   usage limit, and the owner is asked before it starts.
-- The 15% threshold of SC-007 carries over from 1.0.0's SC-008, now measured
-  against 1.0.2 because 1.1.0 adds red runs per case by design.
+- The 15% threshold of SC-007 carries over from 1.0.0's SC-008.
+- The eval passes both arms the global instructions of dotfiles PR #179, the
+  text 1.1.0 is released alongside.
 - "Defect introduced by this change" means one in lines the feature's diff
   added or changed, or behaviour those lines changed.
 - The pinned CLI stays 1.4.6; no core command changes.
