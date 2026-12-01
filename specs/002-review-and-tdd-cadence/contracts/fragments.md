@@ -1,8 +1,12 @@
 # Contract: what changes in the fragments for 1.1.0
 
 Only the tasks and implement fragments change; specify, plan and converge keep
-1.0.2's text. Every fragment keeps its form (001 R5) and anchors (001 R4); no
-new core passage is named, so `tests/anchors.tsv` is unchanged.
+1.0.2's text. Every fragment keeps its form (001 R5) and anchors (001 R4).
+Two core passages are named and anchored in `tests/anchors.tsv` (US1's story
+review): `speckit.tasks`'s "Within each story: Tests (if requested) → Models →
+Services → Endpoints → Integration", which pairs replace for a story with
+logic, and `speckit.implement`'s "parallel tasks [P] can run together", which
+no longer holds within such a story.
 
 ## Manifest descriptions (`preset.yml`)
 

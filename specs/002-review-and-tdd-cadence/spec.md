@@ -232,9 +232,11 @@ when the README records it; the known bias would make the next eval wrong.
 - **FR-004**: The reviewer's brief MUST require, per finding, the input or
   state that makes it fail.
 - **FR-005**: The implement fragment MUST reproduce each finding before any
-  fix: a regression test that fails on an assertion for the reason the finding
-  claims, or, for a finding about the tests themselves, the diff lines that
-  show it.
+  fix: a regression test that fails for the reason the finding claims (on an
+  assertion, or with the unhandled error it names), or, for a finding with no
+  failing input (about the tests, dead code, a name or message, a cost), the
+  lines that show it. *Amended 2026-12-01 at US2's story review*: "an
+  assertion" alone left unhandled errors and LOW findings unreproducible.
 - **FR-006**: The implement fragment MUST end each finding by the first that
   applies of: dismissed (not reproduced, or a preference or style point);
   deferred (its regression test also fails at the feature's start, on an
@@ -322,8 +324,9 @@ when the README records it; the known bias would make the next eval wrong.
 
 ## Assumptions
 
-- The pinned CLI stays 1.4.6; no core command changes, and no new core passage
-  is anchored.
+- The pinned CLI stays 1.4.6; no core command changes. Two core passages the
+  fragments now quote are anchored: the per-story order in `speckit.tasks` and
+  "parallel tasks [P] can run together" in `speckit.implement`.
 - 1.1.0's layout assumes a cycle per case in the project's own rules; for the
   owner that is dotfiles PR #179, which in turn merges only with the bump to
   1.1.0, so neither contradicts the other on any `main`.

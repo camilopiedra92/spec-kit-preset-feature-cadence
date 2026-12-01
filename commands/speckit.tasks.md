@@ -11,7 +11,13 @@ constitution wins.
   followed by the implementation task that makes it pass, whose path is the
   code. Writing every test before any passes is what Kent Beck's Canon TDD
   names a mistake: the first to pass can reshape the interface the rest
-  assumed. A story that is only wiring gets no test tasks, and neither do
+  assumed. For such a story this also replaces the order "Within each story:
+  Tests (if requested) → Models → Services → Endpoints → Integration" above: a case's implementation task
+  holds whatever code that case needs first, a model or a service included,
+  and a task no case needs, such as wiring or logging, follows the last pair,
+  before the close. Within such a story no task is marked `[P]`: a pair runs
+  in order and before the next; stories may still run in parallel with each
+  other. A story that is only wiring gets no test tasks, and neither do
   getters, wrappers or one-line delegations.
 - **A close task per story.** Each story's phase ends with a close task,
   marked `with review` when later stories build on it — a story that defines

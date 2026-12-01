@@ -17,8 +17,8 @@ and US3 have written by then.
 
 ## Phase 1: Setup
 
-- [ ] T001 In `preset.yml`, set `version: "1.1.0"` and replace `preset.description` and the `speckit.tasks` and `speckit.implement` descriptions with contracts/fragments.md's "Manifest descriptions"
-- [ ] T002 [P] Under `## [Unreleased]` in `CHANGELOG.md`, list the 1.1.0 changes: the test-list layout, the finding lifecycle, the combined-diff review, no eval (the owner's decision)
+- [X] T001 In `preset.yml`, set `version: "1.1.0"` and replace `preset.description` and the `speckit.tasks` and `speckit.implement` descriptions with contracts/fragments.md's "Manifest descriptions"
+- [X] T002 [P] Under `## [Unreleased]` in `CHANGELOG.md`, list the 1.1.0 changes: the test-list layout, the finding lifecycle, the combined-diff review, no eval (the owner's decision)
 
 ---
 
@@ -28,10 +28,10 @@ and US3 have written by then.
 
 **Independent test**: the composed `speckit-tasks` and `speckit-implement` read against US1's three scenarios.
 
-- [ ] T003 [US1] In `commands/speckit.tasks.md`, replace "Tests first" with the test-list layout of research R2 (pairs, wiring-only stories none, the core "Tests are OPTIONAL" still overridden)
-- [ ] T004 [US1] In `commands/speckit.tasks.md`, add the empty `## Review findings` section right after `Close the feature`, with the exact header row and separator contracts/fragments.md gives (research R7)
-- [ ] T005 [US1] In `commands/speckit.implement.md`, "Inside a story": tasks run in `tasks.md`'s order; a case found while building is added as a pair at the end of its story, before its close task; the cycle inside a case is the project's own rules' (research R1, R2); the refactoring-step sentence stays. In "The feature's close", converge's gap tasks are "built as a test task and its implementation task"
-- [ ] T006 [US1] Close US1 with review: per `/speckit-implement`'s story close (US2 and US3 write into the section T004 defines)
+- [X] T003 [US1] In `commands/speckit.tasks.md`, replace "Tests first" with the test-list layout of research R2 (pairs, wiring-only stories none, the core "Tests are OPTIONAL" still overridden)
+- [X] T004 [US1] In `commands/speckit.tasks.md`, add the empty `## Review findings` section right after `Close the feature`, with the exact header row and separator contracts/fragments.md gives (research R7)
+- [X] T005 [US1] In `commands/speckit.implement.md`, "Inside a story": tasks run in `tasks.md`'s order; a case found while building is added as a pair at the end of its story, before its close task; the cycle inside a case is the project's own rules' (research R1, R2); the refactoring-step sentence stays. In "The feature's close", converge's gap tasks are "built as a test task and its implementation task"
+- [X] T006 [US1] Close US1 with review: per `/speckit-implement`'s story close (US2 and US3 write into the section T004 defines)
 
 **Checkpoint**: the layout and the findings section exist; later stories fill the section.
 
@@ -43,10 +43,10 @@ and US3 have written by then.
 
 **Independent test**: one finding of each kind walked through the composed implement text to its row.
 
-- [ ] T007 [US2] In `commands/speckit.implement.md`, rewrite "What happens to a finding": reproduce first (R3); the four endings in R5's order, with the run at the feature's start (worktree, test copied in, setup run; setup failure or HEAD on the default branch → origin undecided, ending decision); unfixed regression tests removed once recorded; a fix done when its test and the fast checks pass, undone after a second failed attempt (still open), also for a fix the owner picks later; severity by the implementer per R4's three definitions, gating nothing; a row per finding with data-model.md's fields and allowed values (`#` F1…, Review `story US<n>` / `foundational` / `whole diff` / `combined diff`, Severity HIGH / MEDIUM / LOW / —, Origin introduced / pre-existing / undecided / —, Ending fixed / dismissed / deferred / decision / still open, Evidence or reason per ending); the owner's list; remove the scoped check and "above LOW / LOW"
-- [ ] T008 [US2] In `commands/speckit.implement.md`, "The reviewer's brief": the reviewer no longer gives a severity; it keeps giving each finding the input or state that makes it fail, and the implementer rates it (R4)
-- [ ] T009 [US2] In `commands/speckit.implement.md`, "A story's close" step 3: a `with review` close's findings end as in "What happens to a finding"; no combined-diff review there
-- [ ] T010 [US2] Close US2 with review: per `/speckit-implement`'s story close (US3's close runs these rules)
+- [X] T007 [US2] In `commands/speckit.implement.md`, rewrite "What happens to a finding": reproduce first (R3); the four endings in R5's order, with the run at the feature's start (worktree, test copied in, setup run; setup failure or HEAD on the default branch → origin undecided, ending decision); unfixed regression tests removed once recorded; a fix done when its test and the fast checks pass, undone after a second failed attempt (still open), also for a fix the owner picks later; severity by the implementer per R4's three definitions, gating nothing; a row per finding with data-model.md's fields and allowed values (`#` F1…, Review `story US<n>` / `foundational` / `whole diff` / `combined diff`, Severity HIGH / MEDIUM / LOW / —, Origin introduced / pre-existing / undecided / —, Ending fixed / dismissed / deferred / decision / still open, Evidence or reason per ending); the owner's list; remove the scoped check and "above LOW / LOW"
+- [X] T008 [US2] In `commands/speckit.implement.md`, "The reviewer's brief": the reviewer no longer gives a severity; it keeps giving each finding the input or state that makes it fail, and the implementer rates it (R4)
+- [X] T009 [US2] In `commands/speckit.implement.md`, "A story's close" step 3: a `with review` close's findings end as in "What happens to a finding"; no combined-diff review there
+- [X] T010 [US2] Close US2 with review: per `/speckit-implement`'s story close (US3's close runs these rules)
 
 ---
 
@@ -56,8 +56,8 @@ and US3 have written by then.
 
 **Independent test**: a close with two interacting fixes walked through the composed implement text.
 
-- [ ] T011 [US3] In `commands/speckit.implement.md`, "The feature's close": after the whole-diff review, reproduce and end every finding; if any ends fixed, record the base with research R6's commands, then fix; if at least one fix stands, one combined-diff review whose findings end once; then the final checks, and report `## Review findings` with the owner's list. Converge and the whole-diff review each run once
-- [ ] T012 [US3] In `commands/speckit.implement.md`, "The reviewer's brief": the combined-diff review gets the whole brief plus the diff from the base (taken the same way), the fixed findings, the regression tests removed under the unfixed-findings rule (not reported as deleted), and its two questions; in "Terms", "Fresh context" names the three reviews and drops the scoped check, and a "Setup" term is added (contracts/fragments.md)
+- [X] T011 [US3] In `commands/speckit.implement.md`, "The feature's close": after the whole-diff review, reproduce and end every finding; if any ends fixed, record the base with research R6's commands, then fix; if at least one fix stands, one combined-diff review whose findings end once; then the final checks, and report `## Review findings` with the owner's list. Converge and the whole-diff review each run once
+- [X] T012 [US3] In `commands/speckit.implement.md`, "The reviewer's brief": the combined-diff review gets the whole brief plus the diff from the base (taken the same way), the fixed findings, the regression tests removed under the unfixed-findings rule (not reported as deleted), and its two questions; in "Terms", "Fresh context" names the three reviews and drops the scoped check, and a "Setup" term is added (contracts/fragments.md)
 - [ ] T013 [US3] Close US3 without review: per `/speckit-implement`'s story close
 
 ---
@@ -68,16 +68,16 @@ and US3 have written by then.
 
 **Independent test**: `tests/eval-test.sh` fails without the core arm's new steps and passes with them; the README read against research R8's table.
 
-- [ ] T014 [US4] In `tests/eval-test.sh`, expect the core arm's calls to be the four steps then `/speckit-converge` and `/speckit-implement`, resuming session 1, with their transcripts kept; the preset arm's unchanged. Run it before T015 and see it fail on the core arm's calls
-- [ ] T015 [US4] In `tests/eval.sh`, add the core arm's `converge` and second `implement` steps after implement, with a comment citing research R8 and the README's comparison bias; update the comments and the failure message of `tests/eval.sh` and `tests/eval-test.sh` that name the steps (eval-test.sh's "the four steps resuming session 1"); rerun `tests/eval-test.sh` green
-- [ ] T016 [US4] In `README.md`, a 1.1.0 record: one row per line of research R8's table with "not run", the owner's decision of 2026-12-01 and the next eval's metric; the "Comparison bias" bullet updated to say the harness is fixed; the sources of research.md with their dates; and the text 1.1.0 makes stale brought up to date: the summary bullets (test tasks first, two fix rounds), the eval paragraph's four steps, the "above LOW" metric, and the per-rule rows 1.1.0 replaces marked superseded by the 1.1.0 record
+- [X] T014 [US4] In `tests/eval-test.sh`, expect the core arm's calls to be the four steps then `/speckit-converge` and `/speckit-implement`, resuming session 1, with their transcripts kept; the preset arm's unchanged. Run it before T015 and see it fail on the core arm's calls
+- [X] T015 [US4] In `tests/eval.sh`, add the core arm's `converge` and second `implement` steps after implement, with a comment citing research R8 and the README's comparison bias; update the comments and the failure message of `tests/eval.sh` and `tests/eval-test.sh` that name the steps (eval-test.sh's "the four steps resuming session 1"); rerun `tests/eval-test.sh` green
+- [X] T016 [US4] In `README.md`, a 1.1.0 record: one row per line of research R8's table with "not run", the owner's decision of 2026-12-01 and the next eval's metric; the "Comparison bias" bullet updated to say the harness is fixed; the sources of research.md with their dates; and the text 1.1.0 makes stale brought up to date: the summary bullets (test tasks first, two fix rounds), the eval paragraph's four steps, the "above LOW" metric, and the per-rule rows 1.1.0 replaces marked superseded by the 1.1.0 record
 - [ ] T017 [US4] Close US4 without review: per `/speckit-implement`'s story close
 
 ---
 
 ## Phase 6: Release text
 
-- [ ] T018 In `README.md`, point the install and update commands at `v1.1.0`; in `CHANGELOG.md`, turn `## [Unreleased]` into `## [1.1.0] - <merge date>` with a new empty Unreleased above it
+- [X] T018 In `README.md`, point the install and update commands at `v1.1.0`; in `CHANGELOG.md`, turn `## [Unreleased]` into `## [1.1.0] - <merge date>` with a new empty Unreleased above it
 
 ---
 
@@ -90,6 +90,16 @@ and US3 have written by then.
 
 | # | Review | Finding | Severity | Origin | Ending | Evidence or reason |
 |---|---|---|---|---|---|---|
+| F1 | story US1 | core's `[P]` lets case 2's test run beside case 1's code | HIGH | introduced | fixed | the lines that show it: no `[P]` rule in either fragment; fixed: tasks forbids `[P]` within such a story, implement runs it in order; anchor added, compose green |
+| F2 | story US1 | pairs leave core's Models → Services order undecided | HIGH | introduced | fixed | the lines that show it; fixed: a case's implementation task holds what it needs first, tasks no case needs follow the last pair; anchor added |
+| F3 | story US1 | converge gap tasks not written as pairs; wiring gaps tested | MEDIUM | introduced | fixed | the lines that show it; fixed: gap replaced in `tasks.md` by a pair, wiring gets the implementation task alone |
+| F4 | story US2 | an unhandled-error finding cannot reproduce "on an assertion" | HIGH | introduced | fixed | the lines that show it; fixed: reproduced on an assertion or with the unhandled error named; FR-005 amended |
+| F5 | story US2 | LOW kinds (dead code, name, cost) cannot fail an assertion | MEDIUM | introduced | fixed | the lines that show it; fixed: a finding with no failing input is reproduced by the lines that show it |
+| F6 | story US2 | a test deletion the spec requires ends "fixed" by restoring it | MEDIUM | introduced | fixed | the lines that show it; fixed: dismissed when it is what the spec asks |
+| F7 | story US2 | "ends" both decides and records, so `fixed` rows precede fixes | MEDIUM | introduced | fixed | the lines that show it; fixed: step 5 decides; a row is written once its ending is final |
+| F8 | story US2 | a `still open` row lacks the fields its test's removal needs | MEDIUM | introduced | fixed | the lines that show it; fixed: still open records input, assertion and command; data-model.md matches |
+| F9 | story US2 | copying the test file into the start's worktree imports feature code | MEDIUM | introduced | fixed | the lines that show it; fixed: the regression test copied alone, with only its own imports |
+| F10 | story US2 | "no review until a pass comes back clean" reads as forbidding reviews | MEDIUM | introduced | fixed | the lines that show it; fixed: "No review is repeated, whatever it finds" |
 
 ## Dependencies
 

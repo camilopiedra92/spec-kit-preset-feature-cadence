@@ -27,7 +27,9 @@ requirements" above with the checks below, which say when each suite runs.
 
 Run the tasks in the order `tasks.md` gives: for a story with logic, each
 case's test task and then its implementation task, so each case is built
-before the next begins. How a case's test is seen to fail and is made to pass
+before the next begins. Within such a story nothing runs in parallel, whatever
+a task's `[P]` says ("parallel tasks [P] can run together" above holds across
+stories). How a case's test is seen to fail and is made to pass
 is the project's own rules', not this section's. A case found while building
 is added to `tasks.md` as a test task and its implementation task at the end
 of its story, before the story's close task, and built in turn.
@@ -64,8 +66,9 @@ At the `Close the feature` task, in this order:
 3. Read the convergence phase that converge appended at the end of
    `tasks.md` and sort it, here and not as an ordinary phase:
    - A task that closes a gap between the code and the spec (`missing`,
-     `partial`, `contradicts`) is built as a test task and its
-     implementation task.
+     `partial`, `contradicts`) is replaced in `tasks.md` by a test task and
+     its implementation task, and built in that order; a gap that is only
+     wiring gets the implementation task alone.
    - A task that would decide behaviour the spec never decided, and every
      `unrequested` task (keeping or removing code nobody asked for is the
      owner's call), is not built: it goes on the owner's list, because
@@ -74,9 +77,9 @@ At the `Close the feature` task, in this order:
      criteria above are met when every other task is marked.
    Then run the full checks again.
 4. A fresh context reviews the whole diff, once, with the reviewer's brief.
-5. Reproduce every finding and give it its ending, as in "What happens to a
+5. Reproduce every finding and decide its ending, as in "What happens to a
    finding", before fixing any.
-6. If any finding ends fixed, record the base before the first fix: the tree
+6. If any finding is to be fixed, record the base before the first fix: the tree
    of the working copy, written through a throwaway index started from
    `HEAD`, so neither a branch nor the owner's index changes:
 
@@ -105,37 +108,44 @@ None is repeated after the fixes.
 ### What happens to a finding
 
 **Reproduce it first.** From the failing input the reviewer gave, write a
-regression test and run it: the finding is reproduced when the test fails on
-an assertion for the reason the finding claims. A finding about the tests
-themselves — one deleted, skipped or weakened — is reproduced by the diff
-lines that show it.
+regression test and run it: the finding is reproduced when the test fails for
+the reason the finding claims — on an assertion, or with the unhandled error
+the finding names. An import, collection or syntax error in the test itself
+is not a reproduction: fix the test and run it again. A finding with no
+failing input — about the tests themselves (one deleted, skipped or
+weakened), dead code, a misleading name or message, a needless cost — is
+reproduced by the lines that show it.
 
 **Then its ending: the first that applies.**
 
-1. **Dismissed**: not reproduced, or a preference or a style point. Record
-   what was run and why.
+1. **Dismissed**: not reproduced; a preference or a style point; or what the
+   spec asks for, such as a test deleted with the behaviour the spec removes.
+   Record what was run and why.
 2. **Deferred**: its regression test also fails at the feature's start, on an
    assertion for the same reason — the defect was there before the feature.
    The feature's start is `git merge-base HEAD <default branch>`, the default
    branch being `origin/HEAD` when it resolves, else
    `git config init.defaultBranch`, else `main`. Run the test there in a
    temporary worktree (`git worktree add --detach`, removed afterwards), with
-   the test copied in and the setup run. A test that cannot run there because
-   what it calls did not exist, or that fails for another reason, does not
-   reproduce at the start: the defect is the feature's. A finding about the
-   tests is the feature's when the feature's diff holds the lines that show
-   it. When the setup fails, or `HEAD` is on the default branch, the origin is
-   undecided: the finding ends as a decision, with that reason.
+   the setup run and the regression test copied in alone: a new test file
+   holding only that test and the imports it uses itself. A test that cannot
+   run there because what it calls did not exist, or that fails for another
+   reason, does not reproduce at the start: the defect is the feature's. A
+   finding reproduced by the lines that show it is the feature's when the
+   feature's diff holds those lines. When the setup fails, or `HEAD` is on the
+   default branch, the origin is undecided: the finding ends as a decision,
+   with that reason.
 3. **Decision**: more than one reasonable fix, each deciding behaviour the
    spec did not. The owner chooses; give the options and recommend one.
 4. **Fixed**: otherwise, at any severity, behind its regression test; a
    finding about the tests is fixed by restoring the test.
 
-A fix is done when its regression test and the fast checks pass. One that
-still fails either after a second attempt is undone, and its finding ends
-**still open**. A regression test for a finding that is not fixed is removed
-once its row records the input, the assertion and the command that ran it:
-kept, it would fail every later run of the checks.
+A fix is done when its regression test, if it has one, and the fast checks
+pass. One that still fails either after a second attempt is undone, and its
+finding ends **still open**. A regression test for a finding that ends
+deferred, decision or still open is removed once its row records the input,
+the assertion and the command that ran it: kept, it would fail every later
+run of the checks.
 
 **Severity** is the implementer's, from the reproduced impact; it orders the
 owner's list and decides no ending:
@@ -148,8 +158,10 @@ owner's list and decides no ending:
 - **LOW**: no wrong result on any input the spec allows: a misleading message
   or name, dead code, a needless cost.
 
-**Record each finding** as a row of `## Review findings` in `tasks.md` when it
-ends:
+**Record each finding** as a row of `## Review findings` in `tasks.md` once its
+ending is final: a dismissed, deferred or decision finding when it is decided,
+a finding to be fixed once its fix is done or undone (`fixed` or `still
+open`):
 
 - `#`: `F1`, `F2`, … across the feature.
 - Review: `story US<n>`, `foundational`, `whole diff` or `combined diff`.
@@ -162,16 +174,18 @@ ends:
   why; for `deferred`, the test's input, assertion and command, failing at the
   feature's start, with that commit; for `decision`, the options and the
   recommendation, with the test's input, assertion and command; for `still
-  open`, what still failed after the second attempt.
+  open`, what still failed after the second attempt, with the test's input,
+  assertion and command. A finding reproduced by the lines that show it gives
+  those lines instead of a test.
 
 **The owner's list** is the rows ending `deferred`, `decision` or `still
 open`, and converge's tasks marked `(owner's list)`. The owner fixes, defers
 or dismisses each; a fix the owner picks follows the same rule: done when its
 test and the fast checks pass, undone after a second failed attempt.
 
-There is no review until a pass comes back clean. A fresh reviewer asked to
-find problems finds some every time, so a loop that waits for a clean pass
-does not end.
+No review is repeated, whatever it finds. A fresh reviewer asked to find
+problems finds some every time, so a loop that waits for a clean pass does
+not end.
 
 ### The reviewer's brief
 
