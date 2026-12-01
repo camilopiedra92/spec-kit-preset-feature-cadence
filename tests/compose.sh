@@ -14,8 +14,7 @@ set -euo pipefail
 
 PRESET="$(cd "${1:-$(dirname "${BASH_SOURCE[0]}")/..}" && pwd)"
 work=$(mktemp -d)
-server=
-trap '[ -z "$server" ] || kill "$server" 2> /dev/null; rm -rf "$work"' EXIT
+trap 'rm -rf "$work"' EXIT
 # Quiet on success, the whole output on failure: the CLI reports through a
 # rich console on stdout, so silencing it blindly hides why CI failed.
 quiet() {
@@ -41,7 +40,7 @@ print(yaml.safe_load(text.split("---")[1])["description"])' "$1"
 
 # The manifest, as constitution I allows it: templates only, each an appended
 # command. Its commands become one "speckit.x<TAB>commands/x.md" line each.
-git -C "$PRESET" show HEAD:preset.yml > "$work/preset.yml"
+git -C "$PRESET" show HEAD:preset/preset.yml > "$work/preset.yml"
 "$PY" -c 'import sys, yaml
 m = yaml.safe_load(open(sys.argv[1], encoding="utf-8"))
 extra = sorted(set(m["provides"]) - {"templates"})
@@ -55,7 +54,7 @@ for t in m["provides"]["templates"]:
 mkdir "$work/fragments"
 while IFS=$'\t' read -r name file; do
   frag="$work/fragments/$name.md"
-  git -C "$PRESET" show "HEAD:$file" > "$frag"
+  git -C "$PRESET" show "HEAD:preset/$file" > "$frag"
   # An empty fragment would pass the tail comparison below. Frontmatter is
   # caught after install, by the description check: what counts as
   # frontmatter is the CLI's parser's call (it strips a BOM, reads CRLF), not
@@ -77,22 +76,14 @@ while IFS=$'\t' read -r name passage; do
 done < "$work/anchors.tsv"
 [ "$fail" -eq 0 ] || exit 1
 
-# Installed the way a project installs it: GitHub's tag archive is a zip of the
+# Installed the way a project installs it: GitHub's tag archive is the
 # committed tree under one top-level directory, minus export-ignore paths, and
-# `--from` downloads it. git archive builds the same shape from HEAD, and the
-# CLI accepts plain HTTP from localhost only, so a local server stands in for
-# GitHub.
-mkdir "$work/www"
-quiet git -C "$PRESET" archive --format=zip --prefix="$(basename "$PRESET")/" \
-  -o "$work/www/preset.zip" HEAD
-port=$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1])')
-python3 -m http.server "$port" --bind 127.0.0.1 --directory "$work/www" > /dev/null 2>&1 &
-server=$!
-disown "$server"
-for _ in $(seq 50); do
-  curl -sf -o /dev/null "http://127.0.0.1:$port/preset.zip" && break
-  sleep 0.1
-done
+# the preset is its preset/ directory, added with --dev once unpacked. git
+# archive builds the same shape from HEAD.
+mkdir "$work/release"
+git -C "$PRESET" archive --format=tar --prefix="$(basename "$PRESET")/" HEAD |
+  tar -x -C "$work/release"
+release="$work/release/$(basename "$PRESET")"
 
 cd "$work"
 quiet git init -q project
@@ -111,7 +102,7 @@ while IFS=$'\t' read -r name passage; do
     problem "core $name no longer says '$passage'; revise its fragment"
 done < ../anchors.tsv
 
-quiet specify preset add --from "http://127.0.0.1:$port/preset.zip"
+quiet specify preset add --dev "$release/preset"
 
 while IFS=$'\t' read -r name _; do
   skill=$(skill_of "$name")

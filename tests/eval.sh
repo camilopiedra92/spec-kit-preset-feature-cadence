@@ -52,12 +52,10 @@ dest="$out/$arm"
 }
 
 work=$(mktemp -d)
-server=
 pids=()
 # Interrupted, the sessions are stopped too: they would keep spending usage in
 # a directory about to be removed.
 trap '[ ${#pids[@]} -eq 0 ] || kill "${pids[@]}" 2> /dev/null
-[ -z "$server" ] || kill "$server" 2> /dev/null
 rm -rf "$work"' EXIT
 quiet() {
   "$@" > "$work/last.log" 2>&1 || {
@@ -101,17 +99,7 @@ EOF
 
 if [ "$arm" = preset ]; then
   # Installed the way a project installs a release (see tests/compose.sh).
-  mkdir "$work/www"
-  git -C "$PRESET" archive --format=zip --prefix=preset/ -o "$work/www/preset.zip" HEAD
-  port=$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1])')
-  python3 -m http.server "$port" --bind 127.0.0.1 --directory "$work/www" > /dev/null 2>&1 &
-  server=$!
-  # Out of the job table, so the final `wait` waits for the runs only.
-  disown "$server"
-  for _ in $(seq 50); do
-    curl -sf -o /dev/null "http://127.0.0.1:$port/preset.zip" && break
-    sleep 0.1
-  done
+  git -C "$PRESET" archive --format=tar --prefix=release/ HEAD | tar -x -C "$work"
 fi
 
 # The fixture: a stdlib CLI with one feature built and tested, a constitution,
@@ -229,7 +217,7 @@ cp "$fixture/.specify/memory/constitution.md" "$work/constitution.md"
   quiet specify init --here --force --integration claude
   # init writes its template over the constitution; the fixture's comes back.
   cp "$work/constitution.md" .specify/memory/constitution.md
-  [ "$arm" = core ] || quiet specify preset add --from "http://127.0.0.1:$port/preset.zip"
+  [ "$arm" = core ] || quiet specify preset add --dev "$work/release/preset"
 )
 git -C "$fixture" add -A
 commit "Initialize Spec Kit ($arm)"

@@ -16,11 +16,13 @@ trap 'rm -rf "$work"' EXIT
 fail=0
 
 # The fragment and manifest entry the cases break: the first the manifest names.
-fragment=$(sed -n 's/^ *file: "\(.*\)"$/\1/p' "$PRESET/preset.yml" | head -1)
+fragment=$(sed -n 's/^ *file: "\(.*\)"$/\1/p' "$PRESET/preset/preset.yml" | head -1)
 [ -n "$fragment" ] || {
   echo "FAIL: preset.yml names no fragment to break"
   exit 1
 }
+# The manifest's paths are the preset directory's; the cases run at the root.
+fragment=preset/$fragment
 
 # case <name> <expected text in the output, or "" for a copy that must pass>
 # The breakage is read from stdin as a shell snippet run inside the copy.
@@ -67,9 +69,9 @@ mv f.tmp '$fragment'
 EOF
 case_ empty 'is empty' <<< "printf '\n  \n' > '$fragment'"
 case_ replace 'not an appended command' <<< \
-  "sed -i.bak 's/strategy: \"append\"/strategy: \"replace\"/' preset.yml && rm preset.yml.bak"
+  "sed -i.bak 's/strategy: \"append\"/strategy: \"replace\"/' preset/preset.yml && rm preset/preset.yml.bak"
 case_ extra-provides 'provides more than templates' <<< \
-  "awk '{ print } /^provides:\$/ { print \"  scripts: []\" }' preset.yml > p.tmp && mv p.tmp preset.yml"
+  "awk '{ print } /^provides:\$/ { print \"  scripts: []\" }' preset/preset.yml > p.tmp && mv p.tmp preset/preset.yml"
 case_ anchor-gone 'no longer says' <<< \
   "printf 'speckit.converge\ta passage upstream never wrote\n' >> tests/anchors.tsv"
 case_ anchor-gone-no-newline 'no longer says' <<< \
