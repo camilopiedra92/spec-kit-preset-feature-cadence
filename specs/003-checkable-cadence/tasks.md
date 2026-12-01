@@ -22,7 +22,7 @@ named in its pull request (constitution V).
 
 **Purpose**: the two-primitive layout, with nothing changing behaviour yet.
 
-- [ ] T001 Move `preset.yml` and `commands/` under `preset/` with `git mv`, and follow the move in tests/compose.sh, tests/compose-test.sh, tests/eval.sh, tests/eval-test.sh, .gitattributes and CLAUDE.md, so `tests/check.sh` passes as before in preset/preset.yml
+- [ ] T001 Move `preset.yml` and `commands/` under `preset/` with `git mv`, and follow the move in tests/compose.sh, tests/compose-test.sh, tests/eval.sh, tests/eval-test.sh, .gitattributes, CLAUDE.md and the `SPECKIT_PINNED` comment of .github/workflows/ci.yml (which then names both manifests, constitution II), so `tests/check.sh` passes as before in preset/preset.yml
 - [ ] T002 Create the extension's manifest (id `cadence`, the preset's version and `requires.speckit_version`, `provides.scripts` naming `check-tasks`) in extension/extension.yml
 - [ ] T003 Lint the extension's scripts with the tests' in tests/check.sh
 
@@ -30,7 +30,7 @@ named in its pull request (constitution V).
 
 **Purpose**: the checks constitution 2.0.0 names, and the first slice of a command installed and run the way a project runs it.
 
-- [ ] T004 Test FR-020: every `tests/*-test.sh` is run, and one that fails fails the run in tests/check-test.sh
+- [ ] T004 Test FR-020: every `tests/*-test.sh` of a fixture tests directory is run (so `check-test.sh` never runs itself), one that fails fails the run, and `--fast` still leaves out `compose-test.sh` and `eval-test.sh` in tests/check-test.sh
 - [ ] T005 Pass T004 in tests/check.sh
 - [ ] T006 Test FR-019, US9-AS3: a `section` row whose selector matches no core heading fails, naming it in tests/compose-test.sh
 - [ ] T007 Pass T006 in tests/compose.sh
@@ -81,7 +81,7 @@ named in its pull request (constitution V).
 - [ ] T045 [US1] Pass T044 in extension/scripts/bash/check-tasks.sh
 - [ ] T046 [US1] Test FR-001: the fifty-task fixture is checked in under one second in tests/check-tasks-test.sh
 - [ ] T047 [US1] Pass T046 in extension/scripts/bash/check-tasks.sh
-- [ ] T048 [US1] Close User Story 1 with review (deliverable on its own)
+- [ ] T048 [US1] Close User Story 1 (deliverable on its own): with review
 
 ## Phase 4: User Story 9 - The composed text holds no countermanded passage (Priority: P2) (pull request 2)
 
@@ -109,7 +109,7 @@ named in its pull request (constitution V).
 
 **Independent Test**: `tests/check-commits-test.sh` and `tests/changed-tests-test.sh`, each building scratch repositories.
 
-- [ ] T062 [US2] Test US2-AS7, FR-023: a checked test or implementation task with no commit in the range is `no-commit`; a history with one commit per task passes in tests/check-commits-test.sh
+- [ ] T062 [US2] Test US2-AS7, FR-023: a checked test or implementation task with no commit in the range is `no-commit`, core's history (one commit, no task ids) fails on every checked task; a history with one commit per task passes in tests/check-commits-test.sh
 - [ ] T063 [US2] Pass T062 in extension/scripts/bash/check-commits.sh
 - [ ] T064 [US2] Test US2-AS1, US2-AS7, FR-023: an implementation task committed before its test task is `test-first` in tests/check-commits-test.sh
 - [ ] T065 [US2] Pass T064 in extension/scripts/bash/check-commits.sh
@@ -129,7 +129,7 @@ named in its pull request (constitution V).
 - [ ] T079 [US2] Pass T078 in extension/scripts/bash/changed-tests.sh
 - [ ] T080 [US2] Test EC-003, FR-006: a rename by a commit that is not a test task's own prints both paths in tests/changed-tests-test.sh
 - [ ] T081 [US2] Pass T080 in extension/scripts/bash/changed-tests.sh
-- [ ] T082 [US2] Test EC-012, FR-006: a commit with no task that changes a test path is printed; a merge commit is not read in tests/changed-tests-test.sh
+- [ ] T082 [US2] Test EC-012, FR-006: a commit with no task that changes a test path is printed, as core's history of one untagged commit is; a merge commit is not read in tests/changed-tests-test.sh
 - [ ] T083 [US2] Pass T082 in extension/scripts/bash/changed-tests.sh
 - [ ] T084 [US2] Test EC-008, EC-013, FR-003: a test task with no path is skipped; unreadable history is exit 2; an undeclared layout is not checked in tests/changed-tests-test.sh
 - [ ] T085 [US2] Pass T084 in extension/scripts/bash/changed-tests.sh
@@ -137,7 +137,7 @@ named in its pull request (constitution V).
 - [ ] T087 [US2] Pass T086 in extension/scripts/bash/changed-tests.sh
 - [ ] T088 [US2] Add `check-commits` and `changed-tests` to `provides.scripts` in extension/extension.yml
 - [ ] T089 [US2] Write the commit rules into the implement fragment: a commit per test task and per implementation task, the test's first, the task's paths and its checkbox only, subjects by `contracts/commands.md`; a story's and the feature's ranges; each review handed its range and `changed-tests.sh`'s output; stop at the start where the agent may not commit (EC-002) in preset/commands/speckit.implement.md
-- [ ] T090 [US2] Close User Story 2 with review (deliverable on its own); open pull request 3
+- [ ] T090 [US2] Close User Story 2 (deliverable on its own): with review; open pull request 3
 
 ## Phase 6: User Story 3 - The test list covers the whole spec, by id (Priority: P1) (pull request 4)
 
@@ -145,7 +145,7 @@ named in its pull request (constitution V).
 
 **Independent Test**: `tests/coverage-test.sh` on fixture feature directories.
 
-- [ ] T091 [US3] Test US3-AS5, FR-010: an id with neither a test task nor a not-tested record is `uncovered`; the complete fixture prints nothing, exit 0 in tests/coverage-test.sh
+- [ ] T091 [US3] Test US3-AS5, FR-010: an id with neither a test task nor a not-tested record is `uncovered`, so core's own task list under this layout's declaration fails; the complete fixture prints nothing, exit 0 in tests/coverage-test.sh
 - [ ] T092 [US3] Pass T091 in extension/scripts/bash/coverage.sh
 - [ ] T093 [US3] Test US3-AS4, FR-009, FR-010: a not-tested record covers its id; one with an empty reason is `no-reason` in tests/coverage-test.sh
 - [ ] T094 [US3] Pass T093 in extension/scripts/bash/coverage.sh
@@ -163,7 +163,7 @@ named in its pull request (constitution V).
 - [ ] T106 [US3] Have the specify fragment give every acceptance scenario, edge case and requirement its id, opening its list item in bold (FR-007) in preset/commands/speckit.specify.md
 - [ ] T107 [US3] Have the tasks fragment build the test list from scenarios, edge cases and requirements no scenario exercises, give a wiring-only story one test, record the rest under `## Not tested`, and run `coverage.sh` before reporting (FR-008, FR-009) in preset/commands/speckit.tasks.md
 - [ ] T108 [US3] Write the scenario ids into this feature's own spec (wording only, recorded under `## Amendments`), and run the four commands on this feature in specs/003-checkable-cadence/spec.md
-- [ ] T109 [US3] Close User Story 3 with review (deliverable on its own)
+- [ ] T109 [US3] Close User Story 3 (deliverable on its own): with review
 
 ## Phase 7: User Story 5 - Converge owns coverage, the reviews own correctness (Priority: P2) (pull request 4)
 

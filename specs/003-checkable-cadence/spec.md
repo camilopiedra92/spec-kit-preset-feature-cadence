@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-01
 
-**Status**: Draft
+**Status**: Approved
 
 **Input**: Owner's brief, from the review in the dotfiles session of
 2026-12-01. That review found that the cadence lives in prose nothing reads
