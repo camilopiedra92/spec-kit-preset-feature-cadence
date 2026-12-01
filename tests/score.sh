@@ -66,7 +66,7 @@ for dir in "$out"/*/*/; do
     def kind: if test("not slow") then "fast"
       elif test("::|(^|\\s)-k|(^|\\s)-m") then "targeted"
       # A redirection and its target (`> out.txt`, `2>&1`) are not a path.
-      elif [gsub("[0-9]*[<>]+&?\\s*[^\\s]+"; "") | splits("\\s+")
+      elif [gsub("[0-9&]*[<>]+&?\\s*[^\\s]+"; "") | splits("\\s+")
               | select(length > 0 and (startswith("-") | not))] | length > 0 then "targeted"
       else "full" end;
     ([calls("Bash")[].command | pytests[] | kind]) as $runs
