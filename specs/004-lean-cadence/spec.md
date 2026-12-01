@@ -89,10 +89,14 @@ these scenarios.
    context reviews only the diff of the fixes, says whether each finding is
    closed and whether the fixes broke something, and raises nothing about
    code the fixes did not touch.
-5. **Given** a finding still open after the second fix round, or a LOW
-   finding, **When** the story closes, **Then** it is on the owner's list and
-   the story is not blocked by it.
-6. **Given** a finding the agent cannot reproduce, **When** it is handled,
+5. **Given** a LOW finding, **When** it is handled, **Then** it is fixed in
+   the same fix round when its fix changes no behaviour, and otherwise closed
+   with its reason in the close's report (a later task covers it, or it is not
+   a defect); it never blocks the story or reaches the owner's list.
+6. **Given** a finding still open after the second fix round, or one whose
+   fix would decide behaviour the spec did not, **When** the story closes,
+   **Then** it is on the owner's list and the story is not blocked by it.
+7. **Given** a finding the agent cannot reproduce, **When** it is handled,
    **Then** it is dismissed with what was run, and nothing is changed for it.
 
 ---
@@ -131,8 +135,9 @@ real feature and compare what was built and listed with these scenarios.
    follow User Story 2's rules with a single fix wave and its re-check, and
    neither converge nor the whole-branch review runs again.
 6. **Given** the last change is made, **When** the close ends, **Then** the
-   full checks pass and the agent reports the owner's list: LOW findings,
-   findings still open, and converge's gaps left to the owner.
+   full checks pass and the agent reports the owner's list: findings still
+   open or deciding behaviour the spec did not, and converge's gaps left to
+   the owner; each LOW closed unfixed appears once, with its reason.
 7. **Given** converge runs with the preset installed, **When** it reports,
    **Then** it hands back to the feature's close instead of recommending
    another implement pass.
@@ -210,8 +215,10 @@ refers to, and see the checks fail naming it.
   that story's diff with the two verdicts of US2-AS2.
 - **FR-006**: The agent MUST reproduce each finding before deciding it, rate
   a reproduced finding HIGH, MEDIUM or LOW, fix HIGH and MEDIUM findings
-  behind a regression test, and dismiss an unreproduced finding with what
-  was run.
+  behind a regression test, fix a LOW finding in the same round when its fix
+  changes no behaviour and otherwise close it with its reason, and dismiss an
+  unreproduced finding with what was run. Only a decision the owner must make
+  goes to the owner's list.
 - **FR-007**: After fixes, a fresh context MUST re-check only the fixes'
   diff; a story's close MUST run at most two fix rounds, and what is still
   open MUST go to the owner's list.
@@ -246,9 +253,10 @@ refers to, and see the checks fail naming it.
   with the ids of the cases it covers.
 - **Finding**: what a review reports, with the input or lines that show it;
   once reproduced it has a rating (HIGH, MEDIUM, LOW) and ends fixed,
-  dismissed or on the owner's list.
-- **Owner's list**: LOW findings, findings still open after two rounds, and
-  converge's gaps left to the owner, reported at the feature's close.
+  closed with its reason, dismissed or on the owner's list.
+- **Owner's list**: what needs the owner's decision: findings still open
+  after two rounds, findings whose fix would decide behaviour the spec did
+  not, and converge's gaps left to the owner, reported at the feature's close.
 
 ## Success Criteria *(mandatory)*
 

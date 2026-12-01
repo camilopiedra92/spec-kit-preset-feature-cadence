@@ -42,14 +42,18 @@ reviews that story's diff only, with two verdicts (meets the story's
 acceptance scenarios; is correct) and every test deleted, skipped or
 weakened reported. Reproduced HIGH and MEDIUM findings are fixed behind a
 regression test; a fresh re-check reviews only the fixes' diff; at most two
-fix rounds; LOW and still-open findings go to the owner's list.
+fix rounds. A LOW finding is fixed in the same round when its fix changes no
+behaviour, and otherwise closed with its reason; the owner's list holds only
+decisions: findings still open after two rounds and findings whose fix would
+decide behaviour the spec did not.
 
 **Rationale**: Chroma, "Context Rot" (2025): all 18 models tested, Claude
 included, lose accuracy as input grows, so smaller diffs are reviewed better.
 Superpowers' `subagent-driven-development`: task-scoped reviews with a
 spec-compliance and a quality verdict, a capped fix loop, one final review.
 Google, "The Standard of Code Review": approve once the change improves code
-health even if not perfect; nits do not block. Anthropic, Claude Code best
+health even if not perfect; a comment marked "Nit:" is optional for the
+author, who decides whether to fix it. Anthropic, Claude Code best
 practices: a reviewer asked to find problems "will always find something".
 arXiv 2604.10508: two repair rounds capture 76–95% of the achievable gain.
 Kent Beck, "Augmented Coding": an agent deleting or disabling tests is a
@@ -59,7 +63,10 @@ warning sign.
 rejected: one large diff, against the evidence above. A review per story
 repeated until nothing is above LOW (dotfiles #141) — rejected: each round
 reviewed the whole diff again and always found something (12 converge passes
-over 6 features in `ha`, dotfiles `d650a75`).
+over 6 features in `ha`, dotfiles `d650a75`). Every LOW to the owner's list
+(this spec's first draft) — rejected on its first use, in this feature's
+foundational close: none of its three LOW findings needed the owner (one a
+later task covered, one not a defect, one an untracked local directory).
 
 ## R4. Reproduce before deciding
 
