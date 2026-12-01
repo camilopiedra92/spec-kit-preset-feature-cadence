@@ -29,7 +29,7 @@ Wording may tighten; meaning may not change without an eval run (constitution II
 - Each story ends with a close task, marked `with review` when later stories
   build on it (a foundational phase, or a story defining an interface, a
   schema or a contract another story consumes) and `without review` otherwise.
-- The last task of the file is the feature's close; what a close runs is
+- After the final phase comes the feature's close, and converge's tasks below it; what a close runs is
   `/speckit-implement`'s, so the tasks name it and do not restate it.
 
 ## speckit.implement
