@@ -58,7 +58,7 @@ and US3 have written by then.
 
 - [X] T011 [US3] In `commands/speckit.implement.md`, "The feature's close": after the whole-diff review, reproduce and end every finding; if any ends fixed, record the base with research R6's commands, then fix; if at least one fix stands, one combined-diff review whose findings end once; then the final checks, and report `## Review findings` with the owner's list. Converge and the whole-diff review each run once
 - [X] T012 [US3] In `commands/speckit.implement.md`, "The reviewer's brief": the combined-diff review gets the whole brief plus the diff from the base (taken the same way), the fixed findings, the regression tests removed under the unfixed-findings rule (not reported as deleted), and its two questions; in "Terms", "Fresh context" names the three reviews and drops the scoped check, and a "Setup" term is added (contracts/fragments.md)
-- [ ] T013 [US3] Close US3 without review: per `/speckit-implement`'s story close
+- [X] T013 [US3] Close US3 without review: per `/speckit-implement`'s story close
 
 ---
 
@@ -71,7 +71,7 @@ and US3 have written by then.
 - [X] T014 [US4] In `tests/eval-test.sh`, expect the core arm's calls to be the four steps then `/speckit-converge` and `/speckit-implement`, resuming session 1, with their transcripts kept; the preset arm's unchanged. Run it before T015 and see it fail on the core arm's calls
 - [X] T015 [US4] In `tests/eval.sh`, add the core arm's `converge` and second `implement` steps after implement, with a comment citing research R8 and the README's comparison bias; update the comments and the failure message of `tests/eval.sh` and `tests/eval-test.sh` that name the steps (eval-test.sh's "the four steps resuming session 1"); rerun `tests/eval-test.sh` green
 - [X] T016 [US4] In `README.md`, a 1.1.0 record: one row per line of research R8's table with "not run", the owner's decision of 2026-12-01 and the next eval's metric; the "Comparison bias" bullet updated to say the harness is fixed; the sources of research.md with their dates; and the text 1.1.0 makes stale brought up to date: the summary bullets (test tasks first, two fix rounds), the eval paragraph's four steps, the "above LOW" metric, and the per-rule rows 1.1.0 replaces marked superseded by the 1.1.0 record
-- [ ] T017 [US4] Close US4 without review: per `/speckit-implement`'s story close
+- [X] T017 [US4] Close US4 without review: per `/speckit-implement`'s story close
 
 ---
 
