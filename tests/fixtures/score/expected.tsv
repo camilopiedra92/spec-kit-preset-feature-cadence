@@ -1,0 +1,4 @@
+arm	run	isolated	suite_full	suite_fast	pytest_targeted	agents	cost_usd	tokens_in	tokens_out	suite_in_story
+core	1	yes	7	1	5	1	1.25	4025	350	-
+preset	1	no	0	0	0	0	0.1	1	1	-
+preset	2	yes	3	3	1	0	2	8	2	1
