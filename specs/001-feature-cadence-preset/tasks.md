@@ -94,7 +94,7 @@ CLI five times). Defined in T003 and named in `CLAUDE.md`.
 
 ## Phase 7: Polish & cross-cutting concerns
 
-- [ ] T029 Update `README.md` "Verified" (compose check and anchors) and `CHANGELOG.md` for `1.0.0`
+- [X] T029 Update `README.md` "Verified" (compose check and anchors) and `CHANGELOG.md` for `1.0.0`
 
 ## Feature close
 

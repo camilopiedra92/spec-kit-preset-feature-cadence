@@ -37,7 +37,28 @@ overrides, but that is not tested.
 
 ## Install
 
-Not released yet: no tag exists until the eval below says it ships.
+```bash
+specify preset add --from https://github.com/camilopiedra92/spec-kit-preset-feature-cadence/archive/refs/tags/v1.0.0.zip
+```
+
+To move a project to a newer release:
+`specify preset update feature-cadence --from <that tag's zip URL>`.
+
+It appends to `speckit.specify`, `speckit.plan`, `speckit.tasks`,
+`speckit.implement` and `speckit.converge`, and stacks with presets on other
+commands, such as
+[spec-kit-preset-constitution-authoring](https://github.com/camilopiedra92/spec-kit-preset-constitution-authoring).
+It requires Spec Kit 1.4.6 or later.
+
+The checks it names come from the project's agent context file (`CLAUDE.md`,
+`AGENTS.md`): the full checks are the command CI runs, and the fast checks the
+same command with the long-running tests deselected. A project that names no
+fast command runs the full checks at every story's close.
+
+Once any preset is installed, Spec Kit's bash scripts resolve templates with
+`python3` and PyYAML. If the `python3` on your PATH lacks PyYAML, point
+`SPECKIT_PYTHON_EXECUTABLE` at one that has it — the specify CLI's own uv tool
+environment does: `$(uv tool dir)/specify-cli/bin/python`.
 
 ## Verified
 
@@ -137,3 +158,17 @@ not measured.
 Two pilots were stopped before this round: an expense-ledger fixture that
 asked the owner a question at specify and was money logic, and a second
 round started against R12's text, stopped to correct the core arm.
+
+## Sources
+
+Read 2026-12-01. Anthropic, Claude Code best practices
+(code.claude.com/docs/en/best-practices): a fresh reviewer helps, and one
+asked to find problems "will always find something", which is why the close
+reviews once and findings end. Anthropic, "Building effective agents": loops
+carry a stopping condition. Kent Beck, "Augmented Coding: Beyond the Vibes":
+an agent deleting or disabling tests is a warning sign, which is why the
+reviewer reports each one. Spec Kit's quickstart: the person reviews each
+phase's result before the next. Not from a source: running only the tests a
+task touches inside a story, which comes from the author's history (an
+archived test-first preset measured 3 to 8.5 times the tokens for a suite run
+per case, with no gain).
