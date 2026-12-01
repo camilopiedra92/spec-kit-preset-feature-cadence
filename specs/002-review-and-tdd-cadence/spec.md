@@ -22,6 +22,20 @@ patch-set diffs; Fagan inspection's follow-up; arXiv 2604.10508 (two repair
 rounds capture 76–95% of the gain); Kent Beck, "Canon TDD"; Kiro, "TDD with
 Kiro" (a red is valid only as an assertion failure).
 
+## Clarifications
+
+### Session 2026-12-01
+
+The owner delegated each answer to the recommended option.
+
+- Q: Do findings from a story's close review (`with review`) follow the same
+  reproduce-then-triage rules, and get a combined-diff review of their own? →
+  A: The same rules, with no combined-diff review at story level: the feature's
+  whole-diff review covers those fixes.
+- Q: Where do dismissed findings and the owner's list live once the session
+  ends? → A: In a `## Review findings` section at the end of the feature's
+  `tasks.md`, written as each finding ends.
+
 ## User Scenarios & Testing *(mandatory)*
 
 The actors are the **owner** (approves specs and plans, decides what stays
@@ -97,13 +111,16 @@ of each kind and read, from the transcript and `tasks.md`, how each ended.
    findings are triaged, **Then** it is reproduced as a red test and fixed,
    not listed.
 2. **Given** a finding on style, or one whose failing input does not fail,
-   **When** triaged, **Then** it is dismissed and the reason is written where
-   the owner reads the close's report.
+   **When** triaged, **Then** it is dismissed and its reason is written to the
+   `## Review findings` section of the feature's `tasks.md`.
 3. **Given** a finding on code the feature's diff did not change, **When**
    triaged, **Then** it goes to the owner's list as deferred and is not fixed.
 4. **Given** a finding with two reasonable fixes that decide behaviour the spec
    did not, **When** triaged, **Then** it goes to the owner's list as a
    decision with both options and a recommendation, and is not fixed.
+5. **Given** a story closes `with review`, **When** its findings are triaged,
+   **Then** they follow the same rules, and no combined-diff review runs at
+   the story's close.
 
 ---
 
@@ -215,8 +232,13 @@ the tag.
 - **FR-010**: Converge MUST still run once per feature, unchanged.
 - **FR-011**: The owner's list MUST name, per item, its kind (deferred,
   decision, still open) and, for a decision, the options and the
-  recommendation; dismissed findings MUST be reported with their reasons
-  separately from the list.
+  recommendation; dismissed findings MUST be recorded with their reasons
+  separately from the list. Both MUST be written, as each finding ends, to a
+  `## Review findings` section at the end of the feature's `tasks.md`, and
+  reported at the close.
+- **FR-014**: Findings of a story's close review MUST follow FR-005 and FR-007;
+  no combined-diff review runs at a story's close, since the feature's
+  whole-diff review covers those fixes.
 - **FR-012**: Every fragment MUST still compose under constitution I and II;
   any core passage a changed fragment names MUST be in `tests/anchors.tsv`.
 - **FR-013**: The README MUST record the eval for each changed rule
