@@ -22,7 +22,11 @@ case "${1:-}" in
     ;;
 esac
 
-scripts=(tests/*.sh)
+# The extension's commands are shell too, and ship to projects: same linters.
+# nullglob: before the first command exists, its glob names nothing.
+shopt -s nullglob
+scripts=(tests/*.sh extension/scripts/bash/*.sh)
+shopt -u nullglob
 uvx --from shellcheck-py==0.11.0.1 shellcheck "${scripts[@]}"
 uvx --from shfmt-py==4.2.0 shfmt -d "${scripts[@]}"
 echo "ok: shellcheck and shfmt"
