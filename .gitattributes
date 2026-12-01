@@ -1,0 +1,9 @@
+tests/ export-ignore
+.github/ export-ignore
+.gitattributes export-ignore
+# This repository is built with Spec Kit itself; its own Spec Kit files and
+# feature specs are not part of the preset a project downloads.
+.specify/ export-ignore
+.claude/ export-ignore
+specs/ export-ignore
+CLAUDE.md export-ignore
