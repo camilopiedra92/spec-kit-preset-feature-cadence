@@ -36,8 +36,9 @@ is added to `tasks.md` as a test task and its implementation task at the end
 of its story, or of the Foundational phase, before that phase's close task,
 and built in turn.
 
-Which tests run after a task or a step is the project's own rules', but no
-suite runs inside a story: the fast checks run at its close, the full checks
+Which tests run after a task or a step is the project's own rules' (by
+default, when the project states none: every test that exercises the code it
+changed), but no suite runs inside a story: the fast checks run at its close, the full checks
 at the feature's. The same holds for the phases outside a story, such as
 setup and polish: the full checks at the feature's close cover them. That run is the validation of tests and
 coverage the completion criteria above ask for.
@@ -114,9 +115,12 @@ None is repeated after the fixes.
 ### What happens to a finding
 
 **Reproduce it first.** From the failing input the reviewer gave, write a
-regression test and run it: the finding is reproduced when the test fails, as
-the project's own rules judge a test's failure, for the reason the finding
-claims. A finding with no
+regression test and run it: the finding is reproduced when the test fails for
+the reason the finding claims, as the project's own rules judge a test's
+failure (by default, when the project states none: on an assertion, or with
+the unhandled error the finding names). An import, collection or syntax error
+in the test itself is never a reproduction: fix the test and run it again.
+A finding with no
 failing input — about the tests themselves (one deleted, skipped or
 weakened), dead code, a misleading name or message, a needless cost — is
 reproduced by the lines that show it.
@@ -127,8 +131,8 @@ reproduced by the lines that show it.
    spec asks for, such as a test deleted with the behaviour the spec removes.
    Record what was run and why.
 2. **Deferred**: its regression test also fails at the feature's start for
-   the same reason — the same assertion, or the same unhandled error — so the
-   defect was there before the feature.
+   the same reason, judged as its reproduction was, so the defect was there
+   before the feature.
    The feature's start is `git merge-base HEAD <default branch>`. The default
    branch is `origin/HEAD` when it resolves; else the local branch
    `git config init.defaultBranch` names, if it exists; else `main`, if it

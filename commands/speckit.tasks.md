@@ -6,7 +6,10 @@ constitution wins.
 
 - **The test list, one case at a time.** This replaces "Tests are OPTIONAL"
   above. A story whose code the project's own rules say deserves a test is
-  laid out as its test list: each of its acceptance
+  laid out as its test list. When the project states no such rule, the
+  default is: a story with logic of its own — a branch, a computation, a
+  parse, a state change — deserves one; wiring, getters, wrappers and
+  one-line delegations do not. Such a story is laid out as its test list: each of its acceptance
   scenarios becomes a test task, whose path is the test file, immediately
   followed by the implementation task that makes it pass, whose path is the
   code. Writing every test before any passes is what Kent Beck's Canon TDD

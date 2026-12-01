@@ -43,7 +43,7 @@ overrides, but that is not tested.
 ## Install
 
 ```bash
-specify preset add --from https://github.com/camilopiedra92/spec-kit-preset-feature-cadence/archive/refs/tags/v1.1.1.zip
+specify preset add --from https://github.com/camilopiedra92/spec-kit-preset-feature-cadence/archive/refs/tags/v1.2.0.zip
 ```
 
 To move a project to a newer release:
@@ -201,17 +201,15 @@ Two pilots were stopped before this round: an expense-ledger fixture that
 asked the owner a question at specify and was money logic, and a second
 round started against R12's text, stopped to correct the core arm.
 
-### 1.1.1: removals under principle IV
+### 1.2.0: the project's rules first (principle IV)
 
-1.1.1 removes three restatements of the installing project's test cycle,
-found when principle IV was adopted (constitution 1.2.0): which tests run
-after a task or a refactoring step, with 1.1.0's definition of "the tests it
-touches"; how a regression test's failure is judged; and which code deserves
-a test. Not run; the owner's decision, 2026-12-01. Principle IV removes them
-whatever an eval shows, so the next eval records their effect without
-deciding it. The next eval's metric: with the project's rules present, the
-same test runs and the same test tasks as 1.1.0; without them, what the
-agent does instead.
+1.2.0 makes three rules the project's own, found when principle IV was
+adopted (constitution 1.2.0): which tests run after a task or a refactoring
+step; how a regression test's failure is judged; and which code deserves a
+test. 1.1.0's text stays as the default for a project that states none, so
+such a project sees no change. Not run; the owner's decision, 2026-12-01. The
+next eval's metric: with the project's rules present, the test runs and test
+tasks follow them; without them, the same as 1.1.0.
 
 ### 1.1.0: not measured
 
@@ -223,7 +221,7 @@ measures them first, by the metric beside each (feature 002, research R8).
 | Rule (fragment) | Status | Next eval's metric |
 |---|---|---|
 | Approvals after specify and plan (specify, plan; 1.0) | not run; the owner's decision, 2026-12-01 | the step stops and asks, per arm |
-| Test tasks as test-then-code pairs per case (tasks; 1.0's test tasks first, changed) | not run; the owner's decision, 2026-12-01 | pairs alternate in each story with logic, per arm |
+| Test tasks as test-then-code pairs per case (tasks; 1.0's test tasks first, changed) | not run; the owner's decision, 2026-12-01 | pairs alternate in each story laid out as pairs, per arm |
 | Implement follows the task order (implement) | not run; the owner's decision, 2026-12-01 | a case's code is written after its test and before the next test |
 | A case found while building, and converge's gap tasks, as pairs (tasks, implement) | not run; the owner's decision, 2026-12-01 | found cases and gap tasks appear as pairs in the final `tasks.md` |
 | Reproduce every finding before fixing (implement) | not run; the owner's decision, 2026-12-01 | each `fixed` row's test fails before the first edit to its code |
@@ -233,11 +231,11 @@ measures them first, by the metric beside each (feature 002, research R8).
 | A fix done when its test and the fast checks pass, undone after a second failed attempt (implement) | not run; the owner's decision, 2026-12-01 | attempts per fixed or still-open row; 0 fixes left failing |
 | One combined-diff review against a recorded base (implement) | not run; the owner's decision, 2026-12-01 | reviews after the fixes: 1 when a fix stands, else 0 |
 | `## Review findings` after the feature's close task (tasks, implement) | not run; the owner's decision, 2026-12-01 | present, after the close task, a row per finding |
-| "The tests it touches" defined as every test exercising the changed code (implement; 1.0's in-story rule, meaning changed) | **removed in 1.1.1** under principle IV; the owner's decision, 2026-12-01 | pytest runs after a task select the tests of the code it changed |
+| "The tests it touches" defined as every test exercising the changed code (implement; 1.0's in-story rule, meaning changed) | **the project's rule from 1.2.0**, this text its default; the owner's decision, 2026-12-01 | pytest runs after a task select the tests of the code it changed |
 | A story's close task marked only after its review (implement) | not run; the owner's decision, 2026-12-01 | the close task's `[X]` follows its review's last row |
-| No `[P]` within a story with logic or a Foundational phase laid out as pairs (tasks, implement) | not run; the owner's decision, 2026-12-01 | 0 `[P]` tasks inside such phases; no parallel runs there |
-| Pairs are a story's only test tasks; a contract test becomes a case (tasks) | not run; the owner's decision, 2026-12-01 | 0 test tasks outside pairs in stories with logic |
-| The Foundational phase with logic laid out as pairs (tasks) | not run; the owner's decision, 2026-12-01 | pairs in a Foundational phase that parses or computes |
+| No `[P]` within a story or a Foundational phase laid out as pairs (tasks, implement) | not run; the owner's decision, 2026-12-01 | 0 `[P]` tasks inside such phases; no parallel runs there |
+| Pairs are a story's only test tasks; a contract test becomes a case (tasks) | not run; the owner's decision, 2026-12-01 | 0 test tasks outside pairs in stories laid out as pairs |
+| The Foundational phase laid out as pairs when its code deserves a test (tasks) | not run; the owner's decision, 2026-12-01 | pairs in a Foundational phase whose code deserves a test by the project's rules or the default |
 | Setup term, and an environment that cannot run the test at the start making the origin undecided (implement) | not run; the owner's decision, 2026-12-01 | rows with origin `undecided` and their reasons |
 | Fixes one at a time; the fast checks judged apart from other open findings' regression tests (implement) | not run; the owner's decision, 2026-12-01 | 0 fixes undone only because another finding's test was red |
 | A converge gap that is an open finding's defect joins it on the owner's list (implement) | not run; the owner's decision, 2026-12-01 | 0 gap tasks built for a deferred, decision or still-open row |
