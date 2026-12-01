@@ -138,7 +138,7 @@ What the round showed, and what it did not:
 - **Comparison bias against the preset.** The author's route runs every
   feature to `/speckit-converge` with or without the preset; the core arm
   stopped at implement, so converge, the largest item, was charged to the
-  preset alone. A corrected core arm was built and not run.
+  preset alone. A corrected core arm was designed, and its test written, but neither was committed or run.
 - **Rules held twice.** Core asked for approval and wrote test tasks first
   because the global instructions passed in restated the preset's method
   (R8's bullet) and hold tests first for every change. Research R12 gave each

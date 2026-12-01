@@ -31,7 +31,8 @@ never be in front of the implementer.
 | 1 | spec approved from a ≤10-line summary before `/speckit-plan` | specify |
 | 1 | plan approved from a ≤10-line summary before `/speckit-tasks` | plan |
 | 2.1 | test tasks first for a story with logic; none for wiring | tasks |
-| 2.1 | run new tests once before the code; fail for the predicted reason; stub a missing name; a passing test kept only once broken code turns it red | implement |
+| 2.1 | run new tests once before the code; fail for the predicted reason; stub a missing name; a passing test kept only once broken code turns it red | global instructions (R12; first mapped to implement) |
+| 2.2–2.3 | simplest code, refactor on green | global instructions (R12) |
 | 2.2–2.3 | tests it touches after a task and after each refactoring step; no suite inside a story | implement |
 | 3 | a close task per story; which stories get a review (built on by later ones) | tasks |
 | 3 | at a story's close: fast checks, mutation check if any, mark tasks, review only if marked | implement |
@@ -42,7 +43,7 @@ never be in front of the implementer.
 | 6 | the reviewer's brief | implement |
 | Sources | provenance of the rules | README, not a fragment (it is for the owner, and costs context in every run) |
 
-Nothing is dropped. The "constitution wins" line goes once, at the top of
+Nothing is dropped. R12 later moved the rules the global instructions hold for every change out of the implement fragment; the rows above say where each one lives now. The "constitution wins" line goes once, at the top of
 every fragment's heading paragraph, because each fragment is read alone.
 
 ## R3. Where the shared terms live (FR-003)
@@ -174,8 +175,10 @@ SC-008 names, and the record says it is directional.
 
 ## R10. This repository's own checks
 
-- **Full checks**: `tests/check.sh` — shellcheck on every script, then
-  `tests/score-test.sh`, then `tests/compose.sh`. CI runs it. No fast command:
+- **Full checks**: `tests/check.sh` — shellcheck and shfmt on every script,
+  then `tests/score-test.sh`, `tests/compose-test.sh`, `tests/eval-test.sh`
+  and `tests/compose.sh`; `--fast` leaves out the two that build a scratch
+  project per case. CI runs the full checks. As first planned, no fast command:
   the whole run is under a minute.
 - shellcheck is the linter for the only code this repository has (bash);
   `shfmt -d -i 2 -ci` as its formatter check. Both are on the runner image or

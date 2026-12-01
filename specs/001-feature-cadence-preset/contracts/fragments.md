@@ -39,10 +39,9 @@ Wording may tighten; meaning may not change without an eval run (constitution II
 - Terms: full checks, fast checks, implementer, fresh context (with which
   kind of fresh context fits which job, and why `/code-review` fits neither a
   story's review nor a scoped check).
-- Inside a story: the red run of new tests (fail for the predicted reason;
-  stub a missing name and rerun; a passing test kept only once broken code
-  turns it red); tests a task touches after each task and refactoring step; no
-  suite inside a story.
+- Inside a story: the tests a task or a refactoring step touches; no suite
+  inside a story. The red run, simplest code and refactoring on green belong
+  to the global instructions (research R12), not this fragment.
 - A story's close: fast checks, mutation check if the project has one, mark
   the tasks, a fresh-context review only when the close task says `with review`.
 - The feature's close, in order: full checks; a fresh context runs

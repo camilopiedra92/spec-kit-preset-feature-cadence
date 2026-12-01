@@ -16,7 +16,7 @@ CLI five times). Defined in T003 and named in `CLAUDE.md`.
 - [X] T002 [P] Create `README.md` (what it is, when to use it, install and update commands for the future `v1.0.0` tag, Claude Code only) and `CHANGELOG.md` with an Unreleased section
 - [X] T003 Create `tests/check.sh`: shellcheck and `shfmt -d -i 2 -ci` over `tests/*.sh`, then `tests/score-test.sh`, then `tests/compose-test.sh` unless `--fast`, then `tests/compose.sh`. It starts with the shellcheck and shfmt step; the task that creates each later script adds that script's step
 - [X] T004 [P] Create `.github/workflows/ci.yml` (pinned `SPECKIT_PINNED: v1.4.6`, `tests/check.sh` on push and pull request; `tests/compose.sh` against latest weekly and on demand; action SHAs from constitution-authoring) and `.github/dependabot.yml` for github-actions
-- [ ] T005 Add a Commands section to `CLAUDE.md` naming `tests/check.sh` (full) and `tests/check.sh --fast` (fast), and `tests/eval.sh` with its cost warning
+- [X] T005 Add a Commands section to `CLAUDE.md` naming `tests/check.sh` (full) and `tests/check.sh --fast` (fast), and `tests/eval.sh` with its cost warning
 
 ---
 
@@ -112,3 +112,11 @@ A change in `~/dotfiles`, as one pull request of its own, only once `v1.0.0` exi
 ## Dependencies
 
 US1 blocks every other story. US2, US3 and US4 depend only on US1 (US4 after US3: both edit `commands/speckit.implement.md`). US5 needs US2–US4. The feature close needs US5. US6 needs the `v1.0.0` tag.
+
+## Phase 9: Convergence
+
+- [ ] T033 (owner's list: undecided behaviour, not built) CRITICAL: in `README.md`'s eval record, state per rule whether round 1 showed an effect against core; for the rules that read the same in both arms (approval after specify: asked in all four runs; test tasks before implementation: present in both core runs), either drop the rule from its fragment or record the owner's decision to keep it unmeasured with the reason (the duplication R12 removed) per Constitution III and US5/AC3 (contradicts)
+- [ ] T034 (owner's list: the owner closed the eval, not built) Split `tests/score.sh`'s whole-suite pytest counts into runs inside a story and runs at a close, by position relative to the `tasks.md` close marks, tests first in `tests/score-test.sh` with fixtures on both sides of a close; then rescore the kept round-1 transcripts and record SC-004 per run in `README.md` per SC-004, US5/AC2 and T023 (partial)
+- [X] T035 Correct `README.md`'s "A corrected core arm was built and not run": `tests/eval.sh` gives both arms the same steps and no converge step for core, so say it was designed, not built, or commit it per FR-011 (contradicts)
+- [X] T036 Update research R2's map ("Nothing is dropped", the red run under implement) and `contracts/fragments.md`'s implement section ("Inside a story: the red run…") to point to R12, which moved the red run, simplest code and refactor-on-green to the global instructions per FR-002 (contradicts)
+- [X] T037 Mark T005 `[X]`: `CLAUDE.md`'s Commands section already names `tests/check.sh`, `tests/check.sh --fast` and `tests/eval.sh` with its cost warning per T005 (partial)

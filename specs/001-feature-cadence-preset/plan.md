@@ -22,7 +22,7 @@ isolated from the skill (R7) decides whether it ships.
 
 **Storage**: N/A (eval output on disk under a directory the caller names)
 
-**Testing**: `tests/check.sh` — shellcheck, shfmt, `tests/score-test.sh`, `tests/compose.sh`
+**Testing**: `tests/check.sh` — shellcheck, shfmt, `tests/score-test.sh`, `tests/compose-test.sh`, `tests/eval-test.sh`, `tests/compose.sh`; `--fast` without the two scratch-project tests
 
 **Target Platform**: any project using Spec Kit with the Claude Code integration
 
@@ -69,7 +69,7 @@ commands/
 ├── speckit.implement.md
 └── speckit.converge.md
 tests/
-├── check.sh                   # full checks: shellcheck, shfmt, score-test, compose
+├── check.sh                   # full checks; --fast skips compose-test and eval-test
 ├── compose.sh                 # installs from a tag-shaped archive, checks composition and anchors
 ├── eval.sh                    # runs one arm headless on the fixture, keeps output
 ├── score.sh                   # extracts countable metrics from a run's transcripts
