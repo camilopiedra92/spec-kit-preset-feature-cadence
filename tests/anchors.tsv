@@ -1,3 +1,5 @@
 command	passage
 speckit.converge	a follow-up converge
 speckit.converge	MUST run only after
+speckit.specify	Readiness for the next phase
+speckit.plan	Command ends after Phase 1 design

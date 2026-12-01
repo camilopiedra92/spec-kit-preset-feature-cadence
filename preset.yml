@@ -19,6 +19,16 @@ requires:
 provides:
   templates:
     - type: "command"
+      name: "speckit.specify"
+      file: "commands/speckit.specify.md"
+      description: "Ends with a summary of ten lines or fewer and waits for the owner's approval of the spec"
+      strategy: "append"
+    - type: "command"
+      name: "speckit.plan"
+      file: "commands/speckit.plan.md"
+      description: "Ends with a summary of ten lines or fewer and waits for the owner's approval of the plan"
+      strategy: "append"
+    - type: "command"
       name: "speckit.converge"
       file: "commands/speckit.converge.md"
       description: "Runs once per feature, at its close, in a fresh context; hands back to the implementer's close"
