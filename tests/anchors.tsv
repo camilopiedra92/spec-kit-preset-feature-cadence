@@ -3,3 +3,7 @@ speckit.converge	a follow-up converge
 speckit.converge	MUST run only after
 speckit.specify	Readiness for the next phase
 speckit.plan	Command ends after Phase 1 design
+speckit.tasks	Tests are OPTIONAL
+speckit.tasks	Final Phase: Polish & cross-cutting concerns
+speckit.implement	Validate that tests pass and coverage meets requirements
+speckit.implement	mark the task off as [X]
