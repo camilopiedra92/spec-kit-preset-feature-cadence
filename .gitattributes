@@ -8,3 +8,4 @@ tests/ export-ignore
 specs/ export-ignore
 CLAUDE.md export-ignore
 .editorconfig export-ignore
+.gitignore export-ignore

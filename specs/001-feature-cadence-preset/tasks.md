@@ -36,7 +36,7 @@ CLI five times). Defined in T003 and named in `CLAUDE.md`.
 - [X] T008 [US1] Write `tests/compose.sh <preset-dir>` from constitution-authoring's: reads manifest and fragments from the dir's HEAD, refuses non-`command` or non-`append` templates and any `provides` key besides `templates`, refuses a fragment with frontmatter or no text, checks each anchor in `tests/anchors.tsv` against the core skill, installs from a tag-shaped archive, checks core body verbatim, fragment at the end, description unchanged
 - [X] T009 [US1] Create `tests/anchors.tsv` (header plus the eight passages in research R4) and `commands/speckit.converge.md` holding only its `## Feature cadence` opening sentence, registered in `preset.yml`, so `compose.sh` has a real fragment to compose
 - [X] T010 [US1] Run the tests T006 touches: `tests/compose-test.sh` green, each case still failing for its own reason
-- [ ] T011 [US1] Close US1 with review: per `/speckit-implement`'s story close
+- [X] T011 [US1] Close US1 with review: per `/speckit-implement`'s story close
 
 **Checkpoint**: composition is proven; later stories only add fragment text and anchors.
 
@@ -78,14 +78,14 @@ CLI five times). Defined in T003 and named in `CLAUDE.md`.
 
 ### Tests first
 
-- [ ] T021 [US5] Create transcript fixtures in `tests/fixtures/` (stream-json snippets: an init event with and without a `feature-cadence` skill; Bash tool calls running the full and fast check commands before and after `tasks.md` close marks; Agent launches; `result` events with `total_cost_usd` and usage) and `tests/score-test.sh` asserting `tests/score.sh`'s rows for them, including a refusal for a run whose init lists `feature-cadence`
-- [ ] T022 [US5] Run `tests/score-test.sh` before `score.sh` exists; stub `tests/score.sh` and rerun so each case fails on its expected value
+- [X] T021 [US5] Create transcript fixtures in `tests/fixtures/` (stream-json snippets: an init event with and without a `feature-cadence` skill; Bash tool calls running the full and fast check commands before and after `tasks.md` close marks; Agent launches; `result` events with `total_cost_usd` and usage) and `tests/score-test.sh` asserting `tests/score.sh`'s rows for them, including a refusal for a run whose init lists `feature-cadence`
+- [X] T022 [US5] Run `tests/score-test.sh` before `score.sh` exists; stub `tests/score.sh` and rerun so each case fails on its expected value
 
 ### Implementation
 
-- [ ] T023 [US5] Write `tests/score.sh <out-dir>`: one TSV row per run — arm, run, isolated (yes/no), full-check runs inside stories, fast-check runs, subagent launches, cost USD, input and output tokens
-- [ ] T024 [US5] Write `tests/eval.sh <arm> <runs> <out-dir>` per research R7 and R9: fixture with three stories, `--setting-sources project,local`, global instructions with R8's bullet via `--append-system-prompt-file`, resumed steps, output copied after each step, sessions killed on interrupt
-- [ ] T025 [US5] Write the scoring definitions for the judgement metrics into `README.md` before any run
+- [X] T023 [US5] Write `tests/score.sh <out-dir>`: one TSV row per run — arm, run, isolated (yes/no), full-check runs inside stories, fast-check runs, subagent launches, cost USD, input and output tokens
+- [X] T024 [US5] Write `tests/eval.sh <arm> <runs> <out-dir>` per research R7 and R9: fixture with three stories, `--setting-sources project,local`, global instructions with R8's bullet via `--append-system-prompt-file`, resumed steps, output copied after each step, sessions killed on interrupt
+- [X] T025 [US5] Write the scoring definitions for the judgement metrics into `README.md` before any run
 - [ ] T026 [US5] Warn the owner with a usage estimate, then run `tests/eval.sh core 2 <out>` and `tests/eval.sh preset 2 <out>`, keeping results on disk as they arrive
 - [ ] T027 [US5] Score the runs with `tests/score.sh` and by reading; record setup, tables and the ship decision in `README.md`; drop any rule with no measured effect and record it
 - [ ] T028 [US5] Close US5 without review: per `/speckit-implement`'s story close

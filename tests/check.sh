@@ -3,8 +3,8 @@
 #
 # Usage:  tests/check.sh [--fast]      from the repository root
 #
-# --fast leaves out tests/compose-test.sh, which installs the CLI once per
-# case; it is for a story's close. The full run is for the feature's close and
+# --fast leaves out tests/compose-test.sh and tests/eval-test.sh, which build
+# a scratch Spec Kit project per case; it is for a story's close. The full run is for the feature's close and
 # CI.
 #
 # The linters run through uvx at pinned versions, so this machine and CI run
@@ -28,4 +28,5 @@ uvx --from shfmt-py==4.2.0 shfmt -d "${scripts[@]}"
 echo "ok: shellcheck and shfmt"
 tests/score-test.sh
 [ "$fast" -eq 1 ] || tests/compose-test.sh
+[ "$fast" -eq 1 ] || tests/eval-test.sh
 tests/compose.sh

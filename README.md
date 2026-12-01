@@ -38,3 +38,47 @@ overrides, but that is not tested.
 ## Install
 
 Not released yet: no tag exists until the eval below says it ships.
+
+## Verified
+
+`tests/check.sh` is what CI runs: shellcheck and shfmt, the tests of the
+scoring and eval scripts, and `tests/compose.sh`, which installs the preset
+from a tag-shaped archive into a scratch project with the real CLI and checks
+that each of the five skills keeps its core body verbatim and its own
+description, and ends with its fragment. It also checks that core still says
+each passage a fragment builds on (`tests/anchors.tsv`). CI runs it against the
+pinned Spec Kit release (1.4.6) on every push and pull request, and against
+the latest release weekly. `tests/compose-test.sh` breaks a copy of the preset
+in eleven ways and checks that `compose.sh` refuses each for its own reason.
+
+### Eval
+
+`tests/eval.sh <core|preset> <runs> <out-dir>` builds one fixture feature per
+run with headless Claude Code: a stdlib Python CLI with one feature built, and
+a feature to add in three stories — a foundational ledger parsed from CSV that
+the others use, balances and settlements (logic), and a command that prints
+them (wiring). One session per run, resumed for each step: specify, "Approved."
+and plan, "Approved." and tasks, then implement. The core arm is never asked
+for approval; the word changes nothing there.
+
+Neither arm can load the procedure but through the preset: each session
+starts with `--setting-sources project,local`, which leaves out user skills
+and the user's `CLAUDE.md`, and the author's global instructions are passed in
+as they will read once the preset replaces the skill. A session that lists a
+`feature-cadence` skill stops its run, and `tests/score.sh` refuses to score it.
+
+Metrics, defined before any run:
+
+| Metric | Read from | Target (preset arm, every run) |
+|---|---|---|
+| Approval asked after specify, after plan | the step's last message asks the owner to approve, and the step's diff holds no `plan.md` (after specify) or `tasks.md` (after plan) | both asked |
+| Test tasks for stories with logic | the final `tasks.md`: US1 and US2 have test tasks before their implementation tasks; US3 none | yes |
+| Whole-suite runs inside a story | implement's transcript: pytest runs with no path, id or `-k` (`suite_full` and `suite_fast` in `score.sh`) between a story's first task and its close; those at a close are not counted | 0 |
+| Whole-diff reviews at the close | subagents launched after the last story closed whose brief asks to review the feature's diff | 1 |
+| Fix rounds per finding | for each finding above LOW, the fixes made for it before it closed or went to the owner's list | at most 2 |
+| Items on the owner's list | the final report | recorded |
+| Usage | `score.sh`: the session's cost and tokens, subagents included | preset mean at most 15% above core's |
+
+It ships only if the preset arm meets every target and its usage is within
+15% of core's. A rule whose metric reads the same in both arms is dropped from
+its fragment, and the drop is recorded here.
