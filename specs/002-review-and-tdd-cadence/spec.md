@@ -90,15 +90,18 @@ Then the first ending that applies, in this order:
 
 1. not reproduced, or a preference or style point → **dismissed**, with what
    was run and why;
-2. its regression test also fails on an assertion at the feature's start (the
-   commit the feature branch started from) → **pre-existing**, **deferred** to
-   the owner's list;
+2. its regression test also fails at the feature's start, on an assertion
+   for the same reason → **pre-existing**, **deferred** to the owner's list;
 3. more than one reasonable fix, each deciding behaviour the spec did not →
    **decision** on the owner's list, with the options and a recommendation;
-4. otherwise → **fixed** behind its regression test, whatever its severity.
+4. otherwise → **fixed** behind its regression test (for a finding about the
+   tests, by restoring the test), whatever its severity.
 
-Severity (HIGH, MEDIUM, LOW) is recorded from the reproduced impact; it orders
-the owner's list and gates no ending.
+A regression test for a finding that is not fixed is removed after its row
+records its input, its assertion and the command that ran it, so the suite
+stays green without a skipped or expected-to-fail test. Severity (HIGH,
+MEDIUM, LOW) is recorded from the reproduced impact; it orders the owner's
+list and gates no ending.
 
 **Why this priority**: Fixing every finding builds what nobody asked for;
 fixing by severity alone leaves small defects the change introduced. A finding
@@ -132,20 +135,23 @@ implement skill's text and the `## Review findings` row it produces.
 
 ### User Story 3 - One review of the combined fix diff ends the close (Priority: P1)
 
-Before the first fix at the feature's close, the implementer records the base:
-the tree of the working copy, written through a throwaway index so neither a
-branch nor the owner's index changes. After the last fix, one fresh context
-reviews the diff from that base to the working copy, given the fixed findings
-and the spec, and answers only: is each fixed finding closed, and did the
-fixes introduce a defect (any severity, with its failing input). Its findings
-end by User Story 2's order once; what is still open after that goes to the
-owner's list. No further review runs. Converge still runs once.
+After the whole-diff review's findings are all reproduced and have their
+endings, and before the first fix, the implementer records the base: the tree
+of the working copy, written through a throwaway index started from `HEAD`, so
+neither a branch nor the owner's index changes. After the last fix, one fresh
+context reviews the diff from that base to the working copy, given the fixed
+findings and the spec, and is asked two things: is each fixed finding closed,
+and did the fixes introduce a defect (any severity, with its failing input).
+Every finding it reports is reproduced and ends by User Story 2's order, once;
+what is still open after its one fix goes to the owner's list. No further
+review runs. Converge still runs once.
 
 **Why this priority**: 1.0 checked each fix alone, so a defect born where two
-fixes interact was caught only by tests. Reviewing only what changed since
-the last review is how Gerrit's patch-set diffs and Bugbot's incremental
-review work, and a second round is where most of the gain of repeated rounds
-lies, without a loop that waits for a clean pass and never ends.
+fixes interact was caught only by tests. Reviewing what changed since the last
+review is how Gerrit's patch-set diffs and Bugbot's incremental review work,
+and a second round is where most of the gain of repeated rounds lies, without
+a loop that waits for a clean pass and never ends: the bound is that it runs
+once, not what it may report.
 
 **Independent Test**: Walk a close with two interacting fixes through the
 composed implement skill and count the reviews it prescribes and their inputs.
@@ -155,9 +161,9 @@ composed implement skill and count the reviews it prescribes and their inputs.
 1. **Given** the whole-diff review produced findings that were fixed, **When**
    the fixes are done, **Then** exactly one fresh-context review runs over the
    diff from the base, and no per-fix check runs.
-2. **Given** the combined-diff review reports a defect in code no fix touched,
-   **When** its report is read, **Then** it is not acted on: the whole-diff
-   review already covered that code.
+2. **Given** the combined-diff review reports a defect outside the fixes'
+   lines, **When** it is triaged, **Then** it is reproduced and ends by User
+   Story 2's order like any finding, within the same single round.
 3. **Given** a finding of the combined-diff review that is still open after
    its one fix, **When** the close ends, **Then** it is on the owner's list as
    still open.
@@ -196,13 +202,14 @@ when the README records it; the known bias would make the next eval wrong.
 
 - A story with logic but a single acceptance scenario: one test task, one
   implementation task.
-- A fix turns another test red: the fix is not done until the tests it touches
-  pass; it is reworked before the next finding, and the combined-diff review
-  sees the result.
+- A fix turns another test red: the fix is done only when the fast checks
+  pass. A fix that still fails them after a second attempt is undone, and its
+  finding ends still open on the owner's list.
 - A regression test cannot run at the feature's start because what it calls
   did not exist then: the defect is not pre-existing.
 - The working copy is clean when the base is recorded: the base is the tree of
-  `HEAD`, which the same command yields.
+  `HEAD`, which the same command yields, tracked files that match `.gitignore`
+  included.
 - A project whose constitution says otherwise: the constitution wins, as the
   fragments already state.
 - A project outside git: out of scope; the reviews already need a diff.
@@ -228,24 +235,33 @@ when the README records it; the known bias would make the next eval wrong.
   show it.
 - **FR-006**: The implement fragment MUST end each finding by the first that
   applies of: dismissed (not reproduced, or a preference or style point);
-  deferred (its regression test also fails on an assertion at the feature's
-  start, run in a temporary worktree of the commit the feature branch started
-  from); decision (more than one reasonable fix, each deciding behaviour the
-  spec did not); fixed (otherwise), at any severity.
+  deferred (its regression test also fails at the feature's start, on an
+  assertion for the same reason, run in a temporary worktree of that commit);
+  decision (more than one reasonable fix, each deciding behaviour the spec did
+  not); fixed (otherwise), at any severity. A finding about the tests is
+  introduced when the feature's diff holds the lines that show it, and is fixed
+  by restoring the test.
+- **FR-006a**: A regression test for a finding not fixed MUST be removed once
+  its row records its input, its assertion and the command that ran it.
+- **FR-006b**: A fix MUST be done only when the fast checks pass; one still
+  failing them after a second attempt is undone, and its finding ends still
+  open.
 - **FR-007**: Severity MUST be HIGH, MEDIUM or LOW from the reproduced impact,
-  defined in the fragment, recorded per finding and gating no ending.
+  as research R4 defines them, stated in the fragment, recorded per finding and
+  gating no ending.
 - **FR-008**: The per-fix scoped check MUST be replaced by one fresh-context
   review of the diff from the base to the working copy, given the fixed
-  findings and the spec, answering only whether each fixed finding is closed
-  and whether the fixes introduced a defect; it runs only when something was
+  findings and the spec, asking whether each fixed finding is closed and
+  whether the fixes introduced a defect; it runs only when something was
   fixed, once.
-- **FR-009**: The base MUST be the tree of the working copy before the first
-  fix, written through a throwaway index, and recorded in `## Review
-  findings`; the combined diff MUST be taken the same way, so files the fixes
-  create are included and the owner's index is never changed.
-- **FR-010**: Findings of the combined-diff review MUST end by FR-005 and
-  FR-006 once; what is still open goes to the owner's list; no further review
-  runs. A defect it reports in code no fix touched is not acted on.
+- **FR-009**: The base MUST be recorded after every whole-diff finding is
+  reproduced and has its ending, and before the first fix: the tree of the
+  working copy written through a throwaway index started from `HEAD`, recorded
+  in `## Review findings`. The combined diff MUST be taken the same way, so
+  files the fixes create are included and the owner's index never changes.
+- **FR-010**: Every finding of the combined-diff review MUST end by FR-005 and
+  FR-006, once; what is still open after its one fix goes to the owner's list;
+  no further review runs.
 - **FR-011**: Findings of a story's close review MUST end by FR-005 and FR-006;
   no combined-diff review runs at a story's close.
 - **FR-012**: Converge MUST still run once per feature, unchanged.
@@ -258,8 +274,9 @@ when the README records it; the known bias would make the next eval wrong.
   reported with their reasons, apart from the list.
 - **FR-015**: Every fragment MUST still compose under constitution I and II.
 - **FR-016**: The README MUST record, per changed rule and for 1.0's two
-  unmeasured rules, "not run", the owner's decision and date, and the metric
-  the next eval uses; and cite the sources the rules rest on with their dates.
+  unmeasured rules (the approvals after specify and plan; test tasks in
+  `tasks.md`), "not run", the owner's decision and date, and the metric the
+  next eval uses; and cite the sources the rules rest on with their dates.
 - **FR-017**: The eval harness's core arm MUST run `/speckit-converge` and
   `/speckit-implement` after implement, and its test MUST show it.
 
@@ -271,8 +288,9 @@ when the README records it; the known bias would make the next eval wrong.
   severity, an origin (introduced or pre-existing) and an ending.
 - **Base**: the tree of the working copy before the first fix of the feature's
   close.
-- **Feature's start**: the commit the feature branch started from, where a
-  regression test decides whether a defect is pre-existing.
+- **Feature's start**: `git merge-base HEAD <default branch>`, the default
+  branch being the remote's (`origin/HEAD`) when there is one, else the local
+  one; where a regression test decides whether a defect is pre-existing.
 - **Owner's list**: deferred, decision and still-open rows, and converge's
   `(owner's list)` tasks.
 
@@ -298,7 +316,6 @@ when the README records it; the known bias would make the next eval wrong.
 
 - The pinned CLI stays 1.4.6; no core command changes, and no new core passage
   is anchored.
-- The feature branch's start is `git merge-base HEAD <default branch>`.
 - 1.1.0's layout assumes a cycle per case in the project's own rules; for the
   owner that is dotfiles PR #179, which in turn merges only with the bump to
   1.1.0, so neither contradicts the other on any `main`.

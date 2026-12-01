@@ -25,16 +25,18 @@ new core passage is named, so `tests/anchors.tsv` is unchanged.
   project's own rules' and is not restated (R1).
 - **A story's close**, step 3: a `with review` close's findings end as in "What
   happens to a finding"; no combined-diff review runs there.
-- **The feature's close**, after converge and the whole-diff review: if a
-  finding will be fixed, record the base first (R6); end the findings; if
-  anything was fixed, one combined-diff review, its findings ending once; then
-  the final full checks and mutation check. Converge and the whole-diff review
-  each still run once.
+- **The feature's close**, after converge and the whole-diff review: reproduce
+  every finding and give it its ending; if any ends fixed, record the base
+  (R6), then fix them; if anything was fixed, one combined-diff review, its
+  findings ending once; then the final full checks and mutation check.
+  Converge and the whole-diff review each still run once.
 - **"What happens to a finding"** is rewritten: reproduce first (R3); the four
   endings in R5's order with the run at the feature's start; severity from
-  reproduced impact, defined, gating nothing (R4); a fix is done when the tests
-  it touches pass; each finding a row of `## Review findings` (data-model.md);
-  the owner's list as defined there. The scoped check and "above LOW / LOW" go.
+  reproduced impact, defined, gating nothing (R4); a fix is done when the fast
+  checks pass, undone after a second failed attempt (still open); a regression
+  test for a finding not fixed removed once its row records it; each finding a
+  row of `## Review findings` (data-model.md); the owner's list as defined
+  there. The scoped check and "above LOW / LOW" go.
 - **The reviewer's brief** keeps its rules and gains, for the combined-diff
   review: the diff from the base, the fixed findings and the spec, and only
   R6's two questions.

@@ -67,8 +67,9 @@ reviewer edits nothing, and its claim is what is being checked.
 **Decision**: from the reproduced impact; it orders the owner's list and gates
 no ending (R5).
 
-- **HIGH**: on an input an acceptance scenario uses, a wrong result; on any
-  input, lost or corrupted data, a crash, or a security exposure.
+- **HIGH**: on an input an acceptance scenario uses, a wrong result or an
+  unhandled error; on any input, lost or corrupted data, or a security
+  exposure.
 - **MEDIUM**: on any other input the spec allows, a wrong result or an
   unhandled error; or a test deleted, skipped or weakened.
 - **LOW**: no wrong result on any input the spec allows: a misleading message
@@ -84,15 +85,27 @@ rejected, R5.
 
 1. Not reproduced, or a preference or style point → **dismissed**, with what
    was run and why.
-2. Its regression test also fails on an assertion at the feature's start →
-   **deferred** (pre-existing). The feature's start is
-   `git merge-base HEAD <default branch>`; the test runs in a temporary
-   worktree of it (`git worktree add --detach`, removed after). A test that
-   cannot run there because what it calls did not exist is not a reproduction
-   at the start: the defect is the feature's.
+2. Its regression test also fails at the feature's start, on an assertion for
+   the same reason → **deferred** (pre-existing). The feature's start is
+   `git merge-base HEAD <default branch>`, the default branch being
+   `origin/HEAD` when there is a remote, else the local one; the test runs in a
+   temporary worktree of it (`git worktree add --detach`, removed after). A
+   test that cannot run there because what it calls did not exist, or that
+   fails for another reason, is not a reproduction at the start: the defect is
+   the feature's. A finding about the tests is the feature's when its diff
+   holds the lines that show it.
 3. More than one reasonable fix, each deciding behaviour the spec did not →
    **decision**, with the options and a recommendation.
-4. Otherwise → **fixed** behind its regression test, at any severity.
+4. Otherwise → **fixed** behind its regression test, at any severity; a
+   finding about the tests is fixed by restoring the test. A fix is done when
+   the fast checks pass; one still failing them after a second attempt is
+   undone and ends **still open** (the global instructions: a third failed fix
+   is a design conversation).
+
+A regression test for a finding that is not fixed is removed once its row
+records the input, the assertion and the command: kept, it would fail every
+later run of the checks, and kept as skipped or expected-to-fail it would be
+an escape hatch without a fix in sight.
 
 **Why**: Google labels comments Nit / Optional / FYI so "authors may [not]
 interpret all comments as mandatory"; Conventional Comments: a nitpick is
@@ -113,22 +126,26 @@ the tree of the working copy, written through a throwaway index —
 
 ```sh
 idx=$(mktemp) && rm "$idx"
+GIT_INDEX_FILE="$idx" git read-tree HEAD
 GIT_INDEX_FILE="$idx" git add -A && GIT_INDEX_FILE="$idx" git write-tree
 rm -f "$idx"
 ```
 
-— and write it in `## Review findings`. After the last fix, the combined diff
-is taken the same way: `GIT_INDEX_FILE="$idx" git add -A && GIT_INDEX_FILE="$idx"
-git diff --cached <base>`. One fresh context reviews it, given the fixed
-findings and the spec, and answers only: is each fixed finding closed, did the
-fixes introduce a defect (any severity, with its failing input). Its findings
-end by R3–R5 once; still open → owner's list. A defect it reports in code no
-fix touched is not acted on. No further review. None at a story's close.
+— taken after every whole-diff finding is reproduced and has its ending
+(so their regression tests are in it) and before the first fix, and written in
+`## Review findings`. After the last fix, the combined diff is taken the same
+way, ending in `git diff --cached <base>`. One fresh context reviews it, given
+the fixed findings and the spec, and is asked: is each fixed finding closed,
+did the fixes introduce a defect (any severity, with its failing input). Every
+finding it reports ends by R3–R5, once; still open → owner's list. No further
+review. None at a story's close.
 
-**Proved** (2026-12-01, git 2.56, scratch repository): on a clean tree the base
-equals `HEAD^{tree}`; a file created after the base appears in the combined
-diff; the owner's index and untracked files are unchanged. The same pattern
-writes the eval's step diffs (`tests/eval.sh`).
+**Proved** (2026-12-01, git 2.56, scratch repositories): on a clean tree the
+base equals `HEAD^{tree}`, including a tracked file that matches `.gitignore`
+(without `read-tree HEAD` first it was left out: a fresh-context review found
+this, and a scratch run confirmed it); a file created after the base and an
+edit to the tracked ignored file both appear in the combined diff; the owner's
+index and untracked files are unchanged.
 
 **Why**: Gerrit diffs one patch set against the next; Bugbot reviews "only
 what's new since the last review", because a full re-review "can result in
@@ -136,8 +153,8 @@ new flags on code it had already reviewed and approved"; Fagan's follow-up
 verifies the rework. arXiv 2604.10508: "two repair rounds capture the majority
 (76–95%) of achievable gains". Two rounds — the whole diff, then the fixes —
 is that shape, and the combined diff sees fixes that interact. No severity
-threshold: an introduced defect is fixed at any severity (R5); the round is
-bounded by running once.
+threshold, and no limit on what it may report: an introduced defect is fixed at
+any severity (R5), and the round is bounded by running once.
 
 **Alternatives**: per-fix scoped checks (1.0) — blind to interactions.
 Re-review until clean — does not end. `git stash create` — prints nothing on a
@@ -174,9 +191,15 @@ the decision, its date and the metric the next eval uses:
 | Combined-diff review | reviews after the fixes: 1 when something was fixed, else 0 |
 | `## Review findings` | present, after the close task, a row per finding |
 
-The harness's known bias is fixed now: the core arm runs `/speckit-converge`
-and `/speckit-implement` after implement, as the owner's route does, so the
-next eval compares like with like. Scoring columns for these metrics are left
+The harness's known bias is fixed now. After tasks, the arms run:
+
+- core: `/speckit-implement`, `/speckit-converge`, `/speckit-implement`, as the
+  owner's route does without the preset;
+- preset: `/speckit-implement`, whose feature close runs converge in a fresh
+  context and the reviews.
+
+Both now run converge, the cost 1.0 charged to the preset alone. The reviews
+remain the preset's only: they are among the rules being measured. Scoring columns for these metrics are left
 to that eval: nothing reads them before it.
 
 **Alternatives**: run the eval — the owner declined, for the weekly usage
