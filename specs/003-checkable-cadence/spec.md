@@ -18,6 +18,29 @@ when to commit or how a story's diff is taken; that a feature integrates as
 one pull request at its end; and that the fragments countermand core text
 instead of replacing it. The owner asked for the recommended fix to each.
 
+## Clarifications
+
+### Session 2026-12-01
+
+The owner approved the spec and delegated each answer to the recommended
+option.
+
+- Q: How does a command know which files are tests, in a project of any
+  language? → A: From `tasks.md`: every test task names its test file, and
+  those paths are the feature's tests. No project configuration.
+- Q: Where does a command read which id a test covers? → A: In the test
+  task's line in `tasks.md`. The test itself also carries the id, in its
+  name or a comment, for a person reading it; no command reads test code.
+- Q: What form do ids take? → A: `US<n>-AS<m>` for a story's acceptance
+  scenarios, `EC-<nnn>` for edge cases, `FR-<nnn>` for functional
+  requirements. Success criteria are measured at the close, not covered by
+  the test list.
+- Q: How is a commit tied to its task? → A: Its message starts with the
+  task's id (`T012: ...`); a close commit starts with the close task's id.
+- Q: When a project states no rule on delivering per story, what happens? →
+  A: One pull request for the feature, as today. A story marked deliverable
+  is delivered on its own only where the project's rules say so.
+
 ## User Scenarios & Testing *(mandatory)*
 
 The actors are the **owner** (approves specs, plans and amendments, decides
@@ -95,8 +118,9 @@ command names the file and the commit.
 **Acceptance Scenarios**:
 
 1. **Given** a case laid out as a pair, **When** the agent builds it, **Then**
-   the test task's commit holds the test and not the code, and the
-   implementation task's commit follows it.
+   the test task's commit holds the test and not the code, the
+   implementation task's commit follows it, and each message starts with its
+   task's id.
 2. **Given** a story's close task, **When** it completes, **Then** a commit
    marks it, and the story's diff is the range from the previous close (or
    the feature's start) to that commit.
@@ -302,7 +326,8 @@ building it alone leaves the project's full checks green.
    on its own.
 2. **Given** such a story and a project whose rules deliver per story,
    **When** its close completes, **Then** the full checks run and the story
-   is offered as a pull request before the next story begins.
+   is offered as a pull request before the next story begins; in a project
+   that states no such rule, the feature is one pull request.
 3. **Given** a story delivered on its own, **When** the feature's close runs,
    **Then** converge and the whole-diff review cover the whole feature, and
    the reviews' ranges start where the delivered story ended.
@@ -384,9 +409,8 @@ its metric.
   coverage command asks for at least one.
 - **EC-007**: an id named by a test task that the spec does not hold: the
   coverage command names it and fails.
-- **EC-008**: a project that names no test paths: the listing command cannot
-  tell tests from code; it says so and fails with the unreadable status
-  rather than list nothing.
+- **EC-008**: a test task that names no file: the commands cannot tell which
+  file is its test; the cadence command names the line and fails.
 - **EC-009**: an amendment the owner rejects: the spec keeps its text, the
   rejected amendment stays recorded as rejected, and the case goes to the
   owner's list.
@@ -400,7 +424,7 @@ its metric.
   every violation with its line, succeeds on none, fails on any, and fails
   with a different status when it cannot read its input.
 - **FR-002**: That command MUST check: pairs alternate in a story laid out as
-  pairs; no `[P]` inside such a story; an implementation task of a pair names
+  pairs; a test task names its test file and the id it covers; no `[P]` inside such a story; an implementation task of a pair names
   its test task; a close task ends each story's phase and the foundational
   phase; `Close the feature` exists; `## Review findings` follows it; each
   row's values and combinations are allowed and its evidence is not empty;
@@ -410,15 +434,17 @@ its metric.
   declare a version it knows, reporting any other as not checked.
 - **FR-004**: The implement fragment MUST have each test task and each
   implementation task committed on its own, the test's first, each commit
-  holding only that task's paths, and each close committed.
+  holding only that task's paths and its message starting with the task's
+  id, and each close committed the same way.
 - **FR-005**: The implement fragment MUST define a story's diff and the
   feature's diff as commit ranges, and hand each review its range.
 - **FR-006**: The preset MUST provide a command that lists, over a commit
-  range, every test file changed by a commit later than the one that
-  introduced it, with that commit; the reviewer's brief MUST carry its
+  range, every test file (the files the feature's test tasks name) changed
+  by a commit later than the one that introduced it, with that commit; the reviewer's brief MUST carry its
   output.
 - **FR-007**: The specify fragment MUST have every acceptance scenario, edge
-  case and functional requirement carry an id unique in the spec.
+  case and functional requirement carry an id unique in the spec:
+  `US<n>-AS<m>`, `EC-<nnn>` and `FR-<nnn>`.
 - **FR-008**: The tasks fragment MUST build a story's test list from its
   acceptance scenarios, its edge cases and each functional requirement no
   scenario exercises; MUST give a wiring-only story one test through its
@@ -446,7 +472,9 @@ its metric.
   its own with no test file changed, followed by the fast checks.
 - **FR-016**: The tasks fragment MUST mark each story as deliverable on its
   own or not, and the implement fragment MUST run the full checks at the
-  close of a story delivered on its own.
+  close of a story delivered on its own. Whether a deliverable story is
+  delivered on its own is the project's rule; with none, the feature is one
+  pull request.
 - **FR-017**: The composed commands and the resolved tasks template MUST NOT
   contain a passage this version replaces, and no fragment may state that it
   overrides text above it.
@@ -466,8 +494,8 @@ its metric.
 
 ### Key Entities
 
-- **Id**: the name of one acceptance scenario, edge case or functional
-  requirement, unique in its spec; what a test task and a not-tested record
+- **Id**: the name of one acceptance scenario (`US<n>-AS<m>`), edge case
+  (`EC-<nnn>`) or functional requirement (`FR-<nnn>`), unique in its spec; what a test task and a not-tested record
   refer to.
 - **Layout declaration**: the line in `tasks.md` naming the layout version
   `/speckit-tasks` used; what decides whether the cadence command checks the
