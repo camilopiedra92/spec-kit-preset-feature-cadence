@@ -29,9 +29,10 @@ requirements" above with the checks below, which say when each suite runs.
 
 Run the tasks in the order `tasks.md` gives: for a story with logic, each
 case's test task and then its implementation task, so each case is built
-before the next begins. Within such a story nothing runs in parallel, whatever
-a task's `[P]` says ("parallel tasks [P] can run together" above holds across
-stories). How a case's test is seen to fail and is made to pass
+before the next begins. Within such a story, and within a Foundational phase
+laid out the same way, nothing runs in parallel, whatever a task's `[P]`
+says; "parallel tasks [P] can run together" above still holds in the other
+phases, and phases still run one after another. How a case's test is seen to fail and is made to pass
 is the project's own rules', not this section's. A case found while building
 is added to `tasks.md` as a test task and its implementation task at the end
 of its story, before the story's close task, and built in turn.
@@ -71,7 +72,9 @@ At the `Close the feature` task, in this order:
    - A task that closes a gap between the code and the spec (`missing`,
      `partial`, `contradicts`) is replaced in `tasks.md` by a test task and
      its implementation task, and built in that order; a gap that is only
-     wiring gets the implementation task alone.
+     wiring gets the implementation task alone. A gap that is the defect of a
+     finding already ended deferred, decision or still open is not built: it
+     joins that finding on the owner's list.
    - A task that would decide behaviour the spec never decided, and every
      `unrequested` task (keeping or removing code nobody asked for is the
      owner's call), is not built: it goes on the owner's list, because
@@ -87,17 +90,19 @@ At the `Close the feature` task, in this order:
    `HEAD`, so neither a branch nor the owner's index changes:
 
    ```sh
-   idx=$(mktemp) && rm "$idx"
+   idx="$(git rev-parse --absolute-git-dir)/feature-cadence.index"
    GIT_INDEX_FILE="$idx" git read-tree HEAD
    GIT_INDEX_FILE="$idx" git add -A && GIT_INDEX_FILE="$idx" git write-tree
-   rm -f "$idx"
    ```
+
+   The index lives in the git directory, beside git's own state, and
+   `read-tree` resets it on every use.
 
    Write the printed tree on a `Base:` line under `## Review findings`. Then
    make the fixes.
 7. If at least one fix stands, a fresh context reviews the combined fix diff,
    once, with the reviewer's brief and its additions for this review. Take
-   that diff the same way: a new throwaway index, `git read-tree HEAD`,
+   that diff the same way: the same index, `git read-tree HEAD`,
    `git add -A`, then `git diff --cached <base>`. Every finding it reports
    ends as in "What happens to a finding".
 8. After the last change to the code, run the full checks and, if the
@@ -127,27 +132,32 @@ reproduced by the lines that show it.
 2. **Deferred**: its regression test also fails at the feature's start for
    the same reason — the same assertion, or the same unhandled error — so the
    defect was there before the feature.
-   The feature's start is `git merge-base HEAD <default branch>`, the default
-   branch being `origin/HEAD` when it resolves, else
-   `git config init.defaultBranch`, else `main`. Run the test there in a
-   temporary worktree (`git worktree add --detach`, removed afterwards), with
-   the setup run and the regression test copied in alone: a new test file
-   holding only that test and the imports it uses itself. A test that cannot
-   run there because what it calls did not exist, or that fails for another
-   reason, does not reproduce at the start: the defect is the feature's. A
+   The feature's start is `git merge-base HEAD <default branch>`. The default
+   branch is `origin/HEAD` when it resolves; else the local branch
+   `git config init.defaultBranch` names, if it exists; else `main`, if it
+   exists. Run the test there in a temporary worktree (`git worktree add
+   --detach`, removed with `git worktree remove --force`), with the setup run
+   and the regression test written in alone: a new test file holding only that
+   test and the imports it uses itself, run with the command that runs the
+   fast checks. A test that cannot run there because what it calls did not
+   exist at the start, or that fails there for another reason, does not
+   reproduce at the start: the defect is the feature's. A
    finding reproduced by the lines that show it is the feature's when the
    feature's diff holds those lines, and deferred when it does not. When the
    setup fails, or `HEAD` is on the
-   default branch, the origin is undecided: the finding ends as a decision,
-   with that reason.
+   default branch, or no default branch is found, or the test cannot run at
+   the start because of the environment (a dependency or tool the feature did
+   not add is missing), the origin is undecided: the finding ends as a
+   decision, with that reason.
 3. **Decision**: more than one reasonable fix, each deciding behaviour the
    spec did not. The owner chooses; give the options and recommend one.
 4. **Fixed**: otherwise, at any severity, behind its regression test; a
    finding about the tests is fixed by restoring the test.
 
-A fix is done when its regression test, if it has one, and the fast checks
-pass. One that still fails either after a second attempt is undone, and its
-finding ends **still open**. A regression test for a finding that is not
+Fix the findings one at a time. A fix is done when its regression test, if it
+has one, passes and the fast checks fail on nothing but the regression tests
+of findings not fixed yet. One that still fails either after a second attempt
+is undone, and its finding ends **still open**. A regression test for a finding that is not
 fixed is removed once its row records the input, the assertion and the
 command that ran it: kept, it would fail every later run of the checks, or,
 for a dismissed finding, test what nobody asked for.

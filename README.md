@@ -172,7 +172,7 @@ Per rule, what round 1 showed against core:
 | Approval after specify and after plan (specify, plan) | none visible: core asked too, because R8's global bullet restated it | **kept unmeasured** on the owner's decision: R12 removed the global copy, so the preset is now its only owner; the next eval measures it first |
 | Test tasks first for a story with logic (tasks) | none visible: core wrote test tasks too, from the global tests-first rule; it does not reach `tasks.md` past core's "Tests are OPTIONAL" when that rule is absent | **superseded in 1.1.0** by test-then-code pairs; see "1.1.0: not measured" |
 | Close task per story, with or without review (tasks) | shown: present in both preset runs, absent in core | kept |
-| No suite inside a story; fast checks at a story's close (implement) | shown: 0 inside a story in both preset runs | kept |
+| No suite inside a story; fast checks at a story's close (implement) | shown: 0 inside a story in both preset runs | kept; in 1.1.0 "the tests it touches" is defined (see "1.1.0: not measured") |
 | Story review only when later stories build on it (tasks, implement) | shown: US1 and US2 reviewed, US3 not, in both runs | kept |
 | Feature close in order, converge once in a fresh context, one whole-diff review (implement, converge) | shown: once each in both runs; core ran no converge and one `/code-review` | kept |
 | A finding ends after at most two fix rounds; LOWs to the owner's list (implement) | shown: one round per finding; 8 and 9 items listed | **superseded in 1.1.0** by endings by kind and two attempts per fix; see "1.1.0: not measured" |
@@ -221,6 +221,17 @@ measures them first, by the metric beside each (feature 002, research R8).
 | A fix done when its test and the fast checks pass, undone after a second failed attempt (implement) | not run; the owner's decision, 2026-12-01 | attempts per fixed or still-open row; 0 fixes left failing |
 | One combined-diff review against a recorded base (implement) | not run; the owner's decision, 2026-12-01 | reviews after the fixes: 1 when a fix stands, else 0 |
 | `## Review findings` after the feature's close task (tasks, implement) | not run; the owner's decision, 2026-12-01 | present, after the close task, a row per finding |
+| "The tests it touches" defined as every test exercising the changed code (implement; 1.0's in-story rule, meaning changed) | not run; the owner's decision, 2026-12-01 | pytest runs after a task select the tests of the code it changed |
+| A story's close task marked only after its review (implement) | not run; the owner's decision, 2026-12-01 | the close task's `[X]` follows its review's last row |
+| No `[P]` within a story with logic or a Foundational phase laid out as pairs (tasks, implement) | not run; the owner's decision, 2026-12-01 | 0 `[P]` tasks inside such phases; no parallel runs there |
+| Pairs are a story's only test tasks; a contract test becomes a case (tasks) | not run; the owner's decision, 2026-12-01 | 0 test tasks outside pairs in stories with logic |
+| The Foundational phase with logic laid out as pairs (tasks) | not run; the owner's decision, 2026-12-01 | pairs in a Foundational phase that parses or computes |
+| Setup term, and an environment that cannot run the test at the start making the origin undecided (implement) | not run; the owner's decision, 2026-12-01 | rows with origin `undecided` and their reasons |
+| Fixes one at a time; the fast checks judged apart from other open findings' regression tests (implement) | not run; the owner's decision, 2026-12-01 | 0 fixes undone only because another finding's test was red |
+| A converge gap that is an open finding's defect joins it on the owner's list (implement) | not run; the owner's decision, 2026-12-01 | 0 gap tasks built for a deferred, decision or still-open row |
+
+The eval runs each feature on a branch `feature`, as a project does: on the
+default branch every finding's origin would be undecided.
 
 Before that eval: the close records its base with commands prefixed by
 `GIT_INDEX_FILE=`, and whether `--allowedTools` patterns such as

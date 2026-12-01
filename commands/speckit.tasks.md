@@ -17,10 +17,13 @@ constitution wins.
   and a task no case needs, such as wiring or logging, follows the last pair,
   before the close. These pairs are the story's only test tasks: a test the
   rules above would add, such as a contract test, becomes a case with its own
-  pair. Within such a story no task is marked `[P]`: a pair runs
-  in order and before the next; stories may still run in parallel with each
-  other. A story that is only wiring gets no test tasks, and neither do
-  getters, wrappers or one-line delegations.
+  pair. Within such a story no task is marked `[P]`, and its parallel
+  example says it has none: a pair runs in order and before the next. Phases
+  still run one after another, as above. The Foundational phase, when it holds
+  logic of its own, is laid out the same way: its cases are the behaviours the
+  stories need from it, taken from the spec and the plan. A story that is
+  only wiring gets no test tasks, and neither do getters, wrappers or one-line
+  delegations.
 - **A close task per story.** Each story's phase ends with a close task,
   marked `with review` when later stories build on it — a story that defines
   an interface, a schema or a contract another story consumes — and

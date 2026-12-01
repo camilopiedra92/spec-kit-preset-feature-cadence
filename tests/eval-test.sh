@@ -34,6 +34,7 @@ while [ $# -gt 0 ]; do
   shift
 done
 cp "$prompt_file" "$CALLS.global"
+git branch --show-current >> "$CALLS.branch"
 presets=$(find .specify/presets -mindepth 1 -maxdepth 1 -type d -exec basename {} \; 2> /dev/null | tr '\n' ' ')
 printf '%s\t%s\t%s\t%s\n' "${prompt%% *}" "$resume" "$sources" "${presets:-none}" >> "$CALLS"
 printf '{"type":"system","subtype":"init","session_id":"sess-%s","skills":[%s]}\n' "$n" "$FAKE_SKILLS"
@@ -58,6 +59,7 @@ repo=$PWD
 run() {
   CALLS="$work/$1.calls"
   : > "$CALLS"
+  : > "$CALLS.branch"
   (cd "$work" && PATH="$work/bin:$PATH" CALLS="$CALLS" FAKE_SKILLS="${3:-\"speckit-plan\"}" \
     EVAL_GLOBAL="$work/global.md" "$repo/tests/eval.sh" "$2" 1 "out-$1") > "$work/$1.log" 2>&1
 }
@@ -91,6 +93,10 @@ Approved.	sess-1	project,local	$want_presets
       problem "$arm: the calls are not the arm's steps resuming session 1:"
       diff <(echo "$want") "$work/$arm.calls" || true
     }
+    # The feature runs on a branch of its own, as a project's does: on the
+    # default branch every finding's origin would be undecided (feature 002).
+    [ "$(sort -u "$work/$arm.calls.branch")" = feature ] ||
+      problem "$arm: the sessions ran on '$(sort -u "$work/$arm.calls.branch" | tr '\n' ' ')', not on a feature branch"
     for f in $kept; do
       [ -f "$work/out-$arm/$arm/1/$f" ] || problem "$arm: $f was not kept"
     done

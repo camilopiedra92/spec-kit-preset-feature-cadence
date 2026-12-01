@@ -133,11 +133,16 @@ by changed lines — rejected: ambiguous on touched lines.
 the tree of the working copy, written through a throwaway index —
 
 ```sh
-idx=$(mktemp) && rm "$idx"
+idx="$(git rev-parse --absolute-git-dir)/feature-cadence.index"
 GIT_INDEX_FILE="$idx" git read-tree HEAD
 GIT_INDEX_FILE="$idx" git add -A && GIT_INDEX_FILE="$idx" git write-tree
-rm -f "$idx"
 ```
+
+(First written with `mktemp` and `rm`; the whole-diff review found that this
+needed `rm` and `cp` allowed unscoped in the eval. An index at a fixed path in
+the git directory, reset by `read-tree` on each use, needs neither: proved
+2026-12-01 in a scratch repository, with a stale untracked file removed between
+two uses leaving the base equal to `HEAD^{tree}`.)
 
 — taken after every whole-diff finding is reproduced and has its ending
 (so their regression tests are in it) and before the first fix, and written in
@@ -202,6 +207,14 @@ the decision, its date and the metric the next eval uses:
 | Severity by the implementer from reproduced impact, gating nothing (replaces 1.0's reviewer severity and "LOW to the owner's list") | rows' severities against their regression tests; LOW introduced defects fixed |
 | Unfixed findings' regression tests removed once recorded | the suite green at the close with deferred or decision rows present |
 | A fix done when its test and the fast checks pass, undone after a second failed attempt (replaces 1.0's "at most two fix rounds" with a scoped check) | attempts per fixed or still-open row; 0 fixes left failing |
+| "The tests it touches" defined as every test exercising the changed code (implement; 1.0's in-story rule, meaning changed) | pytest runs after a task select the tests of the code it changed |
+| A story's close task marked only after its review (implement) | the close task's `[X]` follows its review's last row |
+| No `[P]` within a story with logic or a Foundational phase laid out as pairs (tasks, implement) | 0 `[P]` tasks inside such phases; no parallel runs there |
+| Pairs are a story's only test tasks; a contract test becomes a case (tasks) | 0 test tasks outside pairs in stories with logic |
+| The Foundational phase with logic laid out as pairs (tasks) | pairs in a Foundational phase that parses or computes |
+| Setup term, and an environment that cannot run the test at the start making the origin undecided (implement) | rows with origin `undecided` and their reasons |
+| Fixes one at a time; the fast checks judged apart from other open findings' regression tests (implement) | 0 fixes undone only because another finding's test was red |
+| A converge gap that is an open finding's defect joins it on the owner's list (implement) | 0 gap tasks built for a deferred, decision or still-open row |
 
 This table is the full list of rules 1.1.0 changes or leaves unmeasured; the
 README's record has one row per line (SC-004).
@@ -220,9 +233,11 @@ second implement now count among its pytest runs and usage, as intended: the
 comparison is of whole routes. Scoring columns for these metrics are left
 to that eval: nothing reads them before it.
 
-The eval's allowed tools gain the commands the 1.1.0 close runs (`git
-merge-base`, `worktree`, `read-tree`, `write-tree`, `config`, `rev-parse`,
-`mktemp`, `cp`, `rm`). Whether a pattern such as `Bash(git read-tree:*)` admits
+The eval's allowed tools gain the commands the 1.1.0 close runs, scoped:
+`git merge-base`, `worktree`, `read-tree`, `write-tree`, `rev-parse`,
+`show-ref`, and `git config init.defaultBranch` alone. Each run works on a
+branch `feature`, as a project does: on the default branch every finding's
+origin would be undecided. Whether a pattern such as `Bash(git read-tree:*)` admits
 a command prefixed by `GIT_INDEX_FILE=` is not tested; the next eval checks it
 first, in one headless step.
 

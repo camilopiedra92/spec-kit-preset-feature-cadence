@@ -298,9 +298,11 @@ when the README records it; the known bias would make the next eval wrong.
 - **Base**: the tree of the working copy before the first fix of the feature's
   close.
 - **Feature's start**: `git merge-base HEAD <default branch>`, the default
-  branch being `origin/HEAD` when it resolves, else `init.defaultBranch`, else
-  `main`; where a regression test decides whether a defect is pre-existing.
-  Undecided when HEAD is on the default branch.
+  branch being `origin/HEAD` when it resolves, else the existing local branch
+  `init.defaultBranch` names, else an existing `main`; where a regression test
+  decides whether a defect is pre-existing. Undecided when HEAD is on the
+  default branch, when no default branch is found, or when the environment
+  cannot run the test there.
 - **Owner's list**: deferred, decision and still-open rows, and converge's
   `(owner's list)` tasks.
 

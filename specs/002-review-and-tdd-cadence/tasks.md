@@ -88,6 +88,8 @@ and US3 have written by then.
 
 ## Review findings
 
+Base: 8e5f81f678f85a776db5821b5fd908f72b4a0f2c (tree, before the first fix of the feature's close)
+
 | # | Review | Finding | Severity | Origin | Ending | Evidence or reason |
 |---|---|---|---|---|---|---|
 | F1 | story US1 | core's `[P]` lets case 2's test run beside case 1's code | HIGH | introduced | fixed | the lines that show it: no `[P]` rule in either fragment; fixed: tasks forbids `[P]` within such a story, implement runs it in order; anchor added, compose green |
@@ -107,6 +109,15 @@ and US3 have written by then.
 | F15 | T019 | the combined-diff reviewer may get the whole feature diff too | MEDIUM | introduced | fixed | the lines that show it; fixed: the diff from the base in place of the feature's diff |
 | F16 | T019 | "run only the tests it touches": the files edited, or every test exercising the change | LOW | pre-existing | fixed | the lines that show it: 1.0.2's speckit.implement.md (at 0b05499). Deferred, then picked by the owner 2026-12-01; fixed: "The tests it touches" defined in Terms; fast checks green |
 | F17 | T019 | "Mark the story's tasks [X]" before step 3's review may mark the close task done before its review | MEDIUM | pre-existing | fixed | the lines that show it: 1.0.2's speckit.implement.md (at 0b05499). Deferred, then picked by the owner 2026-12-01; fixed: all but the close task, marked once step 3 is done; fast checks green |
+| F18 | whole diff | a first fix cannot be done while other findings' regression tests are red | HIGH | introduced | fixed | the lines that show it; fixed: one at a time, fast checks judged apart from other open findings' tests; full checks green |
+| F19 | whole diff | the default-branch fallback can name a branch that does not exist | MEDIUM | introduced | fixed | `git merge-base HEAD main` exited 128 in a scratch repo on `master`; fixed: an existing branch only, else origin undecided |
+| F20 | whole diff | the eval runs on `main`, so every finding would end decision | HIGH | introduced | fixed | tests/eval-test.sh failed "the sessions ran on 'main'" before the fix, passed after: runs switch to a branch `feature` |
+| F21 | whole diff | no install command named: a missing environment marks a pre-existing defect introduced | MEDIUM | introduced | fixed | the lines that show it; fixed: run with the fast checks' command; an environment failure makes the origin undecided |
+| F22 | whole diff | "[P] holds across stories" reads as stories running in parallel | MEDIUM | introduced | fixed | the lines that show it; fixed: `[P]` holds in the other phases, phases still run in order; a logic story's parallel example says none |
+| F23 | whole diff | converge can build the defect of a deferred finding | MEDIUM | introduced | fixed | the lines that show it; fixed: such a gap joins its finding on the owner's list |
+| F24 | whole diff | the README record leaves out five changed rules | MEDIUM | introduced | fixed | the lines that show it; fixed: eight rows added to research R8 and the README, the 1.0 row annotated |
+| F25 | whole diff | the eval allows `rm:*`, `cp:*`, `git config:*` in dontAsk | HIGH | introduced | fixed | the lines that show it; fixed: index at a fixed path in the git dir (no mktemp, rm), test written in (no cp), `git config init.defaultBranch` only |
+| F26 | whole diff | Foundational logic gets no test rule | MEDIUM | introduced | fixed | the lines that show it (the bullet this diff rewrote); fixed: a Foundational phase with logic is laid out as pairs |
 
 F11–F17 came from T019's mapping review, a task of this feature that none of data-model.md's Review values names.
 

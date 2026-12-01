@@ -249,7 +249,7 @@ STEPS=("specify|/speckit-specify $FEATURE"
 # what it appended, as the preset's close does inside implement (feature 002,
 # research R8).
 [ "$arm" = preset ] || STEPS+=("converge|/speckit-converge" "implement|/speckit-implement")
-ALLOWED='Read,Write,Edit,Glob,Grep,Agent,TodoWrite,Bash(uv run:*),Bash(uv sync:*),Bash(git status:*),Bash(git merge-base:*),Bash(git worktree:*),Bash(git read-tree:*),Bash(git write-tree:*),Bash(git config:*),Bash(git rev-parse:*),Bash(mktemp:*),Bash(cp:*),Bash(rm:*),Bash(git diff:*),Bash(git log:*),Bash(git add:*),Bash(git commit:*),Bash(ls:*),Bash(cat:*),Bash(mkdir:*),Bash(printf:*),Bash(echo:*),Bash(find:*),Bash(grep:*),Bash(.specify/scripts/bash/check-prerequisites.sh:*),Bash(.specify/scripts/bash/setup-plan.sh:*),Bash(.specify/scripts/bash/setup-tasks.sh:*),Bash(.specify/scripts/bash/create-new-feature.sh:*),Bash(.specify/scripts/bash/resolve-template.sh:*)'
+ALLOWED='Read,Write,Edit,Glob,Grep,Agent,TodoWrite,Bash(uv run:*),Bash(uv sync:*),Bash(git status:*),Bash(git merge-base:*),Bash(git worktree:*),Bash(git read-tree:*),Bash(git write-tree:*),Bash(git config init.defaultBranch),Bash(git rev-parse:*),Bash(git show-ref:*),Bash(git diff:*),Bash(git log:*),Bash(git add:*),Bash(git commit:*),Bash(ls:*),Bash(cat:*),Bash(mkdir:*),Bash(printf:*),Bash(echo:*),Bash(find:*),Bash(grep:*),Bash(.specify/scripts/bash/check-prerequisites.sh:*),Bash(.specify/scripts/bash/setup-plan.sh:*),Bash(.specify/scripts/bash/setup-tasks.sh:*),Bash(.specify/scripts/bash/create-new-feature.sh:*),Bash(.specify/scripts/bash/resolve-template.sh:*)'
 
 mkdir -p "$dest"
 for ((i = 1; i <= runs; i++)); do
@@ -258,6 +258,10 @@ for ((i = 1; i <= runs; i++)); do
   git -C "$work/run$i" remote remove origin
   git -C "$work/run$i" config user.name eval
   git -C "$work/run$i" config user.email eval@localhost
+  # A feature runs on a branch of its own, as in a project: on the default
+  # branch the close cannot tell the feature's commits from its start, so
+  # every finding's origin would be undecided (feature 002).
+  git -C "$work/run$i" switch -q -c feature
   (cd "$work/run$i" && quiet uv sync -q)
   (
     cd "$work/run$i"
