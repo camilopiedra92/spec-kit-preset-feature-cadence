@@ -8,47 +8,57 @@ and how their findings end — inside the core Spec Kit commands.
 
 ### I. Compose, Never Fork
 
-Every command or template `preset.yml` provides MUST compose onto core with
-strategy `append` or `replace-section`, never by replacing a whole command or
-template: upstream's changes to everything else keep arriving. A fragment's
-file MUST be plain Markdown with no frontmatter: a description in a fragment
-replaces the core skill's own, which is what the agent reads to decide when
-to invoke it. A fragment MUST NOT countermand text that stays in the composed
-result: it replaces the section that holds that text instead. Every core
-passage a fragment builds on, and every section it replaces, MUST be listed
-in `tests/anchors.tsv`. The preset MUST NOT ship model routing.
+Every entry of `preset/preset.yml` that changes a core command MUST compose
+onto it with strategy `append` or `replace-section`, never by replacing the
+whole command: upstream's changes to everything else keep arriving. A
+fragment's file MUST be plain Markdown with no frontmatter: a description in
+a fragment replaces the core skill's own, which is what the agent reads to
+decide when to invoke it. A fragment MUST NOT countermand text that stays in
+the composed result: it replaces the section that holds that text, or is
+written so the text still holds. A template MAY be replaced whole only when a
+command the extension ships checks the shape of the file written from it;
+the core template it replaces is then fingerprinted. Every core passage a
+fragment builds on, every section it replaces and every fingerprint MUST be
+listed in `tests/anchors.tsv`. Neither the preset nor the extension ships
+model routing.
 
-Checked by `tests/compose.sh`, which refuses a whole-replaced command or
-template, fails when a composed skill's description changes, when a fragment
-is missing from its composed result, or when a listed passage or section is
-absent from core. A reviewer checks that no added or changed fragment
-sentence says it overrides text the composed result still holds.
+Checked by `tests/compose.sh`, which refuses a whole-replaced command and a
+replaced template without a fingerprint, and fails when a composed skill's
+description changes, when a fragment is missing from its composed result, or
+when a listed passage, section or fingerprint no longer matches core. A
+reviewer quotes any added or changed fragment sentence that says it
+overrides text the composed result still holds.
 
 ### II. Composes on the Pinned CLI
 
-Each fragment MUST compose onto the core skill or template of the Spec Kit
+The preset and the extension MUST install and compose on the Spec Kit
 release pinned in CI (`SPECKIT_PINNED`), keeping verbatim every core section
 the manifest does not name as replaced. The pin and
-`requires.speckit_version` in `preset.yml` move together.
+`requires.speckit_version` in `preset/preset.yml` and
+`extension/extension.yml` move together.
 
-Checked by CI's pinned `tests/compose.sh` job on every push and pull request.
-A reviewer checks that a change to one of the two versions changes the other.
+Checked by CI's pinned `tests/compose.sh` job on every push and pull request,
+which compares each core section outside the replaced ones with the composed
+skill. A reviewer checks that a change to one of the three versions changes
+the others.
 
 ### III. A Rule Is Shown by the Cheapest Evidence That Can Show It
 
 A rule added to a fragment, or one whose meaning changes, MUST ship with its
-evidence. A rule that the shape of a file the cadence writes, or the git
-history, can show MUST have a command that checks it, with no model involved.
-A rule only an agent's behaviour can show MUST ship with an eval run recorded
-in `README.md` that shows its effect against core alone, or with the owner's
-recorded decision to release it unmeasured: the README then names the rule,
-why its effect is unknown, the decision, and the metric the next eval uses.
-A rule whose evidence shows no effect is dropped, not kept. A rewording that
-keeps the meaning MAY ship without new evidence, and the README then says so.
+evidence, and `README.md` records which. A rule that the shape of a file the
+cadence writes, or the git history, can show MUST have a command that checks
+it, and that command MUST fail on what core alone writes. A rule only an
+agent's behaviour can show MUST ship with an eval run that shows its effect
+against core alone, or with the owner's recorded decision to release it
+unmeasured: the README then names the rule, why its effect is unknown, the
+decision, and the metric the next eval uses, and the next eval measures it
+first. A rule whose eval run shows no effect is dropped, not kept. A
+rewording that keeps the meaning MAY ship without new evidence, and the
+README then says so.
 
 Checked by a reviewer, who matches each added or changed rule in the diff to
-the command that checks it, to its run, or to the owner's recorded decision,
-in the README's record.
+its row in the README's record: the command that checks it, its run, or the
+owner's decision.
 
 ### IV. One Owner per Rule
 
@@ -70,14 +80,15 @@ project's, or a default for when the project states none.
 
 ### V. No Model in a Check, and Every Check Seen Red
 
-Anything the preset ships that runs with no model — a script, a command a
-project's checks call — MUST ship through the Spec Kit primitive made for it,
-never inside a prose fragment, and MUST have a check under `tests/` that
-drives it against fixtures. That check MUST have been seen to fail with the
-behaviour broken by hand before it is trusted.
+A check — one under `tests/`, or a command the extension ships for a
+project's checks — MUST NOT call a model. Anything that runs with no model
+MUST ship in the extension, never inside a prose fragment, and MUST have a
+`tests/*-test.sh` that drives it against fixtures. That test MUST have been
+seen to fail with the behaviour broken by hand before it is trusted.
 
-Checked by `tests/check.sh`, which runs those checks, and by a reviewer, who
-finds each red run named in the pull request.
+Checked by `tests/check.sh`, which runs every `tests/*-test.sh` it finds, so
+a new one cannot be left out, and by a reviewer, who finds each red run named
+in the pull request.
 
 ## Governance
 

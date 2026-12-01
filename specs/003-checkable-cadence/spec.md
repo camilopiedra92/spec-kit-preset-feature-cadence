@@ -534,12 +534,14 @@ its metric.
   unmeasured.
 - The repository's constitution is not a constraint on this feature: the
   owner said so on 2026-12-01. Principle I (append-only prose, no scripts)
-  and principle III (a rule ships on eval evidence) are amended first, in a
-  pull request of their own as governance requires, to what this spec needs:
-  fragments that replace the text they change instead of countermanding it,
-  commands shipped the way Spec Kit ships them, and a rule shown by a check
-  seen red wherever a file's shape or the history can show it, with an eval
-  only for what no command can read. How the commands are packaged is the
+  and principle III (a rule ships on eval evidence) are amended to what this
+  spec needs, in this feature's first pull request, together with the checks
+  the amended text names, so the constitution never describes a check that
+  does not exist: fragments that replace the text they change instead of
+  countermanding it, commands shipped the way Spec Kit ships them, and a
+  rule shown by a check seen red wherever a file's shape or the history can
+  show it, with an eval only for what no command can read. How the commands
+  are packaged is the
   plan's to decide.
 - A project runs the commands from its own checks; the preset does not add
   them to a project's CI by itself.
