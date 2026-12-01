@@ -118,8 +118,8 @@ directional, not a measurement of variance.
 | Test tasks before implementation, US1 and US2 | stubs first, then tests | yes | yes | yes |
 | Close tasks, with review marked | none | none | US1, US2 with; US3 without; feature | US1, US2 with; US3 without; feature |
 | Tasks | 23 | 25 | 15 | 16 |
-| Whole-suite pytest runs (`suite_full` / `suite_fast`) | 6 / 0 | 5 / 2 | 4 / 4 | 3 / 5 |
-| Targeted pytest runs | 8 | 21 | 19 | 9 |
+| Whole-suite pytest runs (`suite_full` / `suite_fast`) | 6 / 0 | 7 / 2 | 4 / 4 | 3 / 5 |
+| Targeted pytest runs | 11 | 23 | 20 | 9 |
 | Reviews | one `/code-review` at the end | one `/code-review` at the end | 2 story, 1 whole-diff | 2 story, 1 whole-diff |
 | Converge | not run | not run | once, fresh | once, fresh |
 | Fix rounds per finding above LOW | — | — | 1 | 1 |
@@ -168,6 +168,20 @@ Per rule, what round 1 showed against core:
 | Feature close in order, converge once in a fresh context, one whole-diff review (implement, converge) | shown: once each in both runs; core ran no converge and one `/code-review` | kept |
 | A finding ends after at most two fix rounds; LOWs to the owner's list (implement) | shown: one round per finding; 8 and 9 items listed | kept |
 | The reviewer's brief (implement) | shown: every review subagent got the diff, spec, plan and tasks | kept |
+
+Counts are from `tests/score.sh` as released, which reads each `pytest` in a
+compound command as a run of its own; the first scoring, which read a
+command as one run, gave core 2 five whole-suite runs and fewer targeted ones
+in three runs.
+
+**Clarified after the round, not re-run.** The whole-diff review at the
+feature's close found places where the fragments could be read two ways
+against the core text they append to; each was reworded to keep the rule's
+meaning: converge, started from the close, counts implement as run and leaves
+close tasks out of its inventory; its `unrequested` tasks go to the owner's
+list and stay unchecked, marked `(owner's list)`; the Foundational phase gets
+a close task with review; a close task names no file; phases outside a story
+run only the tests their tasks touch; fast checks are never a second script.
 
 **Released on the owner's decision, not on SC-008**: the owner stopped the
 eval after this round and chose to release. The cost target stands unmet as

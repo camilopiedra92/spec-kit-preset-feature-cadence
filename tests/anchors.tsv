@@ -7,3 +7,7 @@ speckit.tasks	Tests are OPTIONAL
 speckit.tasks	Final Phase: Polish & cross-cutting concerns
 speckit.implement	Validate that tests pass and coverage meets requirements
 speckit.implement	mark the task off as [X]
+speckit.converge	Build the Intent Inventory
+speckit.tasks	Checklist Format (REQUIRED)
+speckit.tasks	Foundational phase: NO story label
+speckit.implement	All tasks in tasks.md completed and marked

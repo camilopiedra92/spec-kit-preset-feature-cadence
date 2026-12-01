@@ -102,11 +102,11 @@ CLI five times). Defined in T003 and named in `CLAUDE.md`.
 
 ---
 
-## Phase 8: User Story 6 — The procedure has one owner (P3, dotfiles, after `v1.0.0`)
+## Follow-up outside this feature: User Story 6 — The procedure has one owner (P3, dotfiles, after `v1.0.0`)
 
-A change in `~/dotfiles`, as one pull request of its own, only once `v1.0.0` exists.
+A change in `~/dotfiles`, as one pull request of its own, only once `v1.0.0` exists. It is listed after `Close the feature` because it is not this repository's work: this feature closes before it starts.
 
-- [ ] T031 [US6] In dotfiles on a branch: add `PRESET_FEATURE_CADENCE_URL` to `bin/sdd-init.sh`; declare the repository and its ruleset in `github/repos.json`; install the preset in dotfiles with `specify preset add --from` the tag zip; delete `claude/skills/feature-cadence/`; replace the short-path bullet in `claude/CLAUDE.md` with research R8's (under 200 lines); drop the skill from `README.md`'s skill list; run `./check.sh`
+- [ ] T031 [US6] In dotfiles on a branch: add `PRESET_FEATURE_CADENCE_URL` to `bin/sdd-init.sh`; declare the repository and its ruleset in `github/repos.json`; install the preset in dotfiles with `specify preset add --from` the tag zip; delete `claude/skills/feature-cadence/`; in `claude/CLAUDE.md`, replace the short-path bullet and the review line with research R12's (R8's bullet was retired: it restated the preset), keeping the file under 200 lines; drop the skill from `README.md`'s skill list; run `./check.sh`
 - [ ] T032 [US6] Close US6 without review: `/code-review medium` on the dotfiles diff, then the pull request merges with `gh pr merge --auto` on green CI
 
 ## Dependencies

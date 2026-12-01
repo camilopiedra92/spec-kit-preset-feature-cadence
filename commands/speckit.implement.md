@@ -10,8 +10,9 @@ requirements" above with the checks below, which say when each suite runs.
 - **Full checks**: the one command the project's CI runs, as its agent
   context file (`CLAUDE.md`, `AGENTS.md`) names it.
 - **Fast checks**: the fast command that file names: the full one with the
-  long-running tests deselected by a marker or a flag. A project that names
-  none has none, and the fast checks are the full checks.
+  long-running tests deselected by a marker or a flag, never a second script.
+  A project that names none has none, and the fast checks are the full
+  checks.
 - **Implementer**: the context running this command, which writes the code.
   It never reviews it.
 - **Fresh context**: a context that never saw this work: a subagent, or a new
@@ -25,7 +26,10 @@ requirements" above with the checks below, which say when each suite runs.
 
 After a task, and after each refactoring step, run only the tests it touches.
 No suite runs inside a story: the fast checks run at its close, the full
-checks at the feature's.
+checks at the feature's. The same holds for the phases outside a story, such
+as setup and polish: their tasks run the tests they touch, and the full checks
+at the feature's close cover them. That run is the validation of tests and
+coverage the completion criteria above ask for.
 
 ### A story's close
 
@@ -45,11 +49,16 @@ At the `Close the feature` task, in this order:
 
 1. Run the full checks.
 2. A fresh context runs `/speckit-converge`.
-3. Read what converge appended and sort it. A task that closes a gap between
-   the code and the spec is built, tests first. A task that
-   would decide behaviour the spec never decided is not built: it goes on the
-   owner's list, because converge may not decide what the owner did not. Then
-   run the full checks again.
+3. Read what converge appended and sort it:
+   - A task that closes a gap between the code and the spec (`missing`,
+     `partial`, `contradicts`) is built, tests first.
+   - A task that would decide behaviour the spec never decided, and every
+     `unrequested` task (keeping or removing code nobody asked for is the
+     owner's call), is not built: it goes on the owner's list, because
+     converge may not decide what the owner did not. In `tasks.md` it stays
+     unchecked, with `(owner's list)` added to its line; the completion
+     criteria above are met when every other task is marked.
+   Then run the full checks again.
 4. A fresh context reviews the whole diff, once, with the reviewer's brief.
 5. Its findings end as in "What happens to a finding".
 6. After the last change to the code, run the full checks and, if the

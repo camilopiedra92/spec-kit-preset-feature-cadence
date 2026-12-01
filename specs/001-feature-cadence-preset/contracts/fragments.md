@@ -58,6 +58,9 @@ Wording may tighten; meaning may not change without an eval run (constitution II
 
 ## speckit.converge
 
-- Anchors: `a follow-up converge`, `MUST run only after`.
-- Runs once per feature, at its close, in a fresh context. Its handoff is back
-  to the implementer's close; it does not recommend a second converge run.
+- Anchors: `a follow-up converge`, `MUST run only after`, `Build the Intent
+  Inventory`.
+- Runs once per feature, at its close, in a fresh context; started from the
+  close, implement counts as having run, and the close tasks stay out of its
+  inventory. Its handoff is back to the implementer's close; it does not
+  recommend a second converge run.

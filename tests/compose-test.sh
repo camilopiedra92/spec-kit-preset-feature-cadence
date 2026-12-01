@@ -51,7 +51,7 @@ case_() {
 }
 
 case_ unbroken '' <<< ':'
-case_ frontmatter 'description changed: replaced' << EOF
+case_ frontmatter 'frontmatter in its fragment replaced it' << EOF
 { printf -- '---\ndescription: replaced\n---\n'; cat '$fragment'; } > f.tmp
 mv f.tmp '$fragment'
 EOF
@@ -61,7 +61,7 @@ case_ frontmatter-tail 'does not end with its fragment' << EOF
 mv f.tmp '$fragment'
 EOF
 # The CLI's own parser strips a BOM and reads CRLF, so this is frontmatter too.
-case_ frontmatter-bom-crlf 'description changed: replaced' << EOF
+case_ frontmatter-bom-crlf 'frontmatter in its fragment replaced it' << EOF
 { printf '\357\273\277---\r\ndescription: replaced\r\n---\r\n'; cat '$fragment'; } > f.tmp
 mv f.tmp '$fragment'
 EOF

@@ -91,6 +91,16 @@ done
 # shellcheck disable=SC2016  # backticks are the bullet's literal text
 grep -qF 'by the `feature-cadence` preset that `sdd-init`' "$work/core.calls.global" ||
   problem "the global instructions passed lack the preset's bullet"
+# An absolute out-dir, the other form a caller gives.
+CALLS="$work/abs.calls"
+: > "$CALLS"
+if PATH="$work/bin:$PATH" CALLS="$CALLS" FAKE_SKILLS='"speckit-plan"' EVAL_GLOBAL="$work/global.md" \
+  tests/eval.sh core 1 "$work/out-abs" > "$work/abs.log" 2>&1; then
+  [ -f "$work/out-abs/core/1/transcript-4-implement.jsonl" ] || problem "absolute out-dir: transcripts not kept there"
+else
+  problem "absolute out-dir: eval.sh failed: $(cat "$work/abs.log")"
+fi
+
 grep -qF 'at medium' "$work/core.calls.global" ||
   problem "the global instructions passed lack the new review line"
 # shellcheck disable=SC2016  # backticks are the old line's literal text

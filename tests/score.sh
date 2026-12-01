@@ -8,10 +8,15 @@
 #   isolated         no when a step's session listed a feature-cadence skill:
 #                    that run had the procedure from outside the preset, and
 #                    the script exits 1 after printing every row
-#   suite_full       the implementer's pytest runs with no path, test id or
-#                    marker: the whole suite (the full checks, or part of them)
+#   suite_full       the implementer's pytest runs with no path, test id, -k
+#                    or marker: the whole suite (the full checks, or part)
 #   suite_fast       the implementer's pytest runs deselecting `slow`
-#   pytest_targeted  the implementer's pytest runs given a path, ::id or -k
+#   pytest_targeted  the implementer's pytest runs given a path, ::id, -k or
+#                    another marker
+# Each pytest in a command is one run: `pytest a.py && pytest` is a targeted
+# run and a whole-suite one. A path is any argument that is not an option;
+# an option's own value (`-p name`) would read as a path, a shape the eval's
+# transcripts did not show.
 #   agents           subagents the implementer launched
 #   suite_in_story   the suite_full and suite_fast runs made inside a story,
 #                    read against the run's final tasks.md. A run is inside a
@@ -55,10 +60,15 @@ for dir in "$out"/*/*/; do
   row=$(cat "$dir"/transcript-*.jsonl | jq -rs --arg arm "$arm" --arg run "$run" --rawfile tasks "$tasks" '
     def calls(name): [.[] | select(.type == "assistant" and .parent_tool_use_id == null)
       | .message.content[]? | select(.type == "tool_use" and .name == name) | .input];
+    # One entry per pytest invocation in a command, split on && || ; and |.
+    def pytests: [splits("&&|\\|\\||;|\\|") | select(test("(^|\\s)pytest(\\s|$)"))
+      | sub("^.*?(^|\\s)pytest"; "")];
     def kind: if test("not slow") then "fast"
-      elif test("pytest[^&;|]*(\\s(tests?/|\\S+\\.py)|::|\\s-k\\s)") then "targeted"
+      elif test("::|(^|\\s)-k|(^|\\s)-m") then "targeted"
+      elif [splits("\\s+") | select(length > 0 and (startswith("-") | not)
+              and (test("[<>]") | not))] | length > 0 then "targeted"
       else "full" end;
-    ([calls("Bash")[].command | select(test("pytest")) | kind]) as $runs
+    ([calls("Bash")[].command | pytests[] | kind]) as $runs
     | ($tasks | split("\n") | map(capture("^- \\[.\\] (?<id>T[0-9]+)(?<rest>.*)$")? )
        | map({id, close: (.rest | test("\\bClose\\b"))}
              + {story: (.rest | test("\\[US[0-9]+\\]"))})
@@ -72,14 +82,14 @@ for dir in "$out"/*/*/; do
              reduce (([$t.input.new_string, $t.input.content, ($t.input.edits[]?.new_string)]
                       | map(select(. != null)) | join("\n"))
                      | [scan("\\[[xX]\\] (T[0-9]+)")[0]][]) as $id (.; .marked[$id] = true | .last = $id)
-           elif $t.name == "Bash" and (($t.input.command // "") | test("pytest"))
-                and (($t.input.command | kind) != "targeted") then
-             (.marked) as $m
+           elif $t.name == "Bash" then
+             ([($t.input.command // "") | pytests[] | kind | select(. != "targeted")] | length) as $suites
+             | (.marked) as $m
              | (.last) as $last
              | ([$order[] | select($m[.id] | not)][0]) as $first
-             | if $last != null and $first != null and ($first.close | not)
+             | if $suites > 0 and $last != null and $first != null and ($first.close | not)
                   and ([$order[] | select(.id == $last and .close)] | length == 0)
-               then .inside += 1 else . end
+               then .inside += $suites else . end
            else . end)
         | .inside end) as $in_story
     | ([.[] | select(.type == "result")] | max_by(.total_cost_usd)) as $last

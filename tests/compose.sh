@@ -130,7 +130,7 @@ sys.exit(not read(sys.argv[2]).endswith(read(sys.argv[1])))' "../fragments/$name
   # Compared as parsed YAML, because the CLI re-serializes the frontmatter
   # whenever it composes a skill.
   [ "$(description "$skill")" = "$(description "../core/$name.md")" ] ||
-    problem "$name description changed: $(description "$skill")"
+    problem "$name description changed, so frontmatter in its fragment replaced it: $(description "$skill")"
 done < ../commands.tsv
 
 [ "$fail" -eq 0 ] || exit 1

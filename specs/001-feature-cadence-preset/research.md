@@ -50,8 +50,8 @@ every fragment's heading paragraph, because each fragment is read alone.
 
 **Decision**: once, in the implement fragment. By R2, implement is the only
 fragment that uses them: specify and plan only stop for approval, tasks names
-the close tasks and points to implement for what they run, and converge does
-not use them.
+the close tasks and points to implement for what they run, and converge
+names a fresh context only to say who starts it, which needs no definition.
 
 **Alternatives**: (a) a byte-identical terms block in each fragment, checked by
 `compose.sh` — rejected: three copies of context in every run for words two of
@@ -178,11 +178,14 @@ SC-008 names, and the record says it is directional.
 - **Full checks**: `tests/check.sh` — shellcheck and shfmt on every script,
   then `tests/score-test.sh`, `tests/compose-test.sh`, `tests/eval-test.sh`
   and `tests/compose.sh`; `--fast` leaves out the two that build a scratch
-  project per case. CI runs the full checks. As first planned, no fast command:
-  the whole run is under a minute.
+  project per case. CI runs the full checks. First planned with no fast command,
+  while the whole run was under a minute; `--fast` came with the two tests
+  that build a scratch project per case.
 - shellcheck is the linter for the only code this repository has (bash);
-  `shfmt -d -i 2 -ci` as its formatter check. Both are on the runner image or
-  installed by the workflow at a pinned version.
+  shfmt as its formatter check, its style in `.editorconfig` (dotfiles' own:
+  two spaces, indented case arms, a space after redirects), so editors and the
+  check agree. Both run through `uvx` at pinned versions, the same here and on
+  the runner.
 - Dependabot keeps the workflow's action SHAs current.
 
 **Alternatives**: scoring in Python — rejected: it brings a Python toolchain

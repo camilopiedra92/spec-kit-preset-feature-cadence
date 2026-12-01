@@ -221,9 +221,12 @@ installs both presets in a scratch repository, and the skill no longer exists.
 - **FR-006**: The implement fragment MUST state what runs after a task, after a
   refactoring step and at a story's close, and limit story reviews to stories
   that later stories build on.
-- **FR-007**: The converge fragment MUST state the order of the feature's close,
-  how converge's appended tasks are sorted, how a finding ends, and the
-  reviewer's brief.
+- **FR-007**: The implement fragment MUST state the order of the feature's
+  close, how converge's appended tasks are sorted, how a finding ends, and the
+  reviewer's brief; the converge fragment MUST state that it runs once, at the
+  close, and hands back to it. *Amended 2026-12-01*: first written with all of
+  it in converge, which research R1 moved to implement, the context that acts
+  on it.
 - **FR-008**: A compose check MUST install the preset from an archive of the
   committed tree with the real CLI and fail when a composed skill's description
   or core body changes, when it does not end with its fragment, when a fragment
