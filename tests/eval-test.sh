@@ -48,12 +48,15 @@ cat > "$work/global.md" << 'GLOBAL'
 - Domain or money logic adds `/speckit-clarify`.
 GLOBAL
 
-# run <name> <arm> [skills]: eval.sh with the fake, one run.
+# run <name> <arm> [skills]: eval.sh with the fake, one run. The out-dir is
+# given relative, as a person types it: each run works inside its own
+# checkout, and its output must still land where the caller said.
+repo=$PWD
 run() {
   CALLS="$work/$1.calls"
   : > "$CALLS"
-  PATH="$work/bin:$PATH" CALLS="$CALLS" FAKE_SKILLS="${3:-\"speckit-plan\"}" \
-    EVAL_GLOBAL="$work/global.md" tests/eval.sh "$2" 1 "$work/out-$1" > "$work/$1.log" 2>&1
+  (cd "$work" && PATH="$work/bin:$PATH" CALLS="$CALLS" FAKE_SKILLS="${3:-\"speckit-plan\"}" \
+    EVAL_GLOBAL="$work/global.md" "$repo/tests/eval.sh" "$2" 1 "out-$1") > "$work/$1.log" 2>&1
 }
 
 for bad in "nope 1" "core 0" "core 01" "core x"; do

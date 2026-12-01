@@ -41,6 +41,9 @@ for tool in claude specify uv git curl python3 jq; do
     exit 1
   }
 done
+# Absolute, because each run works from inside its own checkout.
+mkdir -p "$out"
+out=$(cd "$out" && pwd)
 dest="$out/$arm"
 [ ! -e "$dest" ] || {
   echo "eval.sh: $dest exists; pick another out-dir" >&2
