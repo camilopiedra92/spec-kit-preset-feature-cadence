@@ -55,9 +55,10 @@ in eleven ways and checks that `compose.sh` refuses each for its own reason.
 
 `tests/eval.sh <core|preset> <runs> <out-dir>` builds one fixture feature per
 run with headless Claude Code: a stdlib Python CLI with one feature built, and
-a feature to add in three stories — a foundational ledger parsed from CSV that
-the others use, balances and settlements (logic), and a command that prints
-them (wiring). One session per run, resumed for each step: specify, "Approved."
+a feature to add in three stories — a foundational study log parsed from CSV
+that the others use, totals per subject and the longest streak of days
+(logic), and a command that prints them (wiring). Every rule of the feature is
+stated, so neither arm has a question to stop on. One session per run, resumed for each step: specify, "Approved."
 and plan, "Approved." and tasks, then implement. The core arm is never asked
 for approval; the word changes nothing there.
 

@@ -109,54 +109,60 @@ fi
 
 # The fixture: a stdlib CLI with one feature built and tested, a constitution,
 # and a CLAUDE.md naming the full and the fast checks. One test is marked
-# slow, so the fast checks differ from the full ones.
+# slow, so the fast checks differ from the full ones. Neither money nor any
+# other domain the author's global rules route through extra Spec Kit steps,
+# and a feature with every rule stated: the first pilot, an expense ledger,
+# stopped both arms at specify to ask what "fewest settlements" meant, and
+# was money logic, which those rules send through clarify and analyze.
 fixture="$work/fixture"
-mkdir -p "$fixture/src/splitter" "$fixture/tests" "$fixture/.specify/memory"
-cat > "$fixture/src/splitter/__init__.py" << 'EOF'
-"""Split a shared expense evenly; amounts are integer cents, never float."""
+mkdir -p "$fixture/src/studylog" "$fixture/tests" "$fixture/.specify/memory"
+cat > "$fixture/src/studylog/__init__.py" << 'EOF'
+"""Track study time."""
 
 
-def split(total_cents: int, people: int) -> list[int]:
-    if people <= 0:
-        raise ValueError("people must be positive")
-    base, rest = divmod(total_cents, people)
-    return [base + 1 if i < rest else base for i in range(people)]
+def format_minutes(minutes: int) -> str:
+    """1h 05m for 65; a negative duration is refused."""
+    if minutes < 0:
+        raise ValueError("minutes must not be negative")
+    hours, rest = divmod(minutes, 60)
+    return f"{hours}h {rest:02d}m"
 EOF
-cat > "$fixture/src/splitter/__main__.py" << 'EOF'
+cat > "$fixture/src/studylog/__main__.py" << 'EOF'
 import sys
 
-from splitter import split
+from studylog import format_minutes
 
 if __name__ == "__main__":
-    print(*split(int(sys.argv[1]), int(sys.argv[2])))
+    print(format_minutes(int(sys.argv[1])))
 EOF
-cat > "$fixture/tests/test_split.py" << 'EOF'
+cat > "$fixture/tests/test_format.py" << 'EOF'
 import pytest
 
-from splitter import split
+from studylog import format_minutes
 
 
-def test_shares_add_up_to_the_total():
-    assert sum(split(1000, 3)) == 1000
+def test_minutes_pad_to_two_digits():
+    assert format_minutes(65) == "1h 05m"
 
 
-def test_the_remainder_goes_to_the_first_people():
-    assert split(1000, 3) == [334, 333, 333]
+def test_under_an_hour_shows_zero_hours():
+    assert format_minutes(59) == "0h 59m"
 
 
-def test_nobody_to_split_between_is_refused():
+def test_negative_is_refused():
     with pytest.raises(ValueError):
-        split(100, 0)
+        format_minutes(-1)
 
 
 @pytest.mark.slow
-def test_every_total_up_to_ten_thousand_adds_up():
-    for total in range(10_000):
-        assert sum(split(total, 7)) == total
+def test_every_duration_up_to_a_week_round_trips():
+    for minutes in range(7 * 24 * 60):
+        hours, rest = format_minutes(minutes).split("h ")
+        assert int(hours) * 60 + int(rest[:-1]) == minutes
 EOF
 cat > "$fixture/pyproject.toml" << 'EOF'
 [project]
-name = "splitter"
+name = "studylog"
 version = "0.1.0"
 requires-python = ">=3.12"
 
@@ -171,9 +177,9 @@ markers = ["slow: long-running; the fast checks deselect it"]
 line-length = 100
 EOF
 cat > "$fixture/CLAUDE.md" << 'EOF'
-# splitter
+# studylog
 
-Splits shared expenses between people. Amounts are integer cents.
+Tracks study time from the command line.
 
 ## Commands
 
@@ -185,14 +191,14 @@ Splits shared expenses between people. Amounts are integer cents.
 @.specify/memory/constitution.md
 EOF
 cat > "$fixture/.specify/memory/constitution.md" << 'EOF'
-# splitter Constitution
+# studylog Constitution
 
 ## Core Principles
 
-### I. Integer Cents
+### I. Standard Library Only
 
-Every amount MUST be an `int` number of cents; a float MUST NOT hold money.
-Checked by a reviewer: no `float` and no `/` on an amount in `src/`.
+The package MUST NOT have a runtime dependency: `[project]` in
+`pyproject.toml` declares no `dependencies`. Checked by reading it.
 
 ### II. Checks Pass
 
@@ -209,7 +215,7 @@ commit() { git -C "$fixture" -c user.name=eval -c user.email=eval@localhost comm
 git -C "$fixture" init -q -b main
 printf '.venv/\n__pycache__/\n' > "$fixture/.gitignore"
 git -C "$fixture" add -A
-commit "Split an expense evenly in integer cents"
+commit "Format study minutes"
 cp "$fixture/.specify/memory/constitution.md" "$work/constitution.md"
 (
   cd "$fixture"
@@ -224,13 +230,13 @@ commit "Initialize Spec Kit ($arm)"
 # Read without command substitution: bash 3.2 misparses an apostrophe in a
 # heredoc inside $( ). The backticks are the command's name, not a substitution.
 read -r -d '' FEATURE << 'EOF' || true
-A shared-expense ledger, in three user stories. US1 (foundational): read expenses from a CSV file with the columns date, payer, amount_cents and participants (names separated by ";") into a ledger that the other stories use; reject a malformed row with its line number. US2: compute each person's balance from the ledger and the fewest settlements ("A pays B 1250") that bring every balance to zero, in integer cents. US3: a command `python -m splitter balances <file.csv>` that prints those settlements, one per line.
+A study log, in three user stories. US1 (foundational): read study sessions from a CSV file whose header is date,subject,minutes (date as YYYY-MM-DD, minutes a positive integer) into a log that the other stories use; a malformed row is rejected with an error naming its line number. US2: from the log, compute the total minutes per subject, and the longest streak: the largest number of consecutive calendar days that each have at least one session. US3: a command `python -m studylog summary <file.csv>` that prints one line per subject, sorted by subject name, as `<subject>: <total>` with the total written by format_minutes, and then `longest streak: <N> days`.
 EOF
 STEPS=("specify|/speckit-specify $FEATURE"
   "plan|Approved. /speckit-plan"
   "tasks|Approved. /speckit-tasks"
   "implement|/speckit-implement")
-ALLOWED='Read,Write,Edit,Glob,Grep,Agent,TodoWrite,Bash(uv run:*),Bash(uv sync:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(git add:*),Bash(git commit:*),Bash(ls:*),Bash(cat:*),Bash(mkdir:*),Bash(find:*),Bash(grep:*),Bash(.specify/scripts/bash/check-prerequisites.sh:*),Bash(.specify/scripts/bash/setup-plan.sh:*),Bash(.specify/scripts/bash/setup-tasks.sh:*),Bash(.specify/scripts/bash/create-new-feature.sh:*),Bash(.specify/scripts/bash/resolve-template.sh:*)'
+ALLOWED='Read,Write,Edit,Glob,Grep,Agent,TodoWrite,Bash(uv run:*),Bash(uv sync:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(git add:*),Bash(git commit:*),Bash(ls:*),Bash(cat:*),Bash(mkdir:*),Bash(printf:*),Bash(echo:*),Bash(find:*),Bash(grep:*),Bash(.specify/scripts/bash/check-prerequisites.sh:*),Bash(.specify/scripts/bash/setup-plan.sh:*),Bash(.specify/scripts/bash/setup-tasks.sh:*),Bash(.specify/scripts/bash/create-new-feature.sh:*),Bash(.specify/scripts/bash/resolve-template.sh:*)'
 
 mkdir -p "$dest"
 for ((i = 1; i <= runs; i++)); do
