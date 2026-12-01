@@ -25,7 +25,7 @@ each task ends with them green. Fast checks: `tests/check.sh --fast`; full:
 **Purpose**: the checks every later task is verified by, without the eval
 harness (FR-014).
 
-- [ ] T001 Delete the eval and scoring harness: tests/eval.sh, tests/eval-test.sh, tests/score.sh, tests/score-test.sh, tests/fixtures/, and the `/eval-runs/` entry with its comment in .gitignore (FR-014, research R7)
+- [X] T001 Delete the eval and scoring harness: tests/eval.sh, tests/eval-test.sh, tests/score.sh, tests/score-test.sh, tests/fixtures/, and the `/eval-runs/` entry with its comment in .gitignore (FR-014, research R7)
 - [ ] T002 Make tests/check.sh run only shellcheck, shfmt, tests/compose-test.sh (left out by `--fast`) and tests/compose.sh, its header saying so; update the Commands section of CLAUDE.md to match, without the eval commands (FR-014)
 - [ ] T003 Close the foundational phase with review
 
