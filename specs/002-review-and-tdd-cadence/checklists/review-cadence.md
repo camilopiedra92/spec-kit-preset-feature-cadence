@@ -23,7 +23,7 @@ lifecycle and the test-list layout.
 ## Requirement Clarity
 
 - [x] CHK007 Is "introduced by this change" defined precisely enough to separate it from "pre-existing" in a finding on a line the diff touched but did not cause? [Clarity, Spec §Assumptions, Research R5]
-- [ ] CHK008 Are HIGH, MEDIUM and LOW defined by observable impact, so two readers rate a reproduced finding alike? [Clarity, Spec §FR-006, Research R4]
+- [x] CHK008 Are HIGH, MEDIUM and LOW defined by observable impact, so two readers rate a reproduced finding alike? [Clarity, Spec §FR-006, Research R4]
 - [x] CHK009 Is "reproduced" defined — an assertion failure for the reason the finding claims — rather than any failing run? [Clarity, Spec §FR-005]
 - [x] CHK010 Is the order in which the four endings are tried stated, so a pre-existing finding with two possible fixes has one ending? [Clarity, Spec §FR-007, Research R5]
 - [x] CHK011 Is "more than one reasonable fix" bounded to fixes that decide behaviour the spec did not? [Ambiguity, Spec §FR-007]
@@ -64,7 +64,7 @@ lifecycle and the test-list layout.
   CHK026.
 - CHK008 was not met (crash against unhandled error overlapped across HIGH and
   MEDIUM); research R4 was reworded after the review so HIGH and MEDIUM split
-  on the input alone. Left for the owner to mark.
+  on the input alone. Marked met by the owner, 2026-12-01.
 
 - Mark items `[x]` only after review confirms the requirement-quality criterion is satisfied
 - Leave items unchecked when they still require clarification, correction, or reviewer evaluation

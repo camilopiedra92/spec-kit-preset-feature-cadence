@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Drives tests/eval.sh with a fake `claude` that records each call and answers
-# with a minimal stream-json transcript: the steps and their order, the resumed
+# with a minimal stream-json transcript: each arm's steps and their order (the
+# core arm's ending in converge and implement again), the resumed
 # session, the isolation flags, the global instructions it passes, the preset
 # installed only in the preset arm, and the stop on a leaked skill. No real
 # session runs, so this costs nothing.
@@ -76,11 +77,21 @@ for arm in core preset; do
 Approved.	sess-1	project,local	$want_presets
 Approved.	sess-1	project,local	$want_presets
 /speckit-implement	sess-1	project,local	$want_presets"
+    kept="transcript-1-specify.jsonl transcript-4-implement.jsonl diff-4-implement.patch"
+    # The core arm then runs converge and implement again, as the owner's
+    # route does without the preset; the preset arm's close runs converge
+    # itself (research R8 of feature 002).
+    [ "$arm" = preset ] || {
+      want="$want
+/speckit-converge	sess-1	project,local	$want_presets
+/speckit-implement	sess-1	project,local	$want_presets"
+      kept="$kept transcript-5-converge.jsonl transcript-6-implement.jsonl diff-6-implement.patch"
+    }
     [ "$(cat "$work/$arm.calls")" = "$want" ] || {
-      problem "$arm: the calls are not the four steps resuming session 1:"
+      problem "$arm: the calls are not the arm's steps resuming session 1:"
       diff <(echo "$want") "$work/$arm.calls" || true
     }
-    for f in transcript-1-specify.jsonl transcript-4-implement.jsonl diff-4-implement.patch; do
+    for f in $kept; do
       [ -f "$work/out-$arm/$arm/1/$f" ] || problem "$arm: $f was not kept"
     done
   else

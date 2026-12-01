@@ -13,16 +13,24 @@ requirements" above with the checks below, which say when each suite runs.
   long-running tests deselected by a marker or a flag, never a second script.
   A project that names none has none, and the fast checks are the full
   checks.
+- **Setup**: the install command that file names, as it names the checks. A
+  project that names none has none.
 - **Implementer**: the context running this command, which writes the code.
   It never reviews it.
 - **Fresh context**: a context that never saw this work: a subagent, or a new
-  session. For a story's review and the whole-diff review, it is given the
-  reviewer's brief below; the brief is what holds the diff against the spec,
-  so a review tool that takes a diff and no brief does not fit. For
-  `/speckit-converge` and the scoped check of a fix, it is given only what
-  that step names.
+  session. For a story's review, the whole-diff review and the combined-diff
+  review, it is given the reviewer's brief below; the brief is what holds the
+  diff against the spec, so a review tool that takes a diff and no brief does
+  not fit. For `/speckit-converge`, it is given only what that step names.
 
 ### Inside a story
+
+Run the tasks in the order `tasks.md` gives: for a story with logic, each
+case's test task and then its implementation task, so each case is built
+before the next begins. How a case's test is seen to fail and is made to pass
+is the project's own rules', not this section's. A case found while building
+is added to `tasks.md` as a test task and its implementation task at the end
+of its story, before the story's close task, and built in turn.
 
 After a task, and after each refactoring step, run only the tests it touches.
 No suite runs inside a story: the fast checks run at its close, the full
@@ -40,8 +48,9 @@ At a story's close task, and at the foundational phase's:
 2. Mark the story's tasks `[X]`.
 3. If the close task says `with review`, a fresh context reviews the story's
    diff with the reviewer's brief, and its findings end as in "What happens to
-   a finding". Otherwise the story closes without a review: the feature's
-   close reviews its diff.
+   a finding". No combined-diff review runs at a story's close: the feature's
+   whole-diff review covers these fixes. Otherwise the story closes without a
+   review: the feature's close reviews its diff.
 
 ### The feature's close
 
@@ -55,7 +64,8 @@ At the `Close the feature` task, in this order:
 3. Read the convergence phase that converge appended at the end of
    `tasks.md` and sort it, here and not as an ordinary phase:
    - A task that closes a gap between the code and the spec (`missing`,
-     `partial`, `contradicts`) is built, tests first.
+     `partial`, `contradicts`) is built as a test task and its
+     implementation task.
    - A task that would decide behaviour the spec never decided, and every
      `unrequested` task (keeping or removing code nobody asked for is the
      owner's call), is not built: it goes on the owner's list, because
@@ -64,33 +74,104 @@ At the `Close the feature` task, in this order:
      criteria above are met when every other task is marked.
    Then run the full checks again.
 4. A fresh context reviews the whole diff, once, with the reviewer's brief.
-5. Its findings end as in "What happens to a finding".
-6. After the last change to the code, run the full checks and, if the
-   project has a mutation check, run it on the feature's code. This run is the
-   one the pull request stands on.
+5. Reproduce every finding and give it its ending, as in "What happens to a
+   finding", before fixing any.
+6. If any finding ends fixed, record the base before the first fix: the tree
+   of the working copy, written through a throwaway index started from
+   `HEAD`, so neither a branch nor the owner's index changes:
 
-Converge and the whole-diff review each run once. Neither is repeated after
-the fixes.
+   ```sh
+   idx=$(mktemp) && rm "$idx"
+   GIT_INDEX_FILE="$idx" git read-tree HEAD
+   GIT_INDEX_FILE="$idx" git add -A && GIT_INDEX_FILE="$idx" git write-tree
+   rm -f "$idx"
+   ```
+
+   Write the printed tree on a `Base:` line under `## Review findings`. Then
+   make the fixes.
+7. If at least one fix stands, a fresh context reviews the combined fix diff,
+   once, with the reviewer's brief and its additions for this review. Take
+   that diff the same way: a new throwaway index, `git read-tree HEAD`,
+   `git add -A`, then `git diff --cached <base>`. Every finding it reports
+   ends as in "What happens to a finding".
+8. After the last change to the code, run the full checks and, if the
+   project has a mutation check, run it on the feature's code. This run is the
+   one the pull request stands on. Report `## Review findings`: the owner's
+   list, and apart from it the dismissed findings with their reasons.
+
+Converge, the whole-diff review and the combined-diff review each run once.
+None is repeated after the fixes.
 
 ### What happens to a finding
 
-- **Above LOW**: fix it. Each fix then gets a scoped check in a fresh
-  context, given the finding and the fix's diff, which answers two questions
-  only: is the finding closed, and did the fix break what it touched.
-  - Closed and nothing broken: done.
-  - Not closed, or the fix broke something it touched: fix that, once, and
-    the scoped check runs again. What it still reports goes on the owner's
-    list.
-  - The scoped check raises nothing else: what it notices outside the finding
-    and the fix is not reported.
-- **LOW**: on the owner's list.
+**Reproduce it first.** From the failing input the reviewer gave, write a
+regression test and run it: the finding is reproduced when the test fails on
+an assertion for the reason the finding claims. A finding about the tests
+themselves — one deleted, skipped or weakened — is reproduced by the diff
+lines that show it.
 
-The owner's list also holds what a second scoped check left open and the
-undecided tasks from converge. Report it at the end; the owner fixes, defers
-or dismisses each item, and a fix the owner picks gets the same scoped check.
+**Then its ending: the first that applies.**
 
-There is no further full review. A fresh reviewer asked to find problems
-finds some every time, so a loop that waits for a clean pass does not end.
+1. **Dismissed**: not reproduced, or a preference or a style point. Record
+   what was run and why.
+2. **Deferred**: its regression test also fails at the feature's start, on an
+   assertion for the same reason — the defect was there before the feature.
+   The feature's start is `git merge-base HEAD <default branch>`, the default
+   branch being `origin/HEAD` when it resolves, else
+   `git config init.defaultBranch`, else `main`. Run the test there in a
+   temporary worktree (`git worktree add --detach`, removed afterwards), with
+   the test copied in and the setup run. A test that cannot run there because
+   what it calls did not exist, or that fails for another reason, does not
+   reproduce at the start: the defect is the feature's. A finding about the
+   tests is the feature's when the feature's diff holds the lines that show
+   it. When the setup fails, or `HEAD` is on the default branch, the origin is
+   undecided: the finding ends as a decision, with that reason.
+3. **Decision**: more than one reasonable fix, each deciding behaviour the
+   spec did not. The owner chooses; give the options and recommend one.
+4. **Fixed**: otherwise, at any severity, behind its regression test; a
+   finding about the tests is fixed by restoring the test.
+
+A fix is done when its regression test and the fast checks pass. One that
+still fails either after a second attempt is undone, and its finding ends
+**still open**. A regression test for a finding that is not fixed is removed
+once its row records the input, the assertion and the command that ran it:
+kept, it would fail every later run of the checks.
+
+**Severity** is the implementer's, from the reproduced impact; it orders the
+owner's list and decides no ending:
+
+- **HIGH**: on an input an acceptance scenario uses, a wrong result or an
+  unhandled error; on any input, lost or corrupted data, or a security
+  exposure.
+- **MEDIUM**: on any other input the spec allows, a wrong result or an
+  unhandled error; or a test deleted, skipped or weakened.
+- **LOW**: no wrong result on any input the spec allows: a misleading message
+  or name, dead code, a needless cost.
+
+**Record each finding** as a row of `## Review findings` in `tasks.md` when it
+ends:
+
+- `#`: `F1`, `F2`, … across the feature.
+- Review: `story US<n>`, `foundational`, `whole diff` or `combined diff`.
+- Finding: the reviewer's claim, in one line.
+- Severity: `HIGH`, `MEDIUM` or `LOW`; `—` when dismissed.
+- Origin: `introduced`, `pre-existing` or `undecided`; `—` when dismissed.
+- Ending: `fixed`, `dismissed`, `deferred`, `decision` or `still open`.
+- Evidence or reason: for `fixed`, the regression test failing and then
+  passing, or the restored test passing; for `dismissed`, what was run and
+  why; for `deferred`, the test's input, assertion and command, failing at the
+  feature's start, with that commit; for `decision`, the options and the
+  recommendation, with the test's input, assertion and command; for `still
+  open`, what still failed after the second attempt.
+
+**The owner's list** is the rows ending `deferred`, `decision` or `still
+open`, and converge's tasks marked `(owner's list)`. The owner fixes, defers
+or dismisses each; a fix the owner picks follows the same rule: done when its
+test and the fast checks pass, undone after a second failed attempt.
+
+There is no review until a pass comes back clean. A fresh reviewer asked to
+find problems finds some every time, so a loop that waits for a clean pass
+does not end.
 
 ### The reviewer's brief
 
@@ -101,5 +182,12 @@ conversation that produced them. The reviewer:
   belongs to the formatter and the linter;
 - reports every test that was deleted, skipped or made weaker, each as a
   finding of its own;
-- gives each finding a severity, and the input or state that makes it fail;
+- gives each finding the input or state that makes it fail; the implementer,
+  not the reviewer, rates its severity once it is reproduced;
 - edits nothing.
+
+For the combined-diff review, give it also: the diff from the base, the fixed
+findings, and the regression tests removed for findings that were not fixed —
+removed by this procedure, not to be reported as deleted tests. Ask it two
+things: is each fixed finding closed, and did the fixes introduce a defect,
+of any severity, with its failing input.

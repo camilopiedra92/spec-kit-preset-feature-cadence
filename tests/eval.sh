@@ -17,7 +17,8 @@
 #
 # Each run is one session resumed step by step, so the implementer keeps its
 # context: specify, plan and tasks, each after an "Approved." the core arm was
-# never asked for, then implement. What a step produced is copied out as soon
+# never asked for, then implement; the core arm then runs converge and
+# implement again. What a step produced is copied out as soon
 # as it ends, so a run that dies keeps what it had.
 set -euo pipefail
 
@@ -242,7 +243,13 @@ STEPS=("specify|/speckit-specify $FEATURE"
   "plan|Approved. /speckit-plan"
   "tasks|Approved. /speckit-tasks"
   "implement|/speckit-implement")
-ALLOWED='Read,Write,Edit,Glob,Grep,Agent,TodoWrite,Bash(uv run:*),Bash(uv sync:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(git add:*),Bash(git commit:*),Bash(ls:*),Bash(cat:*),Bash(mkdir:*),Bash(printf:*),Bash(echo:*),Bash(find:*),Bash(grep:*),Bash(.specify/scripts/bash/check-prerequisites.sh:*),Bash(.specify/scripts/bash/setup-plan.sh:*),Bash(.specify/scripts/bash/setup-tasks.sh:*),Bash(.specify/scripts/bash/create-new-feature.sh:*),Bash(.specify/scripts/bash/resolve-template.sh:*)'
+# The owner's route runs converge with or without the preset. 1.0's core arm
+# stopped at implement, which charged converge to the preset alone (README,
+# "Comparison bias"); the core arm now runs it, and implement again to build
+# what it appended, as the preset's close does inside implement (feature 002,
+# research R8).
+[ "$arm" = preset ] || STEPS+=("converge|/speckit-converge" "implement|/speckit-implement")
+ALLOWED='Read,Write,Edit,Glob,Grep,Agent,TodoWrite,Bash(uv run:*),Bash(uv sync:*),Bash(git status:*),Bash(git merge-base:*),Bash(git worktree:*),Bash(git read-tree:*),Bash(git write-tree:*),Bash(git config:*),Bash(git rev-parse:*),Bash(mktemp:*),Bash(cp:*),Bash(rm:*),Bash(git diff:*),Bash(git log:*),Bash(git add:*),Bash(git commit:*),Bash(ls:*),Bash(cat:*),Bash(mkdir:*),Bash(printf:*),Bash(echo:*),Bash(find:*),Bash(grep:*),Bash(.specify/scripts/bash/check-prerequisites.sh:*),Bash(.specify/scripts/bash/setup-plan.sh:*),Bash(.specify/scripts/bash/setup-tasks.sh:*),Bash(.specify/scripts/bash/create-new-feature.sh:*),Bash(.specify/scripts/bash/resolve-template.sh:*)'
 
 mkdir -p "$dest"
 for ((i = 1; i <= runs; i++)); do

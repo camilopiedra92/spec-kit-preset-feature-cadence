@@ -220,6 +220,12 @@ second implement now count among its pytest runs and usage, as intended: the
 comparison is of whole routes. Scoring columns for these metrics are left
 to that eval: nothing reads them before it.
 
+The eval's allowed tools gain the commands the 1.1.0 close runs (`git
+merge-base`, `worktree`, `read-tree`, `write-tree`, `config`, `rev-parse`,
+`mktemp`, `cp`, `rm`). Whether a pattern such as `Bash(git read-tree:*)` admits
+a command prefixed by `GIT_INDEX_FILE=` is not tested; the next eval checks it
+first, in one headless step.
+
 **Alternatives**: run the eval — the owner declined, for the weekly usage
 limit. Leave the bias — the README already names it; the next eval would
 repeat it.
