@@ -294,8 +294,8 @@ the tag.
 ## Assumptions
 
 - The eval reuses 1.0.x's harness (`tests/eval.sh`, `tests/score.sh`) and its
-  fixture, extended so a finding of each kind can occur; it spends the weekly
-  usage limit, and the owner is asked before it starts.
+  fixture unchanged; the kinds of finding are counted as they come. It spends
+  the weekly usage limit, and the owner is asked before it starts.
 - The 15% threshold of SC-007 carries over from 1.0.0's SC-008.
 - The eval passes both arms the global instructions of dotfiles PR #179, the
   text 1.1.0 is released alongside.
