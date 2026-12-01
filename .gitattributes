@@ -7,3 +7,4 @@ tests/ export-ignore
 .claude/ export-ignore
 specs/ export-ignore
 CLAUDE.md export-ignore
+.editorconfig export-ignore

@@ -7,8 +7,9 @@ travels with each project that installs it.
 
 ## Commands
 
-- `tests/check.sh` — the full checks; CI runs it. No fast command: it takes
-  under a minute.
+- `tests/check.sh` — the full checks; CI runs it.
+- `tests/check.sh --fast` — the fast checks: the same without
+  `tests/compose-test.sh`, which installs the CLI once per broken case.
 
 ## Invariants
 

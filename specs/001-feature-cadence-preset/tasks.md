@@ -12,10 +12,10 @@ CLI five times). Defined in T003 and named in `CLAUDE.md`.
 
 ## Phase 1: Setup
 
-- [ ] T001 Create `preset.yml` with id `feature-cadence`, version `1.0.0`, `requires.speckit_version: ">=1.4.6"`, and an empty `provides.templates` list, per plan.md
-- [ ] T002 [P] Create `README.md` (what it is, when to use it, install and update commands for the future `v1.0.0` tag, Claude Code only) and `CHANGELOG.md` with an Unreleased section
-- [ ] T003 Create `tests/check.sh`: shellcheck and `shfmt -d -i 2 -ci` over `tests/*.sh`, then `tests/score-test.sh`, then `tests/compose-test.sh` unless `--fast`, then `tests/compose.sh`. It starts with the shellcheck and shfmt step; the task that creates each later script adds that script's step
-- [ ] T004 [P] Create `.github/workflows/ci.yml` (pinned `SPECKIT_PINNED: v1.4.6`, `tests/check.sh` on push and pull request; `tests/compose.sh` against latest weekly and on demand; action SHAs from constitution-authoring) and `.github/dependabot.yml` for github-actions
+- [X] T001 Create `preset.yml` with id `feature-cadence`, version `1.0.0`, `requires.speckit_version: ">=1.4.6"`, and an empty `provides.templates` list, per plan.md
+- [X] T002 [P] Create `README.md` (what it is, when to use it, install and update commands for the future `v1.0.0` tag, Claude Code only) and `CHANGELOG.md` with an Unreleased section
+- [X] T003 Create `tests/check.sh`: shellcheck and `shfmt -d -i 2 -ci` over `tests/*.sh`, then `tests/score-test.sh`, then `tests/compose-test.sh` unless `--fast`, then `tests/compose.sh`. It starts with the shellcheck and shfmt step; the task that creates each later script adds that script's step
+- [X] T004 [P] Create `.github/workflows/ci.yml` (pinned `SPECKIT_PINNED: v1.4.6`, `tests/check.sh` on push and pull request; `tests/compose.sh` against latest weekly and on demand; action SHAs from constitution-authoring) and `.github/dependabot.yml` for github-actions
 - [ ] T005 Add a Commands section to `CLAUDE.md` naming `tests/check.sh` (full) and `tests/check.sh --fast` (fast), and `tests/eval.sh` with its cost warning
 
 ---
@@ -28,14 +28,14 @@ CLI five times). Defined in T003 and named in `CLAUDE.md`.
 
 ### Tests first
 
-- [ ] T006 [US1] Write `tests/compose-test.sh`: copies the committed tree into scratch git repositories, breaks one thing in each (fragment with frontmatter; empty fragment; manifest entry with `strategy: replace`; manifest `provides` with a key besides `templates`; an anchor in `tests/anchors.tsv` the core no longer says), runs `tests/compose.sh <dir>` on each, and asserts failure with the expected reason in the output; plus one unbroken copy that must pass
-- [ ] T007 [US1] Run `tests/compose-test.sh` once before `compose.sh` exists; stub `tests/compose.sh` (exit 0) and rerun, so each broken case fails for "accepted a broken preset", not for a missing file
+- [X] T006 [US1] Write `tests/compose-test.sh`: copies the committed tree into scratch git repositories, breaks one thing in each (fragment with frontmatter; empty fragment; manifest entry with `strategy: replace`; manifest `provides` with a key besides `templates`; an anchor in `tests/anchors.tsv` the core no longer says), runs `tests/compose.sh <dir>` on each, and asserts failure with the expected reason in the output; plus one unbroken copy that must pass
+- [X] T007 [US1] Run `tests/compose-test.sh` once before `compose.sh` exists; stub `tests/compose.sh` (exit 0) and rerun, so each broken case fails for "accepted a broken preset", not for a missing file
 
 ### Implementation
 
-- [ ] T008 [US1] Write `tests/compose.sh <preset-dir>` from constitution-authoring's: reads manifest and fragments from the dir's HEAD, refuses non-`command` or non-`append` templates and any `provides` key besides `templates`, refuses a fragment with frontmatter or no text, checks each anchor in `tests/anchors.tsv` against the core skill, installs from a tag-shaped archive, checks core body verbatim, fragment at the end, description unchanged
-- [ ] T009 [US1] Create `tests/anchors.tsv` (header plus the eight passages in research R4) and `commands/speckit.converge.md` holding only its `## Feature cadence` opening sentence, registered in `preset.yml`, so `compose.sh` has a real fragment to compose
-- [ ] T010 [US1] Run the tests T006 touches: `tests/compose-test.sh` green, each case still failing for its own reason
+- [X] T008 [US1] Write `tests/compose.sh <preset-dir>` from constitution-authoring's: reads manifest and fragments from the dir's HEAD, refuses non-`command` or non-`append` templates and any `provides` key besides `templates`, refuses a fragment with frontmatter or no text, checks each anchor in `tests/anchors.tsv` against the core skill, installs from a tag-shaped archive, checks core body verbatim, fragment at the end, description unchanged
+- [X] T009 [US1] Create `tests/anchors.tsv` (header plus the eight passages in research R4) and `commands/speckit.converge.md` holding only its `## Feature cadence` opening sentence, registered in `preset.yml`, so `compose.sh` has a real fragment to compose
+- [X] T010 [US1] Run the tests T006 touches: `tests/compose-test.sh` green, each case still failing for its own reason
 - [ ] T011 [US1] Close US1 with review: per `/speckit-implement`'s story close
 
 **Checkpoint**: composition is proven; later stories only add fragment text and anchors.
