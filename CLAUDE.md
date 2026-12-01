@@ -9,11 +9,7 @@ travels with each project that installs it.
 
 - `tests/check.sh` — the full checks; CI runs it.
 - `tests/check.sh --fast` — the fast checks: the same without
-  `tests/compose-test.sh` and `tests/eval-test.sh`, which build a scratch Spec
-  Kit project per case.
-- `tests/eval.sh <core|preset> <runs> eval-runs/<date>` — the behaviour eval,
-  headless Claude Code sessions. It spends the weekly usage limit: ask the
-  owner first. `tests/score.sh eval-runs/<date>` scores it.
+  `tests/compose-test.sh`, which builds a scratch Spec Kit project per case.
 
 ## Invariants
 
