@@ -121,8 +121,9 @@ reproduced by the lines that show it.
 1. **Dismissed**: not reproduced; a preference or a style point; or what the
    spec asks for, such as a test deleted with the behaviour the spec removes.
    Record what was run and why.
-2. **Deferred**: its regression test also fails at the feature's start, on an
-   assertion for the same reason — the defect was there before the feature.
+2. **Deferred**: its regression test also fails at the feature's start for
+   the same reason — the same assertion, or the same unhandled error — so the
+   defect was there before the feature.
    The feature's start is `git merge-base HEAD <default branch>`, the default
    branch being `origin/HEAD` when it resolves, else
    `git config init.defaultBranch`, else `main`. Run the test there in a
@@ -132,7 +133,8 @@ reproduced by the lines that show it.
    run there because what it calls did not exist, or that fails for another
    reason, does not reproduce at the start: the defect is the feature's. A
    finding reproduced by the lines that show it is the feature's when the
-   feature's diff holds those lines. When the setup fails, or `HEAD` is on the
+   feature's diff holds those lines, and deferred when it does not. When the
+   setup fails, or `HEAD` is on the
    default branch, the origin is undecided: the finding ends as a decision,
    with that reason.
 3. **Decision**: more than one reasonable fix, each deciding behaviour the
@@ -142,10 +144,10 @@ reproduced by the lines that show it.
 
 A fix is done when its regression test, if it has one, and the fast checks
 pass. One that still fails either after a second attempt is undone, and its
-finding ends **still open**. A regression test for a finding that ends
-deferred, decision or still open is removed once its row records the input,
-the assertion and the command that ran it: kept, it would fail every later
-run of the checks.
+finding ends **still open**. A regression test for a finding that is not
+fixed is removed once its row records the input, the assertion and the
+command that ran it: kept, it would fail every later run of the checks, or,
+for a dismissed finding, test what nobody asked for.
 
 **Severity** is the implementer's, from the reproduced impact; it orders the
 owner's list and decides no ending:
@@ -200,8 +202,9 @@ conversation that produced them. The reviewer:
   not the reviewer, rates its severity once it is reproduced;
 - edits nothing.
 
-For the combined-diff review, give it also: the diff from the base, the fixed
-findings, and the regression tests removed for findings that were not fixed —
+For the combined-diff review, give it the diff from the base in place of the
+feature's diff, with the spec, the plan and `tasks.md`, and also the fixed
+findings and the regression tests removed for findings that were not fixed —
 removed by this procedure, not to be reported as deleted tests. Ask it two
 things: is each fixed finding closed, and did the fixes introduce a defect,
 of any severity, with its failing input.

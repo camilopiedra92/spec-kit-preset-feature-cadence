@@ -15,7 +15,9 @@ constitution wins.
   Tests (if requested) → Models → Services → Endpoints → Integration" above: a case's implementation task
   holds whatever code that case needs first, a model or a service included,
   and a task no case needs, such as wiring or logging, follows the last pair,
-  before the close. Within such a story no task is marked `[P]`: a pair runs
+  before the close. These pairs are the story's only test tasks: a test the
+  rules above would add, such as a contract test, becomes a case with its own
+  pair. Within such a story no task is marked `[P]`: a pair runs
   in order and before the next; stories may still run in parallel with each
   other. A story that is only wiring gets no test tasks, and neither do
   getters, wrappers or one-line delegations.

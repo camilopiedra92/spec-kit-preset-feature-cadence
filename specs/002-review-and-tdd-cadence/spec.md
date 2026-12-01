@@ -239,8 +239,8 @@ when the README records it; the known bias would make the next eval wrong.
   assertion" alone left unhandled errors and LOW findings unreproducible.
 - **FR-006**: The implement fragment MUST end each finding by the first that
   applies of: dismissed (not reproduced, or a preference or style point);
-  deferred (its regression test also fails at the feature's start, on an
-  assertion for the same reason, run in a temporary worktree of that commit
+  deferred (its regression test also fails at the feature's start for the
+  same reason, the same assertion or the same unhandled error, run in a temporary worktree of that commit
   with the regression test copied in and the project's setup run (the install
   command the agent context file names, or none); when that setup fails, or
   HEAD is on the default branch, the origin is undecided and the finding ends
