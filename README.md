@@ -7,13 +7,13 @@ arriving:
 
 - `/speckit-specify` and `/speckit-plan` end with a summary of ten lines or
   fewer and wait for the owner's approval before the next command.
-- `/speckit-tasks` lays out each story with logic of its own as its test
-  list, a test task then its implementation task per case (Kent Beck's Canon
-  TDD), ends each story with a close task that says whether it gets a review,
+- `/speckit-tasks` lays out each story whose code the project's rules say
+  deserves a test as its test list, a test task then its implementation task
+  per case (Kent Beck's Canon TDD), ends each story with a close task that says whether it gets a review,
   ends the feature with a close task, and leaves a `## Review findings`
   section after it.
-- `/speckit-implement` runs only the tests a task touches inside a story, the
-  fast checks at a story's close, a fresh-context review only for a story
+- `/speckit-implement` runs no suite inside a story (which tests run after a
+  task is the project's rule), the fast checks at a story's close, a fresh-context review only for a story
   later stories build on, and the feature's close in a fixed order: full
   checks, `/speckit-converge` in a fresh context, one whole-diff review with a
   stated brief, and one review of the combined fixes. Every finding is
@@ -43,7 +43,7 @@ overrides, but that is not tested.
 ## Install
 
 ```bash
-specify preset add --from https://github.com/camilopiedra92/spec-kit-preset-feature-cadence/archive/refs/tags/v1.1.0.zip
+specify preset add --from https://github.com/camilopiedra92/spec-kit-preset-feature-cadence/archive/refs/tags/v1.1.1.zip
 ```
 
 To move a project to a newer release:
@@ -201,6 +201,18 @@ Two pilots were stopped before this round: an expense-ledger fixture that
 asked the owner a question at specify and was money logic, and a second
 round started against R12's text, stopped to correct the core arm.
 
+### 1.1.1: removals under principle IV
+
+1.1.1 removes three restatements of the installing project's test cycle,
+found when principle IV was adopted (constitution 1.2.0): which tests run
+after a task or a refactoring step, with 1.1.0's definition of "the tests it
+touches"; how a regression test's failure is judged; and which code deserves
+a test. Not run; the owner's decision, 2026-12-01. Principle IV removes them
+whatever an eval shows, so the next eval records their effect without
+deciding it. The next eval's metric: with the project's rules present, the
+same test runs and the same test tasks as 1.1.0; without them, what the
+agent does instead.
+
 ### 1.1.0: not measured
 
 No eval ran for 1.1.0: the owner decided so on 2026-12-01, for the weekly
@@ -221,7 +233,7 @@ measures them first, by the metric beside each (feature 002, research R8).
 | A fix done when its test and the fast checks pass, undone after a second failed attempt (implement) | not run; the owner's decision, 2026-12-01 | attempts per fixed or still-open row; 0 fixes left failing |
 | One combined-diff review against a recorded base (implement) | not run; the owner's decision, 2026-12-01 | reviews after the fixes: 1 when a fix stands, else 0 |
 | `## Review findings` after the feature's close task (tasks, implement) | not run; the owner's decision, 2026-12-01 | present, after the close task, a row per finding |
-| "The tests it touches" defined as every test exercising the changed code (implement; 1.0's in-story rule, meaning changed) | not run; the owner's decision, 2026-12-01 | pytest runs after a task select the tests of the code it changed |
+| "The tests it touches" defined as every test exercising the changed code (implement; 1.0's in-story rule, meaning changed) | **removed in 1.1.1** under principle IV; the owner's decision, 2026-12-01 | pytest runs after a task select the tests of the code it changed |
 | A story's close task marked only after its review (implement) | not run; the owner's decision, 2026-12-01 | the close task's `[X]` follows its review's last row |
 | No `[P]` within a story with logic or a Foundational phase laid out as pairs (tasks, implement) | not run; the owner's decision, 2026-12-01 | 0 `[P]` tasks inside such phases; no parallel runs there |
 | Pairs are a story's only test tasks; a contract test becomes a case (tasks) | not run; the owner's decision, 2026-12-01 | 0 test tasks outside pairs in stories with logic |

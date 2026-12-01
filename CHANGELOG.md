@@ -6,6 +6,18 @@ All notable changes to this preset are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-01
+
+### Changed
+
+- The fragments stop restating the installing project's test cycle, under
+  the constitution's new principle IV: which tests run after a task or a
+  refactoring step (and 1.1.0's definition of "the tests it touches"), how a
+  regression test's failure is judged, and which code deserves a test (the
+  "branch, computation, parse, state change" and "getters, wrappers" lists).
+  Each is now named as the project's own rules'. What stays the preset's: no
+  suite inside a story, the pairs and their order, and how a finding ends.
+
 ## [1.1.0] - 2026-12-01
 
 ### Changed
