@@ -12,3 +12,5 @@ speckit.tasks	Checklist Format (REQUIRED)
 speckit.tasks	Foundational phase: NO story label
 speckit.implement	All tasks in tasks.md completed and marked
 speckit.converge	check-prerequisites.sh --json --require-spec --require-tasks
+speckit.tasks	Within each story: Tests (if requested) → Models → Services → Endpoints → Integration
+speckit.implement	parallel tasks [P] can run together
