@@ -1,4 +1,4 @@
-# Implementation Plan: Canon TDD cycle and a verified, bounded review
+# Implementation Plan: Canon TDD layout and a verified, bounded review
 
 **Branch**: `002-review-and-tdd-cadence` | **Date**: 2026-12-01 | **Spec**: [spec.md](spec.md)
 
@@ -8,14 +8,16 @@
 
 Two fragments change; specify, plan and converge keep 1.0.2's text. The tasks
 fragment lays a story with logic out as its test list, a test task then its
-implementation task per case (R2); the cycle inside a case stays the global
-instructions' (R1, feature 001's R12). The implement fragment replaces "fix
-above LOW, scoped check per fix" with: reproduce each finding as a red test
-(R3), severity from reproduced impact (R4), an ending by kind (R5), one
-combined-diff review against a base recorded with `git stash create` (R6),
-and every finding as a row of `## Review findings` in `tasks.md` (R7). The
-eval runs again with core corrected to run converge (R9), scores the new
-behaviour, and measures the two rules 1.0 released unmeasured. Release 1.1.0.
+implementation task per case, and places an empty `## Review findings` after
+the feature's close task (R2, R7); the cycle inside a case stays the global
+instructions' (R1). The implement fragment replaces "fix above LOW, scoped
+check per fix" with: reproduce each finding (R3); end it by kind, first that
+applies, with a run at the feature's start deciding pre-existing (R5);
+severity from reproduced impact, gating nothing (R4); one combined-diff review
+against a base tree written through a throwaway index (R6); a row per finding
+(data-model.md). No eval runs (R8, the owner's decision): the README records
+each rule unmeasured, and the harness's core arm is corrected to run converge
+for the next eval. Release 1.1.0.
 
 ## Technical Context
 
@@ -33,9 +35,9 @@ behaviour, and measures the two rules 1.0 released unmeasured. Release 1.1.0.
 
 **Performance Goals**: N/A
 
-**Constraints**: constitution I (append-only prose, no scripts in the preset) and II (pinned CLI); preset arm's mean usage ≤ core + 15% with core running converge (SC-007)
+**Constraints**: constitution I (append-only prose, no scripts in the preset), II (pinned CLI), III (an unmeasured rule only on the owner's recorded decision)
 
-**Scale/Scope**: two fragments; `score.sh` gains columns; `eval.sh` gains core's converge steps and one allowed command
+**Scale/Scope**: two fragments; `eval.sh` gains the core arm's converge and implement steps; README and CHANGELOG
 
 ## Constitution Check
 
@@ -43,7 +45,7 @@ behaviour, and measures the two rules 1.0 released unmeasured. Release 1.1.0.
 |---|---|---|
 | I. Append-only prose fragments | the two changed fragments stay `command`, `append`, no frontmatter; `provides:` unchanged | Pass by design; `compose.sh` |
 | II. Composes on the pinned CLI | no pin change; no new anchor (contracts/fragments.md) | Pass by design; CI |
-| III. A rule ships on eval evidence | each changed rule, and the two 1.0 rules kept unmeasured, get a run in the README's record | Pending the eval, which needs the owner's go (weekly usage limit) |
+| III. A rule ships on eval evidence | no eval runs; each changed rule and 1.0's two unmeasured rules are recorded as "not run" with the owner's decision of 2026-12-01 and the next eval's metric (R8) | Pass through the owner's decision, which the principle allows |
 
 Re-checked after design: no violation; Complexity Tracking empty.
 
@@ -55,7 +57,7 @@ Re-checked after design: no violation; Complexity Tracking empty.
 specs/002-review-and-tdd-cadence/
 ├── spec.md
 ├── plan.md
-├── research.md          # R1–R10
+├── research.md          # R1–R9
 ├── data-model.md        # the ## Review findings section
 ├── quickstart.md
 ├── contracts/
@@ -72,12 +74,9 @@ commands/
 ├── speckit.tasks.md           # test list as test/implementation pairs
 └── speckit.implement.md       # findings: reproduce, severity, kind, combined-diff review, record
 tests/
-├── score.sh                   # new columns (R9)
-├── score-test.sh              # expectations for the new columns
-├── fixtures/score/            # transcripts and tasks.md exercising them
-├── eval.sh                    # core: converge + implement after implement; git stash create allowed
-└── eval-test.sh               # the core arm's steps
-README.md                      # 1.1.0 eval record, per rule; sources with dates
+├── eval.sh                    # core arm: converge and implement after implement (R8)
+└── eval-test.sh               # shows the core arm's steps
+README.md                      # 1.1.0 record: each rule unmeasured, the decision, the next eval's metric; sources
 CHANGELOG.md                   # 1.1.0
 ```
 

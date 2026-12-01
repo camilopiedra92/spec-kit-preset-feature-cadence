@@ -1,4 +1,4 @@
-# Feature Specification: Canon TDD cycle and a verified, bounded review
+# Feature Specification: Canon TDD layout and a verified, bounded review
 
 **Feature Branch**: `002-review-and-tdd-cadence`
 
@@ -7,20 +7,13 @@
 **Status**: Draft
 
 **Input**: Owner's brief, from the research in the dotfiles session of
-2026-12-01: release feature-cadence 1.1.0 so that tests follow Kent Beck's
-Canon TDD one case at a time (dotfiles `docs/decisions/0002`), every review
-finding is reproduced before it is fixed, findings end by kind rather than by
-severity, and the per-fix scoped checks give way to one review of the combined
-fix diff. Sources read 2026-12-01: Anthropic, Claude Code best practices
-(a reviewer asked to find problems "will always find *something*"); Google
-eng-practices, "How to write code review comments" (Nit / Optional / FYI);
-Conventional Comments (a nitpick is "non-blocking by nature"); BMAD, "Review a
-Change" (verify the claimed failure before severity; patch / defer / decision
-needed; "bugs introduced by the current change are never deferred"); Cursor,
-Bugbot June 2026 (review only what is new since the last review); Gerrit,
-patch-set diffs; Fagan inspection's follow-up; arXiv 2604.10508 (two repair
-rounds capture 76–95% of the gain); Kent Beck, "Canon TDD"; Kiro, "TDD with
-Kiro" (a red is valid only as an assertion failure).
+2026-12-01: release feature-cadence 1.1.0 so that a story's tasks follow Kent
+Beck's Canon TDD one case at a time (dotfiles `docs/decisions/0002`), every
+review finding is reproduced before it is fixed, findings end by kind rather
+than by severity, and the per-fix scoped checks give way to one review of the
+combined fix diff. The owner decided on 2026-12-01 that no eval runs for this
+release (constitution III, the owner's decision); the sources each rule rests
+on are in research.md.
 
 ## Clarifications
 
@@ -33,151 +26,169 @@ The owner delegated each answer to the recommended option.
   A: The same rules, with no combined-diff review at story level: the feature's
   whole-diff review covers those fixes.
 - Q: Where do dismissed findings and the owner's list live once the session
-  ends? → A: In a `## Review findings` section at the end of the feature's
-  `tasks.md`, written as each finding ends.
+  ends? → A: In a `## Review findings` section of the feature's `tasks.md`,
+  written as each finding ends.
+
+### Amendments 2026-12-01, at planning and after the checklist review
+
+- The Canon TDD cycle inside a case (the red for the predicted reason, stub
+  and rerun, a test passing before its code, refactoring on green) is the
+  global instructions' (feature 001's research R12; dotfiles PR #179). The
+  preset owns the layout of `tasks.md` and the order implement follows.
+- No eval runs: the owner releases the changed rules unmeasured, recorded in
+  the README as constitution III requires. The eval harness's known bias (the
+  core arm ran no converge) is fixed so the next eval measures them first.
+- From the checklist review: one test separates introduced from pre-existing;
+  severity no longer gates any ending; the combined-diff review reports
+  defects the fixes introduced at any severity and nothing else; the base is a
+  tree object; `## Review findings` sits after the feature's close task.
 
 ## User Scenarios & Testing *(mandatory)*
 
 The actors are the **owner** (approves specs and plans, decides what stays
 open) and the **agent** running the Spec Kit commands in a project that
-installed the preset.
+installed the preset. The project is a git repository.
 
-### User Story 1 - Tests follow the Canon TDD cycle, one case at a time (Priority: P1)
+### User Story 1 - A story's tasks follow Canon TDD, one case at a time (Priority: P1)
 
-For a story with logic of its own, the story's acceptance scenarios are its
-test list. `/speckit-tasks` lays each case out as a test task immediately
+For a story with logic of its own, `/speckit-tasks` lays out the story's
+acceptance scenarios as its test list: each case a test task immediately
 followed by the implementation task that makes it pass. `/speckit-implement`
-writes one test, runs it, accepts the red only when it fails on an assertion
-for the reason its case predicts, makes it pass with the simplest code while
-rerunning only the tests the change touches, refactors on green, and only
-then takes the next case.
+runs the tasks in that order, so each case is tested and built before the next
+begins. How a case's test is seen red and made to pass is the project's own
+rules (for the owner, the global instructions of PR #179).
 
-**Why this priority**: Writing a story's whole test list before any passes is
-what Canon TDD names a mistake: the first test to pass can reshape the
-interface the rest assumed. The owner's global rule changes to this cycle in
-the same release (dotfiles PR #179), and the two must not contradict each other.
+**Why this priority**: Writing a story's whole test list before any test
+passes is what Canon TDD names a mistake: the first to pass can reshape the
+interface the rest assumed. The global rule moves to this cycle in the same
+release, and `tasks.md` must not lay out the opposite.
 
-**Independent Test**: Generate tasks for a fixture story with three cases and
-read the order; run implement and read, from the transcript, each test's red
-run, its reason, and the order of test, code and refactor.
+**Independent Test**: Read the composed `speckit-tasks` and
+`speckit-implement` of a project with the preset installed and walk each
+acceptance scenario through their text.
 
 **Acceptance Scenarios**:
 
 1. **Given** a story with logic and three acceptance scenarios, **When**
    `/speckit-tasks` runs, **Then** its phase lists test 1, code 1, test 2,
-   code 2, test 3, code 3, in that order, and no test task follows another
-   test task without an implementation task between them.
+   code 2, test 3, code 3, then its close task.
 2. **Given** a story that is only wiring, **When** `/speckit-tasks` runs,
    **Then** it gets no test tasks.
-3. **Given** a new test fails with a missing name, an import error or a
-   syntax error, **When** implement judges the red, **Then** it does not count
-   it: it stubs the name and reruns until the failure is an assertion for the
-   predicted reason.
-4. **Given** a new test passes before its code exists, **When** implement
-   judges it, **Then** it either breaks the guarded code by hand and sees it go
-   red, or tightens or drops the test.
-5. **Given** a case is found while building, **When** implement meets it,
-   **Then** it adds a test task and its implementation task to the story,
-   rather than testing it inside the current task.
+3. **Given** a case is found while building, **When** implement meets it,
+   **Then** it adds a test task and its implementation task at the end of the
+   story, before the story's close task, and builds them in turn.
 
 ---
 
 ### User Story 2 - Every finding is reproduced, then ends by its kind (Priority: P1)
 
 The reviewer gives each finding the input or state that makes it fail. Before
-anything is fixed, the implementer reproduces each finding as a regression
-test seen red; one that cannot be reproduced is dismissed with the reason
-recorded. Severity (HIGH, MEDIUM, LOW) is assigned from the reproduced impact.
-Each finding then ends by its kind, not by its severity:
+anything is fixed, the implementer reproduces it: a regression test that fails
+on an assertion for the reason the finding claims, or, for a finding about the
+tests themselves (deleted, skipped, weakened), the diff lines that show it.
+Then the first ending that applies, in this order:
 
-- a defect this change introduced is fixed, whatever its severity;
-- a preference, a style point, or a claim that could not be reproduced is
-  dismissed with its reason recorded;
-- a defect that was already there before this change goes to the owner's list
-  as deferred;
-- a finding with more than one reasonable fix goes to the owner's list as a
-  decision, with the options and a recommendation.
+1. not reproduced, or a preference or style point → **dismissed**, with what
+   was run and why;
+2. its regression test also fails on an assertion at the feature's start (the
+   commit the feature branch started from) → **pre-existing**, **deferred** to
+   the owner's list;
+3. more than one reasonable fix, each deciding behaviour the spec did not →
+   **decision** on the owner's list, with the options and a recommendation;
+4. otherwise → **fixed** behind its regression test, whatever its severity.
+
+Severity (HIGH, MEDIUM, LOW) is recorded from the reproduced impact; it orders
+the owner's list and gates no ending.
 
 **Why this priority**: Fixing every finding builds what nobody asked for;
-fixing by severity alone leaves small defects the change introduced. A
-finding nobody reproduced cannot be rated or closed.
+fixing by severity alone leaves small defects the change introduced. A finding
+nobody reproduced can be neither rated nor closed.
 
-**Independent Test**: Seed the fixture's whole-diff review with one finding
-of each kind and read, from the transcript and `tasks.md`, how each ended.
+**Independent Test**: Walk one finding of each kind through the composed
+implement skill's text and the `## Review findings` row it produces.
 
 **Acceptance Scenarios**:
 
-1. **Given** a LOW finding that is a defect this change introduced, **When**
-   findings are triaged, **Then** it is reproduced as a red test and fixed,
-   not listed.
+1. **Given** a LOW finding that reproduces and passes at the feature's start,
+   **When** it is triaged, **Then** it is fixed behind its regression test, not
+   listed.
 2. **Given** a finding on style, or one whose failing input does not fail,
-   **When** triaged, **Then** it is dismissed and its reason is written to the
-   `## Review findings` section of the feature's `tasks.md`.
-3. **Given** a finding on code the feature's diff did not change, **When**
-   triaged, **Then** it goes to the owner's list as deferred and is not fixed.
-4. **Given** a finding with two reasonable fixes that decide behaviour the spec
-   did not, **When** triaged, **Then** it goes to the owner's list as a
-   decision with both options and a recommendation, and is not fixed.
-5. **Given** a story closes `with review`, **When** its findings are triaged,
-   **Then** they follow the same rules, and no combined-diff review runs at
-   the story's close.
+   **When** it is triaged, **Then** it is dismissed and its row records what
+   was run and why.
+3. **Given** a finding whose regression test also fails at the feature's
+   start, **When** it is triaged, **Then** it is deferred to the owner's list
+   and not fixed.
+4. **Given** a reproduced finding with two reasonable fixes that each decide
+   behaviour the spec did not, **When** it is triaged, **Then** it goes to the
+   owner's list as a decision with both options and a recommendation.
+5. **Given** a finding that a test was deleted, **When** it is triaged,
+   **Then** the diff lines that show it reproduce it, and it ends by the same
+   order.
+6. **Given** a story closes `with review`, **When** its findings are triaged,
+   **Then** they follow the same rules, and no combined-diff review runs at the
+   story's close.
 
 ---
 
 ### User Story 3 - One review of the combined fix diff ends the close (Priority: P1)
 
-After the fixes, one fresh context reviews the combined diff of every fix
-since the whole-diff review, given the findings that were fixed. It answers
-only two questions: is each fixed finding closed, and did the fixes introduce
-a defect of MEDIUM or above. Its own findings are reproduced and fixed under
-User Story 2's rules, once; what is still open after that goes to the owner's
-list. No further review runs. Converge still runs once.
+Before the first fix at the feature's close, the implementer records the base:
+the tree of the working copy, written through a throwaway index so neither a
+branch nor the owner's index changes. After the last fix, one fresh context
+reviews the diff from that base to the working copy, given the fixed findings
+and the spec, and answers only: is each fixed finding closed, and did the
+fixes introduce a defect (any severity, with its failing input). Its findings
+end by User Story 2's order once; what is still open after that goes to the
+owner's list. No further review runs. Converge still runs once.
 
-**Why this priority**: Today each fix gets its own scoped check, so a defect
-born where two fixes interact is caught only by tests. A review of the
-combined fix diff is how Gerrit and Bugbot re-review, and a second round
-captures most of what further rounds would, without a loop that waits for a
-clean pass and never ends.
+**Why this priority**: 1.0 checked each fix alone, so a defect born where two
+fixes interact was caught only by tests. Reviewing only what changed since
+the last review is how Gerrit's patch-set diffs and Bugbot's incremental
+review work, and a second round is where most of the gain of repeated rounds
+lies, without a loop that waits for a clean pass and never ends.
 
-**Independent Test**: Run the close on a fixture with two findings whose fixes
-interact, and count the reviews and their inputs.
+**Independent Test**: Walk a close with two interacting fixes through the
+composed implement skill and count the reviews it prescribes and their inputs.
 
 **Acceptance Scenarios**:
 
 1. **Given** the whole-diff review produced findings that were fixed, **When**
-   the fixes are done, **Then** exactly one fresh-context review runs over
-   their combined diff, and no per-fix check runs.
-2. **Given** that review reports a finding below MEDIUM that is not about a
-   fixed finding still being open, **When** its report is read, **Then** it is
-   not acted on.
-3. **Given** a fix that the combined-diff review reports as still open after
-   its one further fix, **When** the close ends, **Then** it is on the owner's
-   list.
-4. **Given** the whole-diff review produced no finding to fix, **When** the
-   close continues, **Then** no combined-diff review runs.
+   the fixes are done, **Then** exactly one fresh-context review runs over the
+   diff from the base, and no per-fix check runs.
+2. **Given** the combined-diff review reports a defect in code no fix touched,
+   **When** its report is read, **Then** it is not acted on: the whole-diff
+   review already covered that code.
+3. **Given** a finding of the combined-diff review that is still open after
+   its one fix, **When** the close ends, **Then** it is on the owner's list as
+   still open.
+4. **Given** the whole-diff review produced nothing to fix, **When** the close
+   continues, **Then** no base is recorded and no combined-diff review runs.
 
 ---
 
-### User Story 4 - The release ships on eval evidence (Priority: P2)
+### User Story 4 - The release records what was not measured (Priority: P2)
 
-Each changed rule ships with an eval run against core alone, recorded in the
-README the way the 1.0.x runs are (constitution III), and the release is
-tagged 1.1.0. The owner's dotfiles PR #179 then bumps the installed preset and
-merges with the global rule it matches.
+1.1.0 ships without an eval, on the owner's decision. The README names each
+changed rule, says its effect is unknown because no eval ran, records the
+owner's decision, and names the metric the next eval measures it by. The two
+rules 1.0 released unmeasured are listed the same way. The eval harness's core
+arm runs converge and implement again after implement, as the owner's route
+does, so the next eval compares like with like. The release is tagged 1.1.0,
+and dotfiles PR #179 bumps the installed preset and merges with it.
 
-**Why this priority**: The constitution forbids releasing a changed rule
-without its run or the owner's recorded decision.
+**Why this priority**: Constitution III allows an unmeasured release only
+when the README records it; the known bias would make the next eval wrong.
 
-**Independent Test**: Read the README's eval record for each changed rule and
-the tag.
+**Independent Test**: Read the README record and run `tests/eval-test.sh`.
 
 **Acceptance Scenarios**:
 
-1. **Given** the fragments changed, **When** the eval runs, **Then** the
-   README records, per changed rule, its metric for each arm and run.
-2. **Given** a changed rule whose run shows no effect, **When** the release is
-   prepared, **Then** the rule is dropped, or the owner's decision to keep it
-   is recorded beside it.
+1. **Given** the release, **When** the README is read, **Then** every changed
+   rule and both 1.0 rules kept unmeasured appear with "not run", the owner's
+   decision and date, and the metric of the next eval.
+2. **Given** the eval harness test, **When** it runs, **Then** it shows the
+   core arm's steps after implement are converge and implement, and it fails
+   when they are removed.
 
 ---
 
@@ -185,122 +196,109 @@ the tag.
 
 - A story with logic but a single acceptance scenario: one test task, one
   implementation task.
-- A refactoring step breaks a test: it is undone or fixed before the next case;
-  refactoring never mixes with making a test pass.
-- A finding the implementer cannot reproduce because the fixture lacks the
-  failing input: dismissed with that reason, not fixed on speculation.
-- The combined-diff review reports a defect in code no fix touched: it is a
-  new finding of the whole diff that the first review missed; it is reproduced
-  and ends by its kind like any other, within the same single round.
+- A fix turns another test red: the fix is not done until the tests it touches
+  pass; it is reworked before the next finding, and the combined-diff review
+  sees the result.
+- A regression test cannot run at the feature's start because what it calls
+  did not exist then: the defect is not pre-existing.
+- The working copy is clean when the base is recorded: the base is the tree of
+  `HEAD`, which the same command yields.
 - A project whose constitution says otherwise: the constitution wins, as the
   fragments already state.
+- A project outside git: out of scope; the reviews already need a diff.
 
 ## Requirements *(mandatory)*
 
 ### Functional Requirements
 
 - **FR-001**: The tasks fragment MUST lay out a story with logic as its test
-  list, each case a test task immediately followed by its implementation task,
-  replacing "test tasks first per story".
-- **FR-002**: Implement MUST run one case at a time: write the test, see it
-  red for the predicted reason (a collection error is not a red: stub and
-  rerun), make it pass rerunning only the tests the change touches, refactor
-  on green separately, then the next case. *Amended 2026-12-01 at planning*:
-  first written as the implement fragment's. Research R12 of feature 001 gives
-  this cycle one owner, the global instructions, because it applies to every
-  change; dotfiles PR #179 makes them Canon TDD. The implement fragment states
-  only that it follows the task order `tasks.md` gives.
-- **FR-003**: A test that passes before its code, and a case found while
-  building, MUST be handled as the global instructions say (break the code by
-  hand and see red, else tighten or drop; the case joins the list). In
-  `tasks.md` the found case becomes a test task and its implementation task,
-  which the tasks fragment owns. *Amended 2026-12-01 at planning*, as FR-002.
+  list, each case a test task (its path the test file) immediately followed by
+  its implementation task (its path the code), replacing "test tasks first per
+  story".
+- **FR-002**: The implement fragment MUST state that tasks run in the order
+  `tasks.md` gives, so each case is built before the next, and MUST NOT
+  restate the cycle inside a case, which is the project's own rules'.
+- **FR-003**: A case found while building MUST be added as a test task and its
+  implementation task at the end of its story, before the story's close task.
 - **FR-004**: The reviewer's brief MUST require, per finding, the input or
-  state that makes it fail, and a claim of whether the defect was introduced by
-  the diff or was already there.
-- **FR-005**: The implement fragment MUST reproduce each finding as a
-  regression test seen red before fixing it, and dismiss with a recorded reason
-  one that cannot be reproduced.
-- **FR-006**: Severity MUST be HIGH, MEDIUM or LOW, assigned from the
-  reproduced impact, each level defined in the fragment.
-- **FR-007**: A finding MUST end by its kind as User Story 2 lists: introduced
-  defect fixed at any severity; preference, style or unreproducible dismissed
-  with its reason; pre-existing deferred to the owner's list; several
-  reasonable fixes to the owner's list as a decision with a recommendation.
+  state that makes it fail.
+- **FR-005**: The implement fragment MUST reproduce each finding before any
+  fix: a regression test that fails on an assertion for the reason the finding
+  claims, or, for a finding about the tests themselves, the diff lines that
+  show it.
+- **FR-006**: The implement fragment MUST end each finding by the first that
+  applies of: dismissed (not reproduced, or a preference or style point);
+  deferred (its regression test also fails on an assertion at the feature's
+  start, run in a temporary worktree of the commit the feature branch started
+  from); decision (more than one reasonable fix, each deciding behaviour the
+  spec did not); fixed (otherwise), at any severity.
+- **FR-007**: Severity MUST be HIGH, MEDIUM or LOW from the reproduced impact,
+  defined in the fragment, recorded per finding and gating no ending.
 - **FR-008**: The per-fix scoped check MUST be replaced by one fresh-context
-  review of the combined fix diff, given the fixed findings, answering only
-  whether each is closed and whether the fixes introduced a defect of MEDIUM or
-  above; it runs only when something was fixed, and once.
-- **FR-009**: Findings of the combined-diff review MUST follow FR-005 and
-  FR-007 once; what remains open goes to the owner's list, and no further
-  review runs.
-- **FR-010**: Converge MUST still run once per feature, unchanged.
-- **FR-011**: The owner's list MUST name, per item, its kind (deferred,
-  decision, still open) and, for a decision, the options and the
-  recommendation; dismissed findings MUST be recorded with their reasons
-  separately from the list. Both MUST be written, as each finding ends, to a
-  `## Review findings` section at the end of the feature's `tasks.md`, and
-  reported at the close.
-- **FR-014**: Findings of a story's close review MUST follow FR-005 and FR-007;
-  no combined-diff review runs at a story's close, since the feature's
-  whole-diff review covers those fixes.
-- **FR-012**: Every fragment MUST still compose under constitution I and II;
-  any core passage a changed fragment names MUST be in `tests/anchors.tsv`.
-- **FR-013**: The README MUST record the eval for each changed rule
-  (constitution III) and cite the sources this feature's rules rest on, with
-  the date they were read.
+  review of the diff from the base to the working copy, given the fixed
+  findings and the spec, answering only whether each fixed finding is closed
+  and whether the fixes introduced a defect; it runs only when something was
+  fixed, once.
+- **FR-009**: The base MUST be the tree of the working copy before the first
+  fix, written through a throwaway index, and recorded in `## Review
+  findings`; the combined diff MUST be taken the same way, so files the fixes
+  create are included and the owner's index is never changed.
+- **FR-010**: Findings of the combined-diff review MUST end by FR-005 and
+  FR-006 once; what is still open goes to the owner's list; no further review
+  runs. A defect it reports in code no fix touched is not acted on.
+- **FR-011**: Findings of a story's close review MUST end by FR-005 and FR-006;
+  no combined-diff review runs at a story's close.
+- **FR-012**: Converge MUST still run once per feature, unchanged.
+- **FR-013**: `/speckit-tasks` MUST place an empty `## Review findings` section
+  right after the feature's close task; implement MUST add a row there as each
+  finding ends, with the fields in data-model.md, and report the section at
+  the close.
+- **FR-014**: The owner's list MUST be the rows ending deferred, decision or
+  still open, plus converge's tasks marked `(owner's list)`; dismissed rows are
+  reported with their reasons, apart from the list.
+- **FR-015**: Every fragment MUST still compose under constitution I and II.
+- **FR-016**: The README MUST record, per changed rule and for 1.0's two
+  unmeasured rules, "not run", the owner's decision and date, and the metric
+  the next eval uses; and cite the sources the rules rest on with their dates.
+- **FR-017**: The eval harness's core arm MUST run `/speckit-converge` and
+  `/speckit-implement` after implement, and its test MUST show it.
 
 ### Key Entities
 
 - **Test list**: a story's acceptance scenarios, plus any case found while
   building.
-- **Finding**: a reviewer's claim with its failing input, whether the diff
-  introduced it, a severity from reproduced impact, and how it ended.
-- **Owner's list**: deferred defects, decisions with options and a
-  recommendation, and what is still open after the combined-diff review.
-- **Combined fix diff**: every change made to fix findings since the
-  whole-diff review.
+- **Finding**: a reviewer's claim with its failing input; once reproduced, a
+  severity, an origin (introduced or pre-existing) and an ending.
+- **Base**: the tree of the working copy before the first fix of the feature's
+  close.
+- **Feature's start**: the commit the feature branch started from, where a
+  regression test decides whether a defect is pre-existing.
+- **Owner's list**: deferred, decision and still-open rows, and converge's
+  `(owner's list)` tasks.
 
 ## Success Criteria *(mandatory)*
 
 ### Measurable Outcomes
 
 - **SC-001**: The compose check passes at the pinned CLI for all five
-  commands, and each new anchor's broken case is seen red once.
-- **SC-002**: In every preset-arm run, every story with logic alternates test
-  and implementation tasks in `tasks.md` (0 adjacent test tasks).
-- **SC-003**: The red runs of new tests are counted per arm by kind
-  (assertion failure, collection error) and recorded. *Amended 2026-12-01 at
-  planning*: the cycle is the global instructions' (FR-002), present in both
-  arms, so this is a record, not a gate on the preset.
-- **SC-004**: In every preset-arm run, every fixed finding has a regression
-  test seen red before its fix.
-- **SC-005**: Per preset-arm run: whole-diff reviews exactly 1; combined-diff
-  reviews exactly 1 when something was fixed, else 0; per-fix checks 0.
-- **SC-006**: In every preset-arm run, 0 defects introduced by the change end
-  on the owner's list without being fixed, unless they are decisions; every
-  dismissed finding carries a reason.
-- **SC-007**: Mean total usage of the preset arm is no more than 15% above
-  the core arm's, with the core arm running `/speckit-converge` as the owner's
-  route does; above it, the owner decides and the README records the decision.
-  *Amended 2026-12-01 at planning*: first written against 1.0.2's recorded
-  runs, which the README says were biased (the core arm ran no converge), so
-  they compare with nothing.
-- **SC-008**: The two rules 1.0.x released unmeasured — the approvals after
-  specify and plan, and the test-task layout — show an effect against core in
-  this eval, or are dropped or kept on the owner's recorded decision
-  (constitution III).
+  commands.
+- **SC-002**: Every acceptance scenario of User Stories 1 to 3 maps to a
+  sentence of the composed tasks or implement skill, in a review by a fresh
+  context: 100% mapped, 0 contradicted.
+- **SC-003**: The implement fragment restates none of the cycle inside a case
+  (the red, stub and rerun, refactoring on green): 0 such sentences in the
+  same review.
+- **SC-004**: The README's record lists every changed rule and 1.0's two
+  unmeasured rules with "not run", the decision, its date and the next eval's
+  metric: 100% of them.
+- **SC-005**: `tests/eval-test.sh` fails with the core arm's converge steps
+  removed and passes with them: seen red once, then green.
 
 ## Assumptions
 
-- The eval reuses 1.0.x's harness (`tests/eval.sh`, `tests/score.sh`) and its
-  fixture unchanged; the kinds of finding are counted as they come. It spends
-  the weekly usage limit, and the owner is asked before it starts.
-- The 15% threshold of SC-007 carries over from 1.0.0's SC-008.
-- The eval passes both arms the global instructions of dotfiles PR #179, the
-  text 1.1.0 is released alongside.
-- "Defect introduced by this change" means one in lines the feature's diff
-  added or changed, or behaviour those lines changed.
-- The pinned CLI stays 1.4.6; no core command changes.
-- The dotfiles side (PR #179's bump) is that repository's change, after this
-  repository's 1.1.0 tag.
+- The pinned CLI stays 1.4.6; no core command changes, and no new core passage
+  is anchored.
+- The feature branch's start is `git merge-base HEAD <default branch>`.
+- 1.1.0's layout assumes a cycle per case in the project's own rules; for the
+  owner that is dotfiles PR #179, which in turn merges only with the bump to
+  1.1.0, so neither contradicts the other on any `main`.
