@@ -100,13 +100,15 @@ and US3 have written by then.
 | F8 | story US2 | a `still open` row lacks the fields its test's removal needs | MEDIUM | introduced | fixed | the lines that show it; fixed: still open records input, assertion and command; data-model.md matches |
 | F9 | story US2 | copying the test file into the start's worktree imports feature code | MEDIUM | introduced | fixed | the lines that show it; fixed: the regression test copied alone, with only its own imports |
 | F10 | story US2 | "no review until a pass comes back clean" reads as forbidding reviews | MEDIUM | introduced | fixed | the lines that show it; fixed: "No review is repeated, whatever it finds" |
-| F11 | whole diff (T019 mapping) | deferral needs an assertion, so a pre-existing unhandled error ends fixed (US2-3) | HIGH | introduced | fixed | the lines that show it; fixed: the same assertion or the same unhandled error at the start; FR-006 matches |
-| F12 | whole diff (T019 mapping) | "replaces Tests are OPTIONAL" may turn on core's contract test tasks ahead of the pairs | MEDIUM | introduced | fixed | the lines that show it; fixed: pairs are the story's only test tasks; a contract test becomes a case |
-| F13 | whole diff (T019 mapping) | a lines-reproduced finding whose lines predate the feature has no ending | MEDIUM | introduced | fixed | the lines that show it; fixed: deferred when the feature's diff does not hold them |
-| F14 | whole diff (T019 mapping) | a dismissed finding's regression test is neither kept nor removed | LOW | introduced | fixed | the lines that show it; fixed: removed for every finding not fixed |
-| F15 | whole diff (T019 mapping) | the combined-diff reviewer may get the whole feature diff too | MEDIUM | introduced | fixed | the lines that show it; fixed: the diff from the base in place of the feature's diff |
-| F16 | whole diff (T019 mapping) | "run only the tests it touches": the files edited, or every test exercising the change | LOW | pre-existing | deferred | the lines that show it: 1.0.2's speckit.implement.md, "After a task, and after each refactoring step, run only the tests it touches" (at 0b05499) |
-| F17 | whole diff (T019 mapping) | "Mark the story's tasks [X]" before step 3's review may mark the close task done before its review | MEDIUM | pre-existing | deferred | the lines that show it: 1.0.2's speckit.implement.md, "2. Mark the story's tasks `[X]`." (at 0b05499) |
+| F11 | T019 | deferral needs an assertion, so a pre-existing unhandled error ends fixed (US2-3) | HIGH | introduced | fixed | the lines that show it; fixed: the same assertion or the same unhandled error at the start; FR-006 matches |
+| F12 | T019 | "replaces Tests are OPTIONAL" may turn on core's contract test tasks ahead of the pairs | MEDIUM | introduced | fixed | the lines that show it; fixed: pairs are the story's only test tasks; a contract test becomes a case |
+| F13 | T019 | a lines-reproduced finding whose lines predate the feature has no ending | MEDIUM | introduced | fixed | the lines that show it; fixed: deferred when the feature's diff does not hold them |
+| F14 | T019 | a dismissed finding's regression test is neither kept nor removed | LOW | introduced | fixed | the lines that show it; fixed: removed for every finding not fixed |
+| F15 | T019 | the combined-diff reviewer may get the whole feature diff too | MEDIUM | introduced | fixed | the lines that show it; fixed: the diff from the base in place of the feature's diff |
+| F16 | T019 | "run only the tests it touches": the files edited, or every test exercising the change | LOW | pre-existing | deferred | the lines that show it: 1.0.2's speckit.implement.md, "After a task, and after each refactoring step, run only the tests it touches" (at 0b05499) |
+| F17 | T019 | "Mark the story's tasks [X]" before step 3's review may mark the close task done before its review | MEDIUM | pre-existing | deferred | the lines that show it: 1.0.2's speckit.implement.md, "2. Mark the story's tasks `[X]`." (at 0b05499) |
+
+F11–F17 came from T019's mapping review, a task of this feature that none of data-model.md's Review values names.
 
 ## Dependencies
 
