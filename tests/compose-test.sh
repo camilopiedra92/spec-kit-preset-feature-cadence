@@ -73,14 +73,16 @@ case_ replace 'not an appended command' <<< \
 case_ extra-provides 'provides more than templates' <<< \
   "awk '{ print } /^provides:\$/ { print \"  scripts: []\" }' preset/preset.yml > p.tmp && mv p.tmp preset/preset.yml"
 case_ anchor-gone 'no longer says' <<< \
-  "printf 'speckit.converge\ta passage upstream never wrote\n' >> tests/anchors.tsv"
+  "printf 'passage\tspeckit.converge\ta passage upstream never wrote\n' >> tests/anchors.tsv"
 case_ anchor-gone-no-newline 'no longer says' <<< \
-  "printf 'speckit.converge\ta passage upstream never wrote' >> tests/anchors.tsv"
+  "printf 'passage\tspeckit.converge\ta passage upstream never wrote' >> tests/anchors.tsv"
 case_ anchor-empty 'empty passage' <<< \
-  "printf 'speckit.converge\t\n' >> tests/anchors.tsv"
+  "printf 'passage\tspeckit.converge\t\n' >> tests/anchors.tsv"
 case_ anchor-blank 'empty passage' <<< \
-  "printf 'speckit.converge\t \n' >> tests/anchors.tsv"
+  "printf 'passage\tspeckit.converge\t \n' >> tests/anchors.tsv"
 case_ anchor-unprovided 'does not provide' <<< \
-  "printf 'speckit.analyze\tGoal\n' >> tests/anchors.tsv"
+  "printf 'passage\tspeckit.analyze\tGoal\n' >> tests/anchors.tsv"
+case_ anchor-kind 'unknown kind' <<< \
+  "printf 'quote\tspeckit.converge\tGoal\n' >> tests/anchors.tsv"
 
 exit "$fail"

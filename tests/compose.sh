@@ -62,12 +62,14 @@ while IFS=$'\t' read -r name file; do
   grep -q '[^[:space:]]' "$frag" || problem "$file is empty"
 done < "$work/commands.tsv"
 
-# The core passages the fragments build on, by name. An anchor for a command
-# the manifest does not append to anchors nothing.
+# The core passages the fragments build on, by name, one row per passage:
+# kind, command, value. An anchor for a command the manifest does not append
+# to anchors nothing.
 # awk 1 ends the last line: `read` drops a line with no newline, and with it
 # the anchor.
 git -C "$PRESET" show HEAD:tests/anchors.tsv | awk 1 | tail -n +2 > "$work/anchors.tsv"
-while IFS=$'\t' read -r name passage; do
+while IFS=$'\t' read -r kind name passage; do
+  [ "$kind" = passage ] || problem "tests/anchors.tsv has a row of unknown kind '$kind'"
   cut -f1 "$work/commands.tsv" | grep -qxF "$name" ||
     problem "tests/anchors.tsv names $name, which preset.yml does not provide"
   # A passage of nothing but whitespace is found in any file, so it anchors
@@ -97,7 +99,7 @@ while IFS=$'\t' read -r name _; do
   cp "$(skill_of "$name")" "../core/$name.md"
 done < ../commands.tsv
 
-while IFS=$'\t' read -r name passage; do
+while IFS=$'\t' read -r _ name passage; do
   grep -qF -- "$passage" "../core/$name.md" ||
     problem "core $name no longer says '$passage'; revise its fragment"
 done < ../anchors.tsv

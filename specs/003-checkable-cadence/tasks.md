@@ -44,7 +44,7 @@ named in its pull request (constitution V).
 - [ ] T015 Pass T014 in extension/scripts/bash/check-tasks.sh
 - [ ] T016 Test FR-001: both primitives install from one archive's subdirectories and `check-tasks.sh` runs from its installed path in tests/compose-test.sh
 - [ ] T017 Pass T016 in tests/compose.sh
-- [ ] T018 Give `tests/anchors.tsv` its `kind` column, every existing row `passage`, in tests/anchors.tsv
+- [X] T018 Give `tests/anchors.tsv` its `kind` column, every existing row `passage`, in tests/anchors.tsv
 - [ ] T019 Reword the comments the amendment made false (the manifest's header, "as constitution I allows it") in tests/compose.sh
 - [ ] T020 Replace the install section with the checked download and the two `--dev` installs (research R1), and say main is between releases, in README.md
 - [ ] T021 Close the foundational phase with review; open pull request 1 (constitution 2.0.0 and the checks it names)
