@@ -51,8 +51,18 @@ case_() {
 }
 
 case_ unbroken '' <<< ':'
-case_ frontmatter 'has frontmatter' << EOF
+case_ frontmatter 'description changed: replaced' << EOF
 { printf -- '---\ndescription: replaced\n---\n'; cat '$fragment'; } > f.tmp
+mv f.tmp '$fragment'
+EOF
+# The same breakage, for the check that the skill ends with its fragment.
+case_ frontmatter-tail 'does not end with its fragment' << EOF
+{ printf -- '---\ndescription: replaced\n---\n'; cat '$fragment'; } > f.tmp
+mv f.tmp '$fragment'
+EOF
+# The CLI's own parser strips a BOM and reads CRLF, so this is frontmatter too.
+case_ frontmatter-bom-crlf 'description changed: replaced' << EOF
+{ printf '\357\273\277---\r\ndescription: replaced\r\n---\r\n'; cat '$fragment'; } > f.tmp
 mv f.tmp '$fragment'
 EOF
 case_ empty 'is empty' <<< "printf '\n  \n' > '$fragment'"
@@ -62,6 +72,12 @@ case_ extra-provides 'provides more than templates' <<< \
   "awk '{ print } /^provides:\$/ { print \"  scripts: []\" }' preset.yml > p.tmp && mv p.tmp preset.yml"
 case_ anchor-gone 'no longer says' <<< \
   "printf 'speckit.converge\ta passage upstream never wrote\n' >> tests/anchors.tsv"
+case_ anchor-gone-no-newline 'no longer says' <<< \
+  "printf 'speckit.converge\ta passage upstream never wrote' >> tests/anchors.tsv"
+case_ anchor-empty 'empty passage' <<< \
+  "printf 'speckit.converge\t\n' >> tests/anchors.tsv"
+case_ anchor-blank 'empty passage' <<< \
+  "printf 'speckit.converge\t \n' >> tests/anchors.tsv"
 case_ anchor-unprovided 'does not provide' <<< \
   "printf 'speckit.analyze\tGoal\n' >> tests/anchors.tsv"
 

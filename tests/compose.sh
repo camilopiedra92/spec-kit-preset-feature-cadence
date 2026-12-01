@@ -56,19 +56,24 @@ mkdir "$work/fragments"
 while IFS=$'\t' read -r name file; do
   frag="$work/fragments/$name.md"
   git -C "$PRESET" show "HEAD:$file" > "$frag"
-  # An empty fragment would pass the tail comparison below.
+  # An empty fragment would pass the tail comparison below. Frontmatter is
+  # caught after install, by the description check: what counts as
+  # frontmatter is the CLI's parser's call (it strips a BOM, reads CRLF), not
+  # this script's.
   grep -q '[^[:space:]]' "$frag" || problem "$file is empty"
-  # Frontmatter replaces the core skill's description, which is what the
-  # agent reads to decide when to invoke it.
-  [ "$(grep -m1 '[^[:space:]]' "$frag" || true)" != '---' ] || problem "$file has frontmatter"
 done < "$work/commands.tsv"
 
 # The core passages the fragments build on, by name. An anchor for a command
 # the manifest does not append to anchors nothing.
-git -C "$PRESET" show HEAD:tests/anchors.tsv | tail -n +2 > "$work/anchors.tsv"
-while IFS=$'\t' read -r name _; do
+# awk 1 ends the last line: `read` drops a line with no newline, and with it
+# the anchor.
+git -C "$PRESET" show HEAD:tests/anchors.tsv | awk 1 | tail -n +2 > "$work/anchors.tsv"
+while IFS=$'\t' read -r name passage; do
   cut -f1 "$work/commands.tsv" | grep -qxF "$name" ||
     problem "tests/anchors.tsv names $name, which preset.yml does not provide"
+  # A passage of nothing but whitespace is found in any file, so it anchors
+  # nothing.
+  grep -q '[^[:space:]]' <<< "$passage" || problem "tests/anchors.tsv has an empty passage for $name"
 done < "$work/anchors.tsv"
 [ "$fail" -eq 0 ] || exit 1
 
