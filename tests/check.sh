@@ -26,5 +26,6 @@ scripts=(tests/*.sh)
 uvx --from shellcheck-py==0.11.0.1 shellcheck "${scripts[@]}"
 uvx --from shfmt-py==4.2.0 shfmt -d "${scripts[@]}"
 echo "ok: shellcheck and shfmt"
+tests/score-test.sh
 [ "$fast" -eq 1 ] || tests/compose-test.sh
 tests/compose.sh

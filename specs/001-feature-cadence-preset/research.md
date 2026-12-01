@@ -158,9 +158,14 @@ Drafted here so the eval runs against it (R7); User Story 6 lands it.
   judgement metrics (approval asked, test tasks per story, rounds per finding,
   owner's list) are scored by reading, against definitions written in the
   README before the runs, as constitution-authoring does.
-- **Usage**: `total_cost_usd` and token counts from each step's `result`
-  event, summed per run. Cost is the comparable unit across arms; tokens are
-  recorded beside it.
+- **Usage**: the session's totals from its largest `result` event. Spike,
+  2026-12-01, Claude Code 2.1.333, haiku: one `-p` call that launched a
+  subagent emitted two `result` events with the same `total_cost_usd`; a
+  `--resume` of that session reported 0.01893 USD after 0.01745, and
+  `modelUsage` counted more cache reads than the main thread's turns, so both
+  are cumulative across resumes and include subagents. Summing per step would
+  count earlier steps again. Cost is the comparable unit across arms; tokens
+  are recorded beside it.
 
 **Alternatives**: one story per run, the usual size for process A/Bs here —
 rejected for this eval: the story-review rule and the feature close cannot
