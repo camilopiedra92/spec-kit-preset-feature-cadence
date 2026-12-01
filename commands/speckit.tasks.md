@@ -14,8 +14,10 @@ constitution wins.
   above: each task is one slice of behaviour, one acceptance scenario or a
   few related ones, and holds whatever code that slice needs. Its path is the
   code; below it, it lists the ids of the cases it covers and their test
-  file. No case is a task of its own apart from its code:
-  `/speckit-implement` writes each case's test first. For example:
+  file. No case is a task of its own apart from its code, and a test the
+  rules above would add, such as a contract test, is a case of the slice
+  whose code it tests: `/speckit-implement` writes each case's test first.
+  For example:
 
   ```markdown
   - [ ] T012 [US1] Reject an expired token in src/auth/token.py
