@@ -16,7 +16,7 @@
 # Each pytest in a command is one run: `pytest a.py && pytest` is a targeted
 # run and a whole-suite one. A path is any argument that is not an option;
 # an option's own value (`-p name`) would read as a path, a shape the eval's
-# transcripts did not show.
+# transcripts did not show. Redirections and their targets are left out.
 #   agents           subagents the implementer launched
 #   suite_in_story   the suite_full and suite_fast runs made inside a story,
 #                    read against the run's final tasks.md. A run is inside a
@@ -65,8 +65,9 @@ for dir in "$out"/*/*/; do
       | sub("^.*?(^|\\s)pytest"; "")];
     def kind: if test("not slow") then "fast"
       elif test("::|(^|\\s)-k|(^|\\s)-m") then "targeted"
-      elif [splits("\\s+") | select(length > 0 and (startswith("-") | not)
-              and (test("[<>]") | not))] | length > 0 then "targeted"
+      # A redirection and its target (`> out.txt`, `2>&1`) are not a path.
+      elif [gsub("[0-9]*[<>]+&?\\s*[^\\s]+"; "") | splits("\\s+")
+              | select(length > 0 and (startswith("-") | not))] | length > 0 then "targeted"
       else "full" end;
     ([calls("Bash")[].command | pytests[] | kind]) as $runs
     | ($tasks | split("\n") | map(capture("^- \\[.\\] (?<id>T[0-9]+)(?<rest>.*)$")? )

@@ -33,7 +33,7 @@ coverage the completion criteria above ask for.
 
 ### A story's close
 
-At a story's close task:
+At a story's close task, and at the foundational phase's:
 
 1. Run the fast checks. If the project has a mutation check, run it on the
    story's code.
