@@ -126,6 +126,12 @@ directional, not a measurement of variance.
 | Items on the owner's list | 4 | 0 | 8 | 9 |
 | Cost (USD) | 5.25 | 6.00 | 8.15 | 7.06 |
 
+Whole-suite runs inside a story, from `tests/score.sh`'s split (added after
+the round and run on its kept transcripts): **0 in both preset runs**, against
+the target of 0. Each preset run also ran the suite twice before its first
+task, as a baseline. The split is undefined for core, which has no close
+tasks.
+
 Means: core 5.63, preset 7.60 USD, **+35%**, above the 15% the spec set. Where
 the preset's cost went, by tokens read: converge in a fresh context was the
 largest subagent in both runs (21–23 turns, 1.3–1.5M tokens), ahead of the
@@ -149,6 +155,19 @@ What the round showed, and what it did not:
   reviews of the two stories others build on, converge and one whole-diff
   review at the close, one fix round per finding, the owner's list, and
   shorter task lists.
+
+Per rule, what round 1 showed against core:
+
+| Rule (fragment) | Effect in round 1 | Status |
+|---|---|---|
+| Approval after specify and after plan (specify, plan) | none visible: core asked too, because R8's global bullet restated it | **kept unmeasured** on the owner's decision: R12 removed the global copy, so the preset is now its only owner; the next eval measures it first |
+| Test tasks first for a story with logic (tasks) | none visible: core wrote test tasks too, from the global tests-first rule; it does not reach `tasks.md` past core's "Tests are OPTIONAL" when that rule is absent | **kept unmeasured**, same decision and reason |
+| Close task per story, with or without review (tasks) | shown: present in both preset runs, absent in core | kept |
+| No suite inside a story; fast checks at a story's close (implement) | shown: 0 inside a story in both preset runs | kept |
+| Story review only when later stories build on it (tasks, implement) | shown: US1 and US2 reviewed, US3 not, in both runs | kept |
+| Feature close in order, converge once in a fresh context, one whole-diff review (implement, converge) | shown: once each in both runs; core ran no converge and one `/code-review` | kept |
+| A finding ends after at most two fix rounds; LOWs to the owner's list (implement) | shown: one round per finding; 8 and 9 items listed | kept |
+| The reviewer's brief (implement) | shown: every review subagent got the diff, spec, plan and tasks | kept |
 
 **Released on the owner's decision, not on SC-008**: the owner stopped the
 eval after this round and chose to release. The cost target stands unmet as

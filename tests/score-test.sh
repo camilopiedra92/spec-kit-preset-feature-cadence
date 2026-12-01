@@ -14,10 +14,11 @@ trap 'rm -rf "$work"' EXIT
 fail=0
 
 # Isolated runs only: every row, and success.
-mkdir "$work/isolated"
+mkdir -p "$work/isolated/preset"
 cp -R "$fixtures/core" "$work/isolated/"
+cp -R "$fixtures/preset/2" "$work/isolated/preset/"
 if out=$(tests/score.sh "$work/isolated" 2>&1); then
-  want=$(head -2 "$fixtures/expected.tsv")
+  want=$(sed -n '1,2p;4p' "$fixtures/expected.tsv")
   [ "$out" = "$want" ] || {
     echo "FAIL: isolated rows differ:"
     diff <(echo "$want") <(echo "$out") || true

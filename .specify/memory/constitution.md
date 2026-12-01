@@ -34,10 +34,12 @@ A rule added to a fragment, or one whose meaning changes, MUST ship with an
 eval run recorded in `README.md` that shows its effect against core alone; a
 rule whose run shows no effect is dropped, not kept. A rewording that keeps
 the meaning MAY ship without a run, and the README then says it was not
-re-run.
+re-run. The owner MAY release a rule whose run could not show its effect —
+confounded, or not run — and the README then names the rule, why its effect
+is unknown, and the owner's decision; the next eval measures it first.
 
 Checked by a reviewer, who matches each added or changed rule in the diff to
-its run in the README's eval record.
+its run, or to the owner's recorded decision, in the README's eval record.
 
 ## Governance
 
@@ -49,4 +51,4 @@ Amending this file follows `/speckit-constitution`. Versions follow semantic
 versioning: MAJOR when a principle is removed or redefined, MINOR when one is
 added or materially expanded, PATCH for wording that keeps the meaning.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-01 | **Last Amended**: 2026-12-01
+**Version**: 1.1.0 | **Ratified**: 2026-12-01 | **Last Amended**: 2026-12-01
