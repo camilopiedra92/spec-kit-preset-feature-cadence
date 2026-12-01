@@ -21,7 +21,7 @@ requirements" above.
   it fail for the reason the case predicts, write the simplest code that
   passes it, then refactor on green.
 - When a task's cases pass, commit it, the message starting with its id. A
-  story's diff is the range since the previous close's commit.
+  story's diff runs from the parent of its first task's commit to its last.
 
 ### A story's close
 
@@ -38,16 +38,17 @@ one `with review` goes on:
 3. Rate it HIGH (a wrong result or an error on an acceptance scenario's
    input, lost data, a security hole), MEDIUM (a wrong result or an error on
    other allowed input, a test weakened) or LOW (no wrong result).
-4. Fix HIGH and MEDIUM findings behind their regression test, committed with
-   it; a weakened test is fixed by restoring it. Fix a LOW finding in the same
-   round when its fix changes no behaviour; otherwise close it with its
-   reason, such as a later task that covers it.
+4. Fix HIGH and MEDIUM findings behind their regression test; a weakened
+   test is fixed by restoring it. Fix a LOW finding in the same round when
+   its fix changes no behaviour; otherwise close it with its reason, such as
+   a later task that covers it. Commit each fix, with its test if it has one.
 5. A fresh context re-checks only the fixes' diff: whether each finding is
    closed and whether a fix broke something. It raises nothing about lines
    the fixes did not touch.
 6. At most two fix rounds. A fix still failing after the second is undone, so
    the checks are green, and its finding goes to the owner's list; so does a
-   finding whose fix would decide behaviour the spec did not.
+   HIGH or MEDIUM finding whose fix would decide behaviour the spec did not.
+   Either way the story closes and the run goes on.
 
 The close's report gives each finding and how it ended. No review runs twice
 on the same diff.
