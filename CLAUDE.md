@@ -1,0 +1,16 @@
+# spec-kit-preset-feature-cadence
+
+A Spec Kit preset that appends the feature cadence — the owner's two approvals
+before code, what runs after a task, a story and the feature, the fresh-context
+reviews and how their findings end — to the core `speckit-*` commands, so it
+travels with each project that installs it.
+
+## Invariants
+
+@.specify/memory/constitution.md
+
+---
+
+When something here stops being true, correct it in the same commit that made
+it false. Nothing here repeats the global instructions or the constitution.
+Keep this file under 200 lines.

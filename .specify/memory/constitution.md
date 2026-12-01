@@ -1,50 +1,52 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# spec-kit-preset-feature-cadence Constitution
+
+A Spec Kit preset that carries the cadence of a feature — the owner's
+approvals, what runs after a task, a story and the feature, the fresh reviews
+and how their findings end — inside the core Spec Kit commands.
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Append-Only Prose Fragments
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+Every template `preset.yml` provides MUST be of type `command` with strategy
+`append`, and its file MUST be plain Markdown prose with no frontmatter: a
+description in a fragment replaces the core skill's own, which is what the
+agent reads to decide when to invoke it. The preset MUST NOT ship scripts,
+hooks or model routing; `provides:` declares `templates` and nothing else.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+Checked by `tests/compose.sh`, which refuses a template that is not an
+appended command and fails when a composed skill's description changes or the
+skill does not end with its fragment. A reviewer checks that `provides:`
+declares nothing besides `templates`.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### II. Composes on the Pinned CLI
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+Each fragment MUST compose onto the core skill of the Spec Kit release pinned
+in CI (`SPECKIT_PINNED`), keeping the core body verbatim. The pin and
+`requires.speckit_version` in `preset.yml` move together.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Checked by CI's pinned `tests/compose.sh` job on every push and pull request.
+A reviewer checks that a change to one of the two versions changes the other.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### III. A Rule Ships on Eval Evidence
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+A rule added to a fragment, or one whose meaning changes, MUST ship with an
+eval run recorded in `README.md` that shows its effect against core alone; a
+rule whose run shows no effect is dropped, not kept. A rewording that keeps
+the meaning MAY ship without a run, and the README then says it was not
+re-run.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+Checked by a reviewer, who matches each added or changed rule in the diff to
+its run in the README's eval record.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+`main` changes only through pull requests merged on green CI. The owner
+reviews each pull request against these principles before it merges; that
+includes a change made outside the Spec Kit commands, which no command checks.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+Amending this file follows `/speckit-constitution`. Versions follow semantic
+versioning: MAJOR when a principle is removed or redefined, MINOR when one is
+added or materially expanded, PATCH for wording that keeps the meaning.
+
+**Version**: 1.0.0 | **Ratified**: 2026-12-01 | **Last Amended**: 2026-12-01
