@@ -29,6 +29,10 @@ subject starts with, as `T<nnn>: `; a commit whose subject starts otherwise
 has none. **A task's commit** is the first commit in the range with that
 task; a later one with the same task is a further step of it, as when a
 wrong test is corrected as its own step (`T010: fix the test: <reason>`).
+When the task was already checked in `tasks.md` at `<base>`, it was built
+before the range, and every commit in the range with that task is a further
+step. A close task has several commits (its refactor step, its fixes' close);
+where a range is bounded by a close task, the bound is its last commit.
 
 ## `check-tasks.sh <tasks.md>`
 
@@ -61,7 +65,9 @@ checked in `tasks.md` at `<base>`. Prints `<tasks.md>:<line>: <rule>:
 - `test-first`: an implementation task's commit is not later than its test
   task's commit;
 - `test-commit`: a test task's commit does not change the path the task
-  names, or changes the path its implementation task names.
+  names, or changes the path its implementation task names. An
+  implementation task that is not well formed names no path, so only the
+  first half is checked: failing that task is `check-tasks.sh`'s.
 
 Not looked for: an unchecked task, since the feature is still being built; a
 task checked at `<base>`, since it was built before the range, as a story

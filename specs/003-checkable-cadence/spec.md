@@ -73,7 +73,8 @@ with its line and the run fail.
    succeeds.
 2. **Given** a story laid out as pairs in which a test task is not
    immediately followed by its implementation task, **When** the command
-   runs, **Then** it names the test task's line and fails.
+   runs, **Then** it names the line of the task that follows it, or the test
+   task's own line when it is the last of its phase, and fails.
 3. **Given** a task marked `[P]` inside a story laid out as pairs, **When**
    the command runs, **Then** it names that line and fails.
 4. **Given** a story's phase with no close task, or a file with no `Close the
@@ -81,7 +82,9 @@ with its line and the run fail.
    heading line, or the file's first line, and fails.
 5. **Given** a `## Review findings` row whose severity, origin or ending is
    not one of the allowed values, whose combination is not allowed (a
-   dismissed row with a severity, a deferred row with origin `introduced`), or
+   dismissed row with a severity or an origin; a deferred row whose origin is
+   not `pre-existing`, since only a defect shown to predate the feature is
+   deferred), or
    whose evidence is empty, **When** the command runs, **Then** it names the
    row's line and what is wrong, and fails.
 6. **Given** a task marked `(owner's list)` that is checked, **When** the
@@ -128,10 +131,10 @@ change a test inside a code commit and it names the file and the commit.
 3. **Given** a test file changed by a commit that is not the commit of a
    test task naming that file, **When** the listing command runs over the
    feature's range, **Then** it names the file and that commit.
-4. **Given** a test changed as its own step, with the reason stated (the
-   project's rule for a wrong test), **When** the listing command runs,
-   **Then** it still lists it, and the reviewer's brief carries the list with
-   the stated reasons.
+4. **Given** a test changed as its own step (the project's rule for a wrong
+   test), committed under its test task's id with the reason in the commit's
+   subject, **When** the listing command runs, **Then** it still lists it,
+   and the reviewer's brief carries the list, subjects included.
 5. **Given** a feature whose test files were changed only by their own test
    tasks' commits, **When** the listing command runs, **Then** it prints
    nothing and succeeds.
@@ -338,8 +341,9 @@ building it alone leaves the project's full checks green.
    is offered as a pull request before the next story begins; in a project
    that states no such rule, the feature is one pull request.
 3. **Given** a story delivered on its own, **When** the feature's close runs,
-   **Then** converge and the whole-diff review cover the whole feature, and
-   the reviews' ranges start where the delivered story ended.
+   **Then** converge covers the whole feature, and the whole-diff review's
+   range starts where the delivered story ended: that story was reviewed at
+   its own close.
 
 ---
 

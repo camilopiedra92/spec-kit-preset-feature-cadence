@@ -38,7 +38,8 @@ follows the markers is the task's text.
 
 A task has one kind, the first that applies of: owner's-list, close, test,
 implementation, other. So a test task directly after a test task is a test
-task, and the one before it breaks `pair`.
+task: the first has no implementation task, and `pair` reports the second's
+line.
 
 `<path>` is what follows the last ` in ` of the line, a path with no spaces.
 `<id>` is `US<n>-AS<m>`, `EC-<nnn>` or `FR-<nnn>`. A test task names every id

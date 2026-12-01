@@ -67,7 +67,8 @@ branch carries and the first pull request merges.
 - **III. Cheapest evidence**: every rule a file's shape or the history can
   show gets a command (the table "Evidence per rule"); each command's test
   includes a fixture with the shape core alone writes, under this layout's
-  declaration, which it must fail. The rest (amendments, the
+  declaration, which `check-tasks.sh`, `coverage.sh` and `check-commits.sh`
+  must fail, and on which `changed-tests.sh` must print. The rest (amendments, the
   refactor step, the converge/review split, per-story delivery) ships on the
   owner's recorded decision of 2026-12-01, each with its metric, in the
   README (US10). Pass.
@@ -135,7 +136,7 @@ unmeasured at 1.2.0, and what shows it from this version.
 | No `[P]` within a phase laid out as pairs | `check-tasks.sh`: `parallel` |
 | `## Review findings` after the feature's close task | `check-tasks.sh`: `findings`, `close` |
 | A finding ends by kind; introduced defects never deferred | `check-tasks.sh`: `findings` (the allowed combinations); which ending applies first stays unmeasured |
-| Implement follows the task order | `check-commits.sh`: `no-commit`, `order`, `test-commit` |
+| Implement follows the task order | `check-commits.sh`: `no-commit`, `test-first`, `test-commit` |
 | A case found while building, and converge's gap tasks, as pairs | `check-tasks.sh` on convergence phases; `coverage.sh` for the case's id |
 | The Foundational phase laid out as pairs when its code deserves a test | `check-tasks.sh` once it holds a test task; whether it should is the project's rule, unmeasured |
 | Approvals after specify and plan | unmeasured: an agent's stop is behaviour |

@@ -130,8 +130,8 @@ merge-base HEAD <default branch>`, the default branch found as the implement
 fragment already finds it and keeps finding it: `origin/HEAD` when it
 resolves; else the local branch `git config init.defaultBranch` names; else
 `main`; with none, spec EC-002 applies. A range is `<base>..<head>`, the
-base excluded. A story's base is the previous close task's commit, or the
-feature's base. Once a story delivered on its own is squash-merged and the
+base excluded. A story's base is the last commit of the previous close task, or
+the feature's base. Once a story delivered on its own is squash-merged and the
 branch brought up to the default branch, the merge base moves to that merge,
 so the feature's range starts where the delivered story ended (spec
 US8-AS3) with no rule of its own; the per-task commits are checked on the

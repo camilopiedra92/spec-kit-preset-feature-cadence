@@ -11,7 +11,7 @@
 - [x] CHK001 - Is every rule FR-002 lists given a named rule and a violation definition in the layout contract? [Completeness, Spec §FR-002, contracts/tasks-layout.md]
 - [x] CHK002 - Are the allowed values of a Review findings row's severity, origin and ending, and their allowed combinations, stated somewhere the contract can point to without restating them? [Completeness, Spec §US1-AS5]
 - [x] CHK003 - Is the form of a not-tested record specified, including what makes its reason valid? [Completeness, Spec §FR-009]
-- [ ] CHK004 - Is the output format of each command specified precisely enough for a project's check to parse it? [Completeness, contracts/commands.md]
+- [x] CHK004 - Is the output format of each command specified precisely enough for a project's check to parse it? [Completeness, contracts/commands.md]
 - [x] CHK005 - Are the steps to move a project from 1.2.0 specified, including removal of the old preset? [Completeness, Spec §SC-006, research R7]
 - [x] CHK006 - Is it specified how a deliverable-on-its-own story is marked in `tasks.md`? [Completeness, Spec §FR-016]
 - [x] CHK007 - Is the form of an amendment in `spec.md` specified, with its approved, rejected and wording-only states? [Completeness, Spec §FR-014, data-model.md]
@@ -29,7 +29,7 @@
 ## Requirement Consistency
 
 - [x] CHK015 - Do the exit statuses in the commands contract agree with FR-001 and US1-AS9 for all four commands? [Consistency, Spec §FR-001]
-- [ ] CHK016 - Is EC-008 (a test task naming no file) consistent between the spec, which gives it to the cadence command, and the commands that depend on that path? [Consistency, Spec §EC-008]
+- [x] CHK016 - Is EC-008 (a test task naming no file) consistent between the spec, which gives it to the cadence command, and the commands that depend on that path? [Consistency, Spec §EC-008]
 - [x] CHK017 - Does the spec's rule that the listing command reports rather than fails agree with the commands contract and research R6? [Consistency, Spec §US2-AS4]
 - [x] CHK018 - Are the id forms identical in the spec's clarifications, FR-007, the layout contract and research R5? [Consistency]
 - [x] CHK019 - Does the close rule in the layout contract agree with FR-002 on which phases need a close task, convergence phases included? [Consistency, Spec §EC-005]
