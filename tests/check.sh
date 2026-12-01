@@ -22,15 +22,24 @@ case "${1:-}" in
     ;;
 esac
 
+# CHECK_TESTS_DIR stands in for tests/ so tests/check-test.sh can drive this
+# script against a fixture directory without running itself.
+dir=${CHECK_TESTS_DIR:-tests}
+
 # The extension's commands are shell too, and ship to projects: same linters.
 # nullglob: before the first command exists, its glob names nothing.
 shopt -s nullglob
-scripts=(tests/*.sh extension/scripts/bash/*.sh)
+scripts=("$dir"/*.sh extension/scripts/bash/*.sh)
 shopt -u nullglob
 uvx --from shellcheck-py==0.11.0.1 shellcheck "${scripts[@]}"
 uvx --from shfmt-py==4.2.0 shfmt -d "${scripts[@]}"
 echo "ok: shellcheck and shfmt"
-tests/score-test.sh
-[ "$fast" -eq 1 ] || tests/compose-test.sh
-[ "$fast" -eq 1 ] || tests/eval-test.sh
-tests/compose.sh
+# Every test is found rather than listed, so a new one cannot be left out
+# (constitution V).
+for test in "$dir"/*-test.sh; do
+  case $(basename "$test") in
+    compose-test.sh | eval-test.sh) [ "$fast" -eq 1 ] && continue ;;
+  esac
+  "$test"
+done
+"$dir/compose.sh"

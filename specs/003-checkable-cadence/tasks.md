@@ -31,7 +31,7 @@ named in its pull request (constitution V).
 **Purpose**: the checks constitution 2.0.0 names, and the first slice of a command installed and run the way a project runs it.
 
 - [X] T004 Test FR-020: every `tests/*-test.sh` of a fixture tests directory is run (so `check-test.sh` never runs itself), one that fails fails the run, and `--fast` still leaves out `compose-test.sh` and `eval-test.sh` in tests/check-test.sh
-- [ ] T005 Pass T004 in tests/check.sh
+- [X] T005 Pass T004 in tests/check.sh
 - [ ] T006 Test FR-019, US9-AS3: a `section` row whose selector matches no core heading fails, naming it in tests/compose-test.sh
 - [ ] T007 Pass T006 in tests/compose.sh
 - [ ] T008 Test FR-019: a `sha256` row that does not match core's template fails, naming the template; a replaced template with no row is refused in tests/compose-test.sh
