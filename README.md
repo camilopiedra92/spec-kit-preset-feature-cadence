@@ -236,7 +236,9 @@ default branch every finding's origin would be undecided.
 Before that eval: the close records its base with commands prefixed by
 `GIT_INDEX_FILE=`, and whether `--allowedTools` patterns such as
 `Bash(git read-tree:*)` admit a command with that prefix is not tested. A
-one-step headless check of that is the first thing the next eval runs.
+one-step headless check of that is the first thing the next eval runs, with
+whether `dontAsk` lets the agent write the regression test into the temporary
+worktree inside the git directory, which is not tested either.
 
 ## Sources
 

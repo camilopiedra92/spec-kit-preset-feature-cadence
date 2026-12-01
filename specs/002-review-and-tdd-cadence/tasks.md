@@ -84,7 +84,7 @@ and US3 have written by then.
 ## Final Phase: Polish & cross-cutting concerns
 
 - [X] T019 Install the tree into a scratch Spec Kit project (`specify preset add --dev`) and give a fresh context the composed `speckit-tasks` and `speckit-implement` with spec.md: every acceptance scenario of US1–US3 mapped to a sentence, none contradicted, no sentence restating the cycle inside a case (SC-002, SC-003); its findings end as in "What happens to a finding"
-- [ ] T020 Close the feature
+- [X] T020 Close the feature
 
 ## Review findings
 
@@ -118,6 +118,12 @@ Base: 8e5f81f678f85a776db5821b5fd908f72b4a0f2c (tree, before the first fix of th
 | F24 | whole diff | the README record leaves out five changed rules | MEDIUM | introduced | fixed | the lines that show it; fixed: eight rows added to research R8 and the README, the 1.0 row annotated |
 | F25 | whole diff | the eval allows `rm:*`, `cp:*`, `git config:*` in dontAsk | HIGH | introduced | fixed | the lines that show it; fixed: index at a fixed path in the git dir (no mktemp, rm), test written in (no cp), `git config init.defaultBranch` only |
 | F26 | whole diff | Foundational logic gets no test rule | MEDIUM | introduced | fixed | the lines that show it (the bullet this diff rewrote); fixed: a Foundational phase with logic is laid out as pairs |
+| F27 | combined diff | F18's rule lets fix A break finding B's test unnoticed | MEDIUM | introduced | fixed | the lines that show it; fixed: other findings' tests must still fail for their recorded reason |
+| F28 | combined diff | "Phases still run one after another, as above" points at nothing; the template says stories run in parallel | LOW | introduced | fixed | the lines that show it; fixed: as implement runs them, the template's parallel-story lines left out |
+| F29 | combined diff | a case found in the Foundational phase has no place | LOW | introduced | fixed | the lines that show it; fixed: end of its story or of the Foundational phase, before that close |
+| F30 | combined diff | spec FR-006, FR-006b, edge case, data-model, contract and CHANGELOG behind the fixes | LOW | introduced | fixed | the lines that show it; fixed: each brought in line |
+
+Not tested: whether the eval's `dontAsk` mode lets the agent write the regression test into the worktree inside the git directory, and whether `GIT_INDEX_FILE=`-prefixed commands match the allowed patterns; recorded in the README for the next eval.
 
 F11–F17 came from T019's mapping review, a task of this feature that none of data-model.md's Review values names.
 
