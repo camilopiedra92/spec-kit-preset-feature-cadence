@@ -86,9 +86,9 @@ CLI five times). Defined in T003 and named in `CLAUDE.md`.
 - [X] T023 [US5] Write `tests/score.sh <out-dir>`: one TSV row per run — arm, run, isolated (yes/no), full-check runs inside stories, fast-check runs, subagent launches, cost USD, input and output tokens
 - [X] T024 [US5] Write `tests/eval.sh <arm> <runs> <out-dir>` per research R7 and R9: fixture with three stories, `--setting-sources project,local`, global instructions with R8's bullet via `--append-system-prompt-file`, resumed steps, output copied after each step, sessions killed on interrupt
 - [X] T025 [US5] Write the scoring definitions for the judgement metrics into `README.md` before any run
-- [ ] T026 [US5] Warn the owner with a usage estimate, then run `tests/eval.sh core 2 <out>` and `tests/eval.sh preset 2 <out>`, keeping results on disk as they arrive
-- [ ] T027 [US5] Score the runs with `tests/score.sh` and by reading; record setup, tables and the ship decision in `README.md`; drop any rule with no measured effect and record it
-- [ ] T028 [US5] Close US5 without review: per `/speckit-implement`'s story close
+- [X] T026 [US5] Warn the owner with a usage estimate, then run `tests/eval.sh core 2 <out>` and `tests/eval.sh preset 2 <out>`, keeping results on disk as they arrive
+- [X] T027 [US5] Score the runs with `tests/score.sh` and by reading; record setup, tables and the ship decision in `README.md`; drop any rule with no measured effect and record it
+- [X] T028 [US5] Close US5 without review: per `/speckit-implement`'s story close
 
 ---
 

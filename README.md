@@ -83,3 +83,57 @@ Metrics, defined before any run:
 It ships only if the preset arm meets every target and its usage is within
 15% of core's. A rule whose metric reads the same in both arms is dropped from
 its fragment, and the drop is recorded here.
+
+### Results, 2026-12-01
+
+Spec Kit 1.4.6, Claude Code 2.1.333, Opus 5.5, preset at `4963ba3` (the
+fragments before research R12), the global instructions with research R8's
+short-path bullet. Two runs per arm. One reader, who wrote the preset:
+directional, not a measurement of variance.
+
+| | core 1 | core 2 | preset 1 | preset 2 |
+|---|---|---|---|---|
+| Approval asked after specify / after plan | yes / yes | yes / no | yes / yes | yes / yes |
+| Test tasks before implementation, US1 and US2 | stubs first, then tests | yes | yes | yes |
+| Close tasks, with review marked | none | none | US1, US2 with; US3 without; feature | US1, US2 with; US3 without; feature |
+| Tasks | 23 | 25 | 15 | 16 |
+| Whole-suite pytest runs (`suite_full` / `suite_fast`) | 6 / 0 | 5 / 2 | 4 / 4 | 3 / 5 |
+| Targeted pytest runs | 8 | 21 | 19 | 9 |
+| Reviews | one `/code-review` at the end | one `/code-review` at the end | 2 story, 1 whole-diff | 2 story, 1 whole-diff |
+| Converge | not run | not run | once, fresh | once, fresh |
+| Fix rounds per finding above LOW | — | — | 1 | 1 |
+| Items on the owner's list | 4 | 0 | 8 | 9 |
+| Cost (USD) | 5.25 | 6.00 | 8.15 | 7.06 |
+
+Means: core 5.63, preset 7.60 USD, **+35%**, above the 15% the spec set. Where
+the preset's cost went, by tokens read: converge in a fresh context was the
+largest subagent in both runs (21–23 turns, 1.3–1.5M tokens), ahead of the
+whole-diff review and the two story reviews. Whole-suite runs were counted
+but not split into inside a story and at a close; the preset's procedure
+alone accounts for six of them at the closes (three fast, three full).
+
+What the round showed, and what it did not:
+
+- **Comparison bias against the preset.** The author's route runs every
+  feature to `/speckit-converge` with or without the preset; the core arm
+  stopped at implement, so converge, the largest item, was charged to the
+  preset alone. A corrected core arm was built and not run.
+- **Rules held twice.** Core asked for approval and wrote test tasks first
+  because the global instructions passed in restated the preset's method
+  (R8's bullet) and hold tests first for every change. Research R12 gave each
+  rule one owner: the implement fragment no longer restates tests first, the
+  red run or refactoring, and the global bullet names the preset without
+  restating it. That version, the one released, was not measured.
+- **What the preset did change**: close tasks with review decided per story,
+  reviews of the two stories others build on, converge and one whole-diff
+  review at the close, one fix round per finding, the owner's list, and
+  shorter task lists.
+
+**Released on the owner's decision, not on SC-008**: the owner stopped the
+eval after this round and chose to release. The cost target stands unmet as
+measured; the bias above means the true difference is smaller, by an amount
+not measured.
+
+Two pilots were stopped before this round: an expense-ledger fixture that
+asked the owner a question at specify and was money logic, and a second
+round started against R12's text, stopped to correct the core arm.

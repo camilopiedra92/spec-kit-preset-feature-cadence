@@ -270,6 +270,9 @@ installs both presets in a scratch repository, and the skill no longer exists.
 - **SC-008**: Mean total usage of the preset arm is no more than 15% above the
   core arm's, over at least two runs per arm; the number is recorded whichever
   way it goes, and the preset is not released if it is exceeded.
+  *Amended 2026-12-01 by the owner*: round 1 measured +35% with the core arm
+  not running converge; the owner stopped the eval and chose to release, with
+  the number and its bias recorded in the README.
 - **SC-009**: After the dotfiles pull request, exactly one copy of the
   procedure exists across dotfiles and this repository.
 
