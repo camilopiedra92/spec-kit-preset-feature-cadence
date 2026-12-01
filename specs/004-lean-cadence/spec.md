@@ -236,6 +236,9 @@ refers to, and see the checks fail naming it.
   MUST NOT keep the eval and scoring harness.
 - **FR-015**: The README MUST give, for every rule, a source under Sources;
   the changelog MUST describe the move from 1.2.0.
+- **FR-016**: `/speckit-implement` MUST commit each task when its cases pass,
+  its message starting with the task's id, and each fix with its regression
+  test, so that a story's diff is the range since the previous close's commit.
 
 ### Key Entities
 
