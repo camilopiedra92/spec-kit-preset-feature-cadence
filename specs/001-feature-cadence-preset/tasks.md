@@ -46,9 +46,9 @@ CLI five times). Defined in T003 and named in `CLAUDE.md`.
 
 **Goal**: specify and plan end with a summary of at most ten lines and wait for the owner.
 
-- [ ] T012 [P] [US2] Write `commands/speckit.specify.md` per contracts/fragments.md and register it in `preset.yml`
-- [ ] T013 [P] [US2] Write `commands/speckit.plan.md` per contracts/fragments.md and register it in `preset.yml`
-- [ ] T014 [US2] Close US2 without review: per `/speckit-implement`'s story close
+- [X] T012 [P] [US2] Write `commands/speckit.specify.md` per contracts/fragments.md and register it in `preset.yml`
+- [X] T013 [P] [US2] Write `commands/speckit.plan.md` per contracts/fragments.md and register it in `preset.yml`
+- [X] T014 [US2] Close US2 without review: per `/speckit-implement`'s story close
 
 ---
 
@@ -56,9 +56,9 @@ CLI five times). Defined in T003 and named in `CLAUDE.md`.
 
 **Goal**: tasks orders tests first, labels each close task with or without review and ends with the feature close; implement carries the terms, the in-story cadence and the story close.
 
-- [ ] T015 [P] [US3] Write `commands/speckit.tasks.md` per contracts/fragments.md and register it in `preset.yml`
-- [ ] T016 [US3] Write `commands/speckit.implement.md` with the terms, the in-story cadence and the story close per contracts/fragments.md, and register it in `preset.yml`
-- [ ] T017 [US3] Close US3 without review: per `/speckit-implement`'s story close
+- [X] T015 [P] [US3] Write `commands/speckit.tasks.md` per contracts/fragments.md and register it in `preset.yml`
+- [X] T016 [US3] Write `commands/speckit.implement.md` with the terms, the in-story cadence and the story close per contracts/fragments.md, and register it in `preset.yml`
+- [X] T017 [US3] Close US3 without review: per `/speckit-implement`'s story close
 
 ---
 
@@ -66,9 +66,9 @@ CLI five times). Defined in T003 and named in `CLAUDE.md`.
 
 **Goal**: implement carries the feature close, findings and the reviewer's brief; converge runs once and hands back.
 
-- [ ] T018 [US4] Add the feature close, how a finding ends and the reviewer's brief to `commands/speckit.implement.md` per contracts/fragments.md
-- [ ] T019 [P] [US4] Complete `commands/speckit.converge.md` per contracts/fragments.md
-- [ ] T020 [US4] Close US4 without review: per `/speckit-implement`'s story close
+- [X] T018 [US4] Add the feature close, how a finding ends and the reviewer's brief to `commands/speckit.implement.md` per contracts/fragments.md
+- [X] T019 [P] [US4] Complete `commands/speckit.converge.md` per contracts/fragments.md
+- [X] T020 [US4] Close US4 without review: per `/speckit-implement`'s story close
 
 ---
 
