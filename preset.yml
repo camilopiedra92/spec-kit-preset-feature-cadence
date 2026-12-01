@@ -1,0 +1,25 @@
+schema_version: "1.0"
+
+# Appends to the core commands rather than replacing them, so upstream changes
+# to the rest of each keeps arriving. A fragment carries no frontmatter: a
+# description there replaces the skill's own, which is what the agent reads to
+# decide when to invoke it. tests/compose.sh checks this against the real CLI.
+preset:
+  id: "feature-cadence"
+  name: "Feature cadence"
+  version: "1.0.0"
+  description: "What runs when in a Spec Kit feature: the owner's approval of spec and plan, tests first per story, checks per task, story and feature, one fresh review at the close, and findings that end"
+  author: "camilopiedra92"
+  repository: "https://github.com/camilopiedra92/spec-kit-preset-feature-cadence"
+  license: "MIT"
+
+requires:
+  speckit_version: ">=1.4.6"
+
+provides:
+  templates: []
+
+tags:
+  - "workflow"
+  - "review"
+  - "testing"

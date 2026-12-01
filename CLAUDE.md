@@ -5,6 +5,11 @@ before code, what runs after a task, a story and the feature, the fresh-context
 reviews and how their findings end — to the core `speckit-*` commands, so it
 travels with each project that installs it.
 
+## Commands
+
+- `tests/check.sh` — the full checks; CI runs it. No fast command: it takes
+  under a minute.
+
 ## Invariants
 
 @.specify/memory/constitution.md
