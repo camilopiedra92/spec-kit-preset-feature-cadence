@@ -49,13 +49,15 @@ and rerunning, refactoring on green, which tests run after a step), or which
 code deserves a test. Those belong to the project's own rules — its agent
 context file, its constitution, or the instructions its agent loads for every
 project — and a fragment MAY name them as the project's without restating
-them. Everything else a fragment carries is the preset's: what happens inside
+them, and MAY give a default that applies only when the project states no
+such rule, worded as that default. Everything else a fragment carries is the preset's: what happens inside
 a Spec Kit feature, how a review finding is handled included. When this
 principle removes a rule from a fragment, principle III's "dropped" clause
 does not keep it: the README records the removal and the owner's decision.
 
 Checked by a reviewer, who quotes each added or changed fragment sentence
-that states the test cycle or which code deserves a test.
+that states the test cycle or which code deserves a test without making it the
+project's, or a default for when the project states none.
 
 ## Governance
 
