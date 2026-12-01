@@ -42,6 +42,8 @@ chmod +x "$work/bin/claude"
 cat > "$work/global.md" << 'GLOBAL'
 # Global
 
+- The one who reviews cannot be the one who wrote: use `/code-review`, or
+  another context that never saw the work.
 - Direct, no spec: a bug fix.
 - Short path, any size: new behaviour: `/speckit-specify` to
   `/speckit-converge`, by `/feature-cadence` from the first command on.
@@ -87,8 +89,13 @@ Approved.	sess-1	project,local	$want_presets
 done
 
 # shellcheck disable=SC2016  # backticks are the bullet's literal text
-grep -qF 'The `feature-cadence` preset, installed by `sdd-init`' "$work/core.calls.global" ||
+grep -qF 'by the `feature-cadence` preset that `sdd-init`' "$work/core.calls.global" ||
   problem "the global instructions passed lack the preset's bullet"
+grep -qF 'at medium' "$work/core.calls.global" ||
+  problem "the global instructions passed lack the new review line"
+# shellcheck disable=SC2016  # backticks are the old line's literal text
+! grep -qF 'use `/code-review`, or' "$work/core.calls.global" ||
+  problem "the global instructions passed keep the old review line"
 ! grep -qF '/feature-cadence' "$work/core.calls.global" ||
   problem "the global instructions passed still point at the skill"
 grep -qF -- '- Domain or money logic' "$work/core.calls.global" ||
@@ -100,6 +107,15 @@ if run leak core '"feature-cadence"'; then
 fi
 [ "$(wc -l < "$work/leak.calls")" -eq 1 ] || problem "a leaked run went on past its first step"
 grep -qF leaked "$work/out-leak/core/1/stopped" 2> /dev/null || problem "a leaked run does not say why it stopped"
+
+# Global instructions without the review line: refused the same way.
+cp "$work/global.md" "$work/global.full"
+sed -i.bak '/The one who reviews/,/never saw the work/d' "$work/global.md"
+if run noreview core; then
+  problem "ran with global instructions that have no review line"
+fi
+[ ! -s "$work/noreview.calls" ] || problem "started a session without the review line"
+cp "$work/global.full" "$work/global.md"
 
 # Global instructions without the bullet: the eval would measure something
 # else, so it refuses before any session.

@@ -23,15 +23,7 @@ requirements" above with the checks below, which say when each suite runs.
 
 ### Inside a story
 
-1. Run the story's test tasks once, before its code exists. Each test must
-   fail for the reason its case predicts; one that fails on a missing name
-   proves only collection, so stub the name and rerun. A test that passes
-   guards behaviour that already exists: keep it only once that code, broken
-   by hand, turns it red; otherwise tighten it or drop it.
-2. Build each task with the simplest code that passes its tests. After the
-   task, run the tests it touches.
-3. Refactor on green. After each refactoring step, run the tests it touches.
-
+After a task, and after each refactoring step, run only the tests it touches.
 No suite runs inside a story: the fast checks run at its close, the full
 checks at the feature's.
 
@@ -54,7 +46,7 @@ At the `Close the feature` task, in this order:
 1. Run the full checks.
 2. A fresh context runs `/speckit-converge`.
 3. Read what converge appended and sort it. A task that closes a gap between
-   the code and the spec is built, tests first as inside a story. A task that
+   the code and the spec is built, tests first. A task that
    would decide behaviour the spec never decided is not built: it goes on the
    owner's list, because converge may not decide what the owner did not. Then
    run the full checks again.

@@ -207,7 +207,8 @@ installs both presets in a scratch repository, and the skill no longer exists.
 - **FR-002**: Every rule in sections 1 to 6 of the skill as merged in PR #173
   MUST be carried by exactly one fragment, the one for the command that runs
   when the rule applies, or be listed in the plan as deliberately dropped with
-  the reason.
+  the reason. A rule the global instructions already hold for every change
+  stays there and is not repeated in a fragment (research R12).
 - **FR-003**: The shared terms (full checks, fast checks, implementer, fresh
   context) MUST have one definition the agent can read whenever a fragment
   uses them; where composition makes a single location impossible, the plan

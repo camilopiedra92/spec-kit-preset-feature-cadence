@@ -191,3 +191,48 @@ bash, for one parser `jq` handles.
 The ruleset is declared in dotfiles' `github/repos.json` by User Story 6,
 after the first tag. Until then this repository's pull requests merge with
 `merge-on-green`, which waits for green CI on the pinned head.
+
+## R12. One owner per rule, between the preset and the global instructions
+
+**Found in the first eval round (2026-12-01)**: both core runs asked the
+owner to approve the spec, and wrote test tasks, with no preset installed.
+The source was the global instructions the eval passes in: their short-path
+bullet (R8) restated the preset's method ("my approval of the spec and the
+plan, what runs at…"), and their "Code" section already holds tests first,
+the red run and refactoring on green for every change. A rule held in two
+places cannot show an effect in either (constitution III), and two copies
+drift. The global "use `/code-review`" line also contradicted the preset,
+which gives a feature's reviews a brief that `/code-review` cannot take.
+
+**Decision**: each rule has one owner.
+
+- **Global instructions** own what applies to every change, inside a feature
+  or not: tests from the cases and before the code, the red run, refactoring
+  on green with the tests it touches. The implement fragment no longer
+  restates them; it keeps only what a feature adds: no suite inside a story,
+  the fast checks at a story's close, the full checks at the feature's.
+- **The preset** owns what applies only inside a Spec Kit feature: the two
+  approvals, test tasks first in `tasks.md` (core's "Tests are OPTIONAL"
+  would otherwise win there), the close tasks and their reviews, the
+  feature's close, how a finding ends, the reviewer's brief.
+- The global short-path bullet names the preset and restates nothing (R8,
+  replaced below). The global review line becomes `/code-review` at medium
+  or above for a direct change, and, inside a feature, what the preset says.
+
+R8's bullet is replaced by:
+
+> - Short path, any size: new or changed behaviour other than a bug fix (a
+>   feature, command, script, new skill, or check logic the project writes), a
+>   changed interface or a choice later work builds on: `/speckit-specify` to
+>   `/speckit-converge`, by the `feature-cadence` preset that `sdd-init`
+>   installs. What stays open at the close comes to me as a list.
+
+**Consequence for the eval**: the core baseline changes once the bullet stops
+describing approvals, so the first round is kept as a record and both arms
+run again against the new text.
+
+**Alternatives**: (a) keep both copies and drop the preset's rules that show
+no effect — rejected: the global copy is the wrong owner for feature-only
+rules, and a project without the global instructions (another person's)
+would lose them; (b) move everything into the preset — rejected: tests first
+applies to direct changes too, which no Spec Kit command sees.

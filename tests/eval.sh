@@ -12,7 +12,7 @@
 # project,local, so no user skill — the feature-cadence skill included — and
 # no user CLAUDE.md loads. The author's global instructions are passed with
 # --append-system-prompt-file as they will read once the preset replaces the
-# skill: their short-path bullet swapped for research R8's. The script stops a
+# skill: their short-path bullet and review line as research R12 has them. The script stops a
 # run whose first session lists a feature-cadence skill anyway.
 #
 # Each run is one session resumed step by step, so the implementer keeps its
@@ -76,15 +76,21 @@ text = open(sys.argv[1], encoding="utf-8").read()
 new = """- Short path, any size: new or changed behaviour other than a bug fix (a
   feature, command, script, new skill, or check logic the project writes), a
   changed interface or a choice later work builds on: `/speckit-specify` to
-  `/speckit-converge`. The `feature-cadence` preset, installed by `sdd-init`,
-  carries the method inside those commands: my approval of the spec and the
-  plan, what runs at a task's, a story's and the feature's close, the fresh
-  reviews, and the list of what stays open, which comes to me.
+  `/speckit-converge`, by the `feature-cadence` preset that `sdd-init`
+  installs. What stays open at the close comes to me as a list.
 """
 out, n = re.subn(r"^- Short path, any size:.*?(?=^- Domain or money logic)", new,
                  text, count=1, flags=re.S | re.M)
 if n != 1:
     sys.exit("eval.sh: the short-path bullet was not found in " + sys.argv[1])
+review = """- The one who reviews cannot be the one who wrote: `/code-review` at medium
+  or above for a direct change; inside a Spec Kit feature, what the preset
+  says. A re-read finds only the typos.
+"""
+out, n = re.subn(r"^- The one who reviews cannot be the one who wrote:.*?(?=^- )", review,
+                 out, count=1, flags=re.S | re.M)
+if n != 1:
+    sys.exit("eval.sh: the review line was not found in " + sys.argv[1])
 open(sys.argv[2], "w", encoding="utf-8").write(out)
 EOF
 ! grep -q 'feature-cadence`\? skill\|/feature-cadence' "$work/global.md" || {
