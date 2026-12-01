@@ -12,15 +12,19 @@ All notable changes to this preset are documented here. The format follows
 
 - `speckit.tasks`: a story with logic is laid out as its test list, each case
   a test task immediately followed by its implementation task (Kent Beck's
-  Canon TDD), replacing all of a story's test tasks first. An empty
+  Canon TDD), replacing all of a story's test tasks first; so is a
+  Foundational phase with logic, and neither runs tasks in parallel. An empty
   `## Review findings` section follows `Close the feature`.
 - `speckit.implement`: tasks run in that order. Every finding is reproduced
   before any fix and ends by kind, the first that applies: dismissed with its
   reason, deferred when its regression test fails the same way at the
   feature's start, a decision for the owner, or fixed at any severity.
   Severity is the implementer's, from the reproduced impact, and gates no
-  ending. A fix is done when its test and the fast checks pass, and is undone
-  after a second failed attempt. One review of the combined fix diff, against
+  ending; an origin that cannot be decided at the feature's start ends as a
+  decision. Findings are fixed one at a time: a fix is done when its test
+  passes and the fast checks fail on nothing but the other open findings'
+  regression tests, and is undone after a second failed attempt. A converge
+  gap that is an open finding's defect joins it on the owner's list. One review of the combined fix diff, against
   a base tree recorded before the first fix, replaces the scoped check per
   fix. Every finding is a row of `## Review findings`.
 - `speckit.implement`: "the tests it touches" means every test that

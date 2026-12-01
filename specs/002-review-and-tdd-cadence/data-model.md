@@ -25,7 +25,7 @@ Base: 3be22be7… (tree, before the first fix of the feature's close)
 | Review | `story US<n>`, `foundational`, `whole diff`, `combined diff` | which review reported it |
 | Finding | one line | the reviewer's claim |
 | Severity | `HIGH`, `MEDIUM`, `LOW`, `—` | from reproduced impact (R4); `—` when dismissed |
-| Origin | `introduced`, `pre-existing`, `undecided`, `—` | from the run at the feature's start, or for a finding about the tests from the feature's diff (R5); `undecided` when the setup failed or HEAD is on the default branch (its ending is then `decision`); `—` when dismissed |
+| Origin | `introduced`, `pre-existing`, `undecided`, `—` | from the run at the feature's start, or for a finding about the tests from the feature's diff (R5); `undecided` when the setup failed, HEAD is on the default branch, no default branch is found, or the environment cannot run the test at the start (its ending is then `decision`); `—` when dismissed |
 | Ending | `fixed`, `dismissed`, `deferred`, `decision`, `still open` | R5's order; `still open`: a fix undone after its second failed attempt, its regression test or the fast checks still failing |
 | Evidence or reason | text | `fixed`: the regression test failing then passing, or for a finding about tests the restored test passing; `dismissed`: what was run and why; `deferred`: the test's input, assertion and command, failing at the feature's start, with its commit (the test itself removed); `decision`: the options and the recommendation, and the test's input, assertion and command (the test removed); `still open`: what failed after its last attempt, with the test's input, assertion and command; a finding reproduced by the lines that show it gives those lines instead of a test |
 

@@ -61,8 +61,12 @@ no longer holds within such a story.
   Converge and the whole-diff review each still run once.
 - **"What happens to a finding"** is rewritten: reproduce first (R3); the four
   endings in R5's order with the run at the feature's start; severity from
-  reproduced impact, defined, gating nothing (R4); a fix is done when the fast
-  checks pass, undone after a second failed attempt (still open); a regression
+  reproduced impact, defined, gating nothing (R4); fixes one at a time, each
+  done when its test passes and the fast checks fail on nothing but the other
+  open findings' regression tests, each for its recorded reason, undone after
+  a second failed attempt (still open); a converge gap that is an open
+  finding's defect joins it on the owner's list; a Foundational phase with
+  logic laid out as pairs (tasks) and run in order (implement); a regression
   test for a finding not fixed removed once its row records it; each finding a
   row of `## Review findings` with data-model.md's fields and their allowed
   values; the owner's list as defined there, reported with the section at the

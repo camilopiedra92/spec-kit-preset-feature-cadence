@@ -205,8 +205,9 @@ when the README records it; the known bias would make the next eval wrong.
 - A story with logic but a single acceptance scenario: one test task, one
   implementation task.
 - A fix turns another test red: the fix is done only when the fast checks
-  pass. A fix that still fails them after a second attempt is undone, and its
-  finding ends still open on the owner's list.
+  fail on nothing but the regression tests of findings not fixed yet, each for
+  its recorded reason. A fix that still fails them after a second attempt is
+  undone, and its finding ends still open on the owner's list.
 - A regression test cannot run at the feature's start because what it calls
   did not exist then: the defect is not pre-existing.
 - The working copy is clean when the base is recorded: the base is the tree of
@@ -241,19 +242,22 @@ when the README records it; the known bias would make the next eval wrong.
   applies of: dismissed (not reproduced, or a preference or style point);
   deferred (its regression test also fails at the feature's start for the
   same reason, the same assertion or the same unhandled error, run in a temporary worktree of that commit
-  with the regression test copied in and the project's setup run (the install
-  command the agent context file names, or none); when that setup fails, or
-  HEAD is on the default branch, the origin is undecided and the finding ends
-  decision);
+  with the regression test written in alone and the project's setup run (the
+  install command the agent context file names, or none); when that setup
+  fails, HEAD is on the default branch, no default branch is found, or the
+  environment cannot run the test, the origin is undecided and the finding
+  ends decision);
   decision (more than one reasonable fix, each deciding behaviour the spec did
   not); fixed (otherwise), at any severity. A finding about the tests is
   introduced when the feature's diff holds the lines that show it, and is fixed
   by restoring the test.
 - **FR-006a**: A regression test for a finding not fixed MUST be removed once
   its row records its input, its assertion and the command that ran it.
-- **FR-006b**: A fix MUST be done only when its regression test and the fast
-  checks pass; one still failing either after a second attempt is undone, and
-  its finding ends still open. This holds for every review's findings. A fix
+- **FR-006b**: Findings MUST be fixed one at a time. A fix is done only when
+  its regression test passes and the fast checks fail on nothing but the
+  regression tests of findings not fixed yet, each failing for its recorded
+  reason; one still failing after a second attempt is undone, and its finding
+  ends still open. This holds for every review's findings. A fix
   the owner later picks from the list follows the same rule.
 - **FR-007**: Severity MUST be HIGH, MEDIUM or LOW from the reproduced impact,
   as research R4 defines them, stated in the fragment, assigned by the

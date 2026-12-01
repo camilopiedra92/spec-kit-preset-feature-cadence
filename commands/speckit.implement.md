@@ -35,7 +35,8 @@ says; "parallel tasks [P] can run together" above still holds in the other
 phases, and phases still run one after another. How a case's test is seen to fail and is made to pass
 is the project's own rules', not this section's. A case found while building
 is added to `tasks.md` as a test task and its implementation task at the end
-of its story, before the story's close task, and built in turn.
+of its story, or of the Foundational phase, before that phase's close task,
+and built in turn.
 
 After a task, and after each refactoring step, run only the tests it touches.
 No suite runs inside a story: the fast checks run at its close, the full
@@ -135,8 +136,10 @@ reproduced by the lines that show it.
    The feature's start is `git merge-base HEAD <default branch>`. The default
    branch is `origin/HEAD` when it resolves; else the local branch
    `git config init.defaultBranch` names, if it exists; else `main`, if it
-   exists. Run the test there in a temporary worktree (`git worktree add
-   --detach`, removed with `git worktree remove --force`), with the setup run
+   exists. Run the test there in a temporary worktree inside the git
+   directory (`git worktree add --detach "$(git rev-parse
+   --absolute-git-dir)/feature-cadence-start" <start>`, removed with `git
+   worktree remove --force`), with the setup run
    and the regression test written in alone: a new test file holding only that
    test and the imports it uses itself, run with the command that runs the
    fast checks. A test that cannot run there because what it calls did not
@@ -156,7 +159,8 @@ reproduced by the lines that show it.
 
 Fix the findings one at a time. A fix is done when its regression test, if it
 has one, passes and the fast checks fail on nothing but the regression tests
-of findings not fixed yet. One that still fails either after a second attempt
+of findings not fixed yet, each still failing for the reason recorded when it
+was reproduced. One that still fails either after a second attempt
 is undone, and its finding ends **still open**. A regression test for a finding that is not
 fixed is removed once its row records the input, the assertion and the
 command that ran it: kept, it would fail every later run of the checks, or,

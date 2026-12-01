@@ -19,7 +19,8 @@ constitution wins.
   rules above would add, such as a contract test, becomes a case with its own
   pair. Within such a story no task is marked `[P]`, and its parallel
   example says it has none: a pair runs in order and before the next. Phases
-  still run one after another, as above. The Foundational phase, when it holds
+  run one after another, as `/speckit-implement` runs them: leave out the
+  template's lines on starting or working stories in parallel. The Foundational phase, when it holds
   logic of its own, is laid out the same way: its cases are the behaviours the
   stories need from it, taken from the spec and the plan. A story that is
   only wiring gets no test tasks, and neither do getters, wrappers or one-line
