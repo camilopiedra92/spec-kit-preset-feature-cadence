@@ -74,6 +74,10 @@ no longer holds within such a story.
   from the base, the fixed findings, the regression tests removed under the
   unfixed-findings rule (not to be reported as deleted tests), and R6's two
   questions.
+- **Owner-picked fixes of 1.0.2 text** (F16, F17 in `tasks.md`): Terms
+  defines "the tests it touches" as every test exercising the changed code; a
+  story's close marks all its tasks but the close task, which is marked after
+  its review.
 - **Keeps**: the terms, the fast and full checks and when each runs, converge
   in a fresh context, the sorting of converge's tasks, "a fresh reviewer asked
   to find problems finds some every time".

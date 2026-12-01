@@ -15,6 +15,8 @@ requirements" above with the checks below, which say when each suite runs.
   checks.
 - **Setup**: the install command that file names, as it names the checks. A
   project that names none has none.
+- **The tests it touches**: for a task or a refactoring step, every test that
+  exercises the code it changed, not only the test files it edited.
 - **Implementer**: the context running this command, which writes the code.
   It never reviews it.
 - **Fresh context**: a context that never saw this work: a subagent, or a new
@@ -47,7 +49,8 @@ At a story's close task, and at the foundational phase's:
 
 1. Run the fast checks. If the project has a mutation check, run it on the
    story's code.
-2. Mark the story's tasks `[X]`.
+2. Mark the story's tasks `[X]`, all but the close task itself, which is
+   marked once step 3 is done.
 3. If the close task says `with review`, a fresh context reviews the story's
    diff with the reviewer's brief, and its findings end as in "What happens to
    a finding". No combined-diff review runs at a story's close: the feature's

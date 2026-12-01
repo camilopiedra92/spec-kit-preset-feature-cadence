@@ -105,8 +105,8 @@ and US3 have written by then.
 | F13 | T019 | a lines-reproduced finding whose lines predate the feature has no ending | MEDIUM | introduced | fixed | the lines that show it; fixed: deferred when the feature's diff does not hold them |
 | F14 | T019 | a dismissed finding's regression test is neither kept nor removed | LOW | introduced | fixed | the lines that show it; fixed: removed for every finding not fixed |
 | F15 | T019 | the combined-diff reviewer may get the whole feature diff too | MEDIUM | introduced | fixed | the lines that show it; fixed: the diff from the base in place of the feature's diff |
-| F16 | T019 | "run only the tests it touches": the files edited, or every test exercising the change | LOW | pre-existing | deferred | the lines that show it: 1.0.2's speckit.implement.md, "After a task, and after each refactoring step, run only the tests it touches" (at 0b05499) |
-| F17 | T019 | "Mark the story's tasks [X]" before step 3's review may mark the close task done before its review | MEDIUM | pre-existing | deferred | the lines that show it: 1.0.2's speckit.implement.md, "2. Mark the story's tasks `[X]`." (at 0b05499) |
+| F16 | T019 | "run only the tests it touches": the files edited, or every test exercising the change | LOW | pre-existing | fixed | the lines that show it: 1.0.2's speckit.implement.md (at 0b05499). Deferred, then picked by the owner 2026-12-01; fixed: "The tests it touches" defined in Terms; fast checks green |
+| F17 | T019 | "Mark the story's tasks [X]" before step 3's review may mark the close task done before its review | MEDIUM | pre-existing | fixed | the lines that show it: 1.0.2's speckit.implement.md (at 0b05499). Deferred, then picked by the owner 2026-12-01; fixed: all but the close task, marked once step 3 is done; fast checks green |
 
 F11–F17 came from T019's mapping review, a task of this feature that none of data-model.md's Review values names.
 

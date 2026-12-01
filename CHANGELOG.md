@@ -23,6 +23,9 @@ All notable changes to this preset are documented here. The format follows
   after a second failed attempt. One review of the combined fix diff, against
   a base tree recorded before the first fix, replaces the scoped check per
   fix. Every finding is a row of `## Review findings`.
+- `speckit.implement`: "the tests it touches" means every test that
+  exercises the changed code, not only the edited test files; a story's close
+  marks its close task only after its review.
 - The eval's core arm runs `/speckit-converge` and `/speckit-implement` after
   implement, as the owner's route does.
 
