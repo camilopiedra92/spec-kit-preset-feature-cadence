@@ -11,10 +11,11 @@ Their grammar is `contracts/tasks-layout.md`; this file gives the relations.
 | Implementation task | directly after its test task | `T<nnn>` | names its test task and one path |
 | Pair | — | its test task's id | one test task and one implementation task |
 | Not-tested record | `## Not tested` of `tasks.md` | the id | names one id and a reason |
-| Amendment | `## Amendments` of `spec.md`, a dated third-level heading | the date and a title | states what was observed, what changes, `Approved` or `Rejected` by the owner, or `Wording only` |
-| Commit | git | sha | its message starts with one task's id |
-| Range | git | `<base>..<head>` | a story's: previous close commit to its close commit; the feature's: merge base with the default branch to `HEAD` |
+| Amendment | `## Amendments` of `spec.md`: a heading `### <YYYY-MM-DD>: <title>` | the date and the title | states what was observed and what changes, and ends in a line `**Status**: Proposed`, `Approved`, `Rejected` or `Wording only` |
+| Commit | git | sha | its subject starts `T<nnn>: `, one task's id |
+| Range | git | `<base>..<head>`, the base excluded | a story's: the previous close task's commit, or the feature's base, to its close task's commit; the feature's: `git merge-base HEAD <default branch>` to `HEAD` |
 
-States: a task is unchecked or checked; an amendment is proposed, then
-approved, rejected or wording-only. Building resumes only from approved or
-wording-only.
+States: a task is unchecked or checked; an amendment is written as
+`Proposed`, which is where the agent stops, then becomes `Approved` or
+`Rejected` on the owner's word; one that changes no behaviour is written as
+`Wording only`. Building resumes only from `Approved` or `Wording only`.

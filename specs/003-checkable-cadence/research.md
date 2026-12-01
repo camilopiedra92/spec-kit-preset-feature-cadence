@@ -55,7 +55,7 @@ toolchain. Line-oriented state machines over Markdown are what awk is for.
 
 **Alternatives**: *Python*: easier tables and tests, but it adds an
 interpreter requirement to a project's checks and a second toolchain here
-(ruff, mypy, pytest) for three small parsers. Revisit if a parser outgrows
+(ruff, mypy, pytest) for four small parsers. Revisit if a parser outgrows
 awk: the ceiling is a rule that needs the Markdown tree rather than lines.
 
 ## R3. What composes how
@@ -113,17 +113,33 @@ specify fragment adds the scenario form. `coverage.sh` reads definitions from
 
 ## R6. Commits and ranges
 
-A task's commit message starts `T<nnn>: `. A story's range runs from the
-previous close task's commit (or the feature's first commit, the merge base
-with the default branch) to its own close commit. `changed-tests.sh` takes
-`tasks.md` and a range: the test files are the paths the test tasks name;
-for each, the first commit in the range that adds it introduces it, and any
-later commit in the range that touches it is printed, with a rename's two
-paths. It reports and exits 0; the reviewer judges.
+A task's commit subject starts `T<nnn>: `. The feature's base is `git
+merge-base HEAD <default branch>`, the default branch found as the implement
+fragment already finds it and keeps finding it: `origin/HEAD` when it
+resolves; else the local branch `git config init.defaultBranch` names; else
+`main`; with none, spec EC-002 applies. A range is `<base>..<head>`, the
+base excluded. A story's base is the previous close task's commit, or the
+feature's base. Once a story delivered on its own is squash-merged and the
+branch brought up to the default branch, the merge base moves to that merge,
+so the feature's range starts where the delivered story ended (spec
+US8-AS3) with no rule of its own; the per-task commits are checked on the
+story's pull request, before the squash.
 
-**Alternative**: failing when a test changed. Rejected: a wrong test,
-changed as its own step with its reason, is the project's legitimate path
-(spec US2-AS4); the command's job is that it cannot happen unseen.
+Two commands read the history (`contracts/commands.md`). `check-commits.sh`
+checks its shape: a commit per checked test and implementation task, the
+test's first, the test's commit holding the test and not the code.
+`changed-tests.sh` lists every change to a test path by a commit that is not
+a test task's own for that path, which covers a file added before the range
+and a file several test tasks grow. It reports and exits 0; the reviewer
+judges.
+
+**Alternatives**: failing when a test changed: rejected, a wrong test
+changed as its own step with its reason is the project's legitimate path
+(spec US2-AS4); the command's job is that it cannot happen unseen. "Changed
+after the commit that introduced it", the first design: rejected at the
+checklist review, it listed a test file's own later cases and had no answer
+for a file older than the range. Leaving commits per task unchecked:
+rejected, the history can show it, so constitution III asks for a command.
 
 ## R7. Moving from 1.2.0
 

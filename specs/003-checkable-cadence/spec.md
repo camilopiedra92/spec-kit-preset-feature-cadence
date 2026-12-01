@@ -55,7 +55,7 @@ says, with no model involved, whether it has the cadence's shape: stories
 with logic laid out as test-then-code pairs, no parallel marker inside them,
 a close task per story and one for the feature, a `## Review findings` table
 whose rows carry valid values and their evidence, and owner's-list tasks left
-unchecked. Each violation is named with its line, and the command fails.
+unchecked. Each violation is named with a line, and the command fails.
 
 **Why this priority**: every other rule in the preset is prose an agent may
 or may not follow, and the eval that would show it costs the owner's weekly
@@ -77,8 +77,8 @@ with its line and the run fail.
 3. **Given** a task marked `[P]` inside a story laid out as pairs, **When**
    the command runs, **Then** it names that line and fails.
 4. **Given** a story's phase with no close task, or a file with no `Close the
-   feature` task, **When** the command runs, **Then** it names the phase, or
-   the file, and fails.
+   feature` task, **When** the command runs, **Then** it names the phase's
+   heading line, or the file's first line, and fails.
 5. **Given** a `## Review findings` row whose severity, origin or ending is
    not one of the allowed values, whose combination is not allowed (a
    dismissed row with a severity, a deferred row with origin `introduced`), or
@@ -101,9 +101,10 @@ with its line and the run fail.
 
 While `/speckit-implement` runs, each case's test is committed before its
 code, and its code as a commit of its own; each close is a commit. A story's
-diff and the feature's diff are therefore ranges of commits anyone can name,
-and a command lists every test file changed after the commit that introduced
-it, so a reviewer is handed the list instead of finding it by reading.
+diff and the feature's diff are therefore ranges of commits anyone can name.
+One command checks that the history has that shape; another lists every
+change to a test file that is not a test task's own commit, so a reviewer is
+handed the list instead of finding it by reading.
 
 **Why this priority**: the fragments review "the story's diff" without
 saying how it is taken, and nothing deterministic protects a test once it has
@@ -111,9 +112,9 @@ been seen red. Agent-written tests drifting to confirm the code is the
 failure the research names most often (README, "Sources").
 
 **Independent Test**: build a fixture feature with the cadence and read the
-history: a test commit precedes each code commit; the command that lists
-changed tests prints nothing; change a test inside a code commit and the
-command names the file and the commit.
+history: a test commit precedes each code commit and the command that
+checks commits passes; the command that lists changed tests prints nothing;
+change a test inside a code commit and it names the file and the commit.
 
 **Acceptance Scenarios**:
 
@@ -124,18 +125,24 @@ command names the file and the commit.
 2. **Given** a story's close task, **When** it completes, **Then** a commit
    marks it, and the story's diff is the range from the previous close (or
    the feature's start) to that commit.
-3. **Given** a test file changed by a commit later than the one that
-   introduced it, **When** the listing command runs over the feature's range,
-   **Then** it names the file and that commit.
+3. **Given** a test file changed by a commit that is not the commit of a
+   test task naming that file, **When** the listing command runs over the
+   feature's range, **Then** it names the file and that commit.
 4. **Given** a test changed as its own step, with the reason stated (the
    project's rule for a wrong test), **When** the listing command runs,
    **Then** it still lists it, and the reviewer's brief carries the list with
    the stated reasons.
-5. **Given** a feature with no test changed after its introduction, **When**
-   the listing command runs, **Then** it prints nothing and succeeds.
+5. **Given** a feature whose test files were changed only by their own test
+   tasks' commits, **When** the listing command runs, **Then** it prints
+   nothing and succeeds.
 6. **Given** the working tree holds changes the agent did not make when a
    task's commit is due, **When** the agent commits, **Then** only the task's
    own paths are in the commit.
+7. **Given** a checked test or implementation task with no commit in the
+   feature's range, an implementation task committed before its test task,
+   or a test task's commit that changes its implementation task's file,
+   **When** the command that checks commits runs, **Then** it names the
+   task's line and fails.
 
 ---
 
@@ -146,8 +153,8 @@ requirement an id. `/speckit-tasks` builds a story's test list from its
 acceptance scenarios, the edge cases that belong to it, and each functional
 requirement no scenario exercises. A story that is only wiring gets one test
 through its outermost interface. Each test task, and the test it writes,
-names the id it covers, so a command reads which ids have a test and which
-do not.
+names every id it exercises, so a command reads which ids have a test and
+which do not.
 
 **Why this priority**: scenarios alone leave edge cases and requirements to
 judgement, a wiring story is never exercised end to end, and coverage of the
@@ -167,10 +174,12 @@ lists no id without a test; delete one test task and it names that id.
 2. **Given** a story with logic, **When** `/speckit-tasks` lays it out,
    **Then** its pairs cover its acceptance scenarios, its edge cases and each
    functional requirement no scenario exercises, and each test task names
-   the id it covers.
+   every id its test exercises: its case, and each requirement that case
+   exercises.
 3. **Given** a story that is only wiring, **When** `/speckit-tasks` lays it
    out, **Then** it has one test task, through the story's outermost
-   interface, naming the story's first acceptance scenario.
+   interface, naming the ids that test exercises; the story's other ids are
+   recorded as not tested, with the reason.
 4. **Given** an id the project's rules say deserves no test, **When**
    `/speckit-tasks` leaves it out, **Then** `tasks.md` records the id as not
    tested, with the reason.
@@ -399,18 +408,32 @@ its metric.
 - **EC-002**: a feature built on the default branch, or in a repository
   where the agent may not commit: the commit rules cannot hold; the agent
   says so at the start and stops rather than build without them.
-- **EC-003**: a test file renamed or moved after its introduction: the
-  listing command reports it as changed, with both paths.
+- **EC-003**: a test file renamed or moved by a commit that is not a test
+  task's own: the listing command reports it as changed, with both paths.
 - **EC-004**: a `tasks.md` with a `## Review findings` table and no rows yet:
   valid.
 - **EC-005**: a convergence phase appended after `Close the feature`: its
-  tasks are checked by the same rules as any other phase's.
+  tasks are checked by the same rules as any other phase's, except that it
+  needs no close task.
 - **EC-006**: an id present in the spec and in two test tasks: valid; the
   coverage command asks for at least one.
 - **EC-007**: an id named by a test task that the spec does not hold: the
   coverage command names it and fails.
 - **EC-008**: a test task that names no file: the commands cannot tell which
-  file is its test; the cadence command names the line and fails.
+  file is its test; the cadence command names the line and fails, and the
+  other commands skip that task rather than fail it a second time.
+- **EC-010**: the preset installed without the extension: a fragment that
+  needs a command's output finds the script missing, says the extension is
+  not installed, and stops; it does not go on without the output.
+- **EC-011**: a `tasks.md` that declares a layout newer than the installed
+  commands know: reported as not checked, like one that declares none.
+- **EC-012**: a commit in the range that starts with no task's id, or a merge
+  commit: the first is read as a commit with no task, so a test it changes
+  is listed; the second is not read.
+- **EC-013**: the commands that read history, run outside a repository or in
+  a shallow clone: they fail with the unreadable status and say why.
+- **EC-014**: an id defined twice in the spec: the coverage command names it
+  and fails.
 - **EC-009**: an amendment the owner rejects: the spec keeps its text, the
   rejected amendment stays recorded as rejected, and the case goes to the
   owner's list.
@@ -424,14 +447,16 @@ its metric.
   every violation with its line, succeeds on none, fails on any, and fails
   with a different status when it cannot read its input.
 - **FR-002**: That command MUST check: pairs alternate in a story laid out as
-  pairs; a test task names its test file and the id it covers; no `[P]` inside such a story; an implementation task of a pair names
+  pairs, with tasks no case needs after the last pair; a test task names its
+  test file and the ids it covers; no `[P]` inside such a story; an implementation task of a pair names
   its test task; a close task ends each story's phase and the foundational
   phase; `Close the feature` exists; `## Review findings` follows it; each
   row's values and combinations are allowed and its evidence is not empty;
   an `(owner's list)` task is unchecked.
 - **FR-003**: `/speckit-tasks` MUST write into `tasks.md` a declaration of
   the layout version it used, and the command MUST check only files that
-  declare a version it knows, reporting any other as not checked.
+  declare a version it knows, reporting any other as not checked. Every
+  command that reads `tasks.md` MUST do the same.
 - **FR-004**: The implement fragment MUST have each test task and each
   implementation task committed on its own, the test's first, each commit
   holding only that task's paths and its message starting with the task's
@@ -439,8 +464,9 @@ its metric.
 - **FR-005**: The implement fragment MUST define a story's diff and the
   feature's diff as commit ranges, and hand each review its range.
 - **FR-006**: The preset MUST provide a command that lists, over a commit
-  range, every test file (the files the feature's test tasks name) changed
-  by a commit later than the one that introduced it, with that commit; the reviewer's brief MUST carry its
+  range, every change to a test file (the files the feature's test tasks
+  name) made by a commit that is not the commit of a test task naming that
+  file, with that commit; the reviewer's brief MUST carry its
   output.
 - **FR-007**: The specify fragment MUST have every acceptance scenario, edge
   case and functional requirement carry an id unique in the spec:
@@ -448,13 +474,16 @@ its metric.
 - **FR-008**: The tasks fragment MUST build a story's test list from its
   acceptance scenarios, its edge cases and each functional requirement no
   scenario exercises; MUST give a wiring-only story one test through its
-  outermost interface; and MUST have each test task name the id it covers.
+  outermost interface; and MUST have each test task name every id its test
+  exercises. A story is wiring-only when, by the project's rule for which
+  code deserves a test, none of its code has logic of its own, and it is
+  reached through an interface a test can call.
 - **FR-009**: An id left without a test MUST be recorded in `tasks.md` as not
   tested, with the reason.
 - **FR-010**: The preset MUST provide a command that reads a feature's spec
   and `tasks.md` and lists every id with neither a test task nor a
-  not-tested record, and every id a task names that the spec lacks, failing
-  if there is one.
+  not-tested record, every id a task names that the spec lacks, and every id
+  the spec defines twice, failing if there is one.
 - **FR-011**: The tasks fragment MUST have an implementation task name the
   test task it makes pass and the file it changes, and nothing that
   prescribes the code.
@@ -480,8 +509,10 @@ its metric.
   overrides text above it.
 - **FR-018**: The default for which code deserves a test MUST be stated once
   in the composed text.
-- **FR-019**: The composition check MUST fail, naming the passage, when a
-  passage this version replaces is absent from core at the pinned release.
+- **FR-019**: The composition check MUST fail, naming the passage, the
+  section or the template, when one this version replaces or builds on is
+  absent from, or changed in, core at the release the check runs on: the
+  pinned one on every change, the latest weekly.
 - **FR-020**: Each command the preset provides MUST have a check that drives
   it against fixtures and has been seen to fail with the behaviour broken by
   hand.
@@ -491,6 +522,11 @@ its metric.
 - **FR-022**: Which tests run after a step, how a red is judged and which
   code deserves a test MUST stay the installing project's rules
   (constitution IV); this version adds no restatement of them.
+- **FR-023**: The preset MUST provide a command that checks, over a commit
+  range, that every checked test task and implementation task has a commit
+  starting with its id, that an implementation task's commit follows its
+  test task's, and that a test task's commit changes its test file and not
+  its implementation task's file, naming each task's line that fails.
 
 ### Key Entities
 
@@ -515,14 +551,20 @@ its metric.
   command's behaviour has a check that was seen to fail with that behaviour
   broken by hand.
 - **SC-002**: Of the rules the README listed as unmeasured at 1.2.0, each
-  that a file's shape can show is now checked by a command; the README names
-  which, and which remain unmeasured.
+  that a file's shape or the history can show is now checked by a command:
+  the ones the plan's table "Evidence per rule" marks so, decided before
+  building. The README names which, and which remain unmeasured.
 - **SC-003**: The composed skills and the resolved tasks template contain
   none of the replaced passages, at the pinned CLI and at the latest.
-- **SC-004**: Each of the three commands runs on a feature of fifty tasks in
-  under one second, with no network and no model.
+- **SC-004**: Each of the four commands runs in under one second, with no
+  network and no model, measured by its own test on the CI runner against
+  the fixture `tests/fixtures/fifty` (fifty tasks, and a history of one
+  commit per task).
 - **SC-005**: No sentence of the reviewer's brief and of the converge
-  fragment assigns the same judgement to both.
+  fragment assigns the same judgement to both. Verified by a reviewer
+  reading both texts: the brief has no instruction to report an unbuilt
+  requirement or unrequested code other than to hand it to converge, and the
+  converge fragment has none to report a defect.
 - **SC-006**: A project that installed 1.2.0 can move to this version with
   the commands its README gives, and its features tasked before the move
   still pass the project's checks.

@@ -7,11 +7,12 @@
 ## Summary
 
 The repository becomes two Spec Kit primitives released under one tag
-(research R1): `preset/`, the prose, and `extension/` (id `cadence`), three
+(research R1): `preset/`, the prose, and `extension/` (id `cadence`), four
 bash-and-awk commands a project's checks call (R2): `check-tasks.sh` checks a
-`tasks.md` against a declared layout, `changed-tests.sh` lists tests changed
-after the commit that introduced them, `coverage.sh` lists spec ids with no
-test. The tasks command's rules section is replaced rather than
+`tasks.md` against a declared layout, `coverage.sh` lists spec ids with no
+test, `check-commits.sh` checks that each task was committed on its own and
+the test first, `changed-tests.sh` lists changes to a test that are not a
+test task's own. The tasks command's rules section is replaced rather than
 countermanded, the tasks template is owned and core's is fingerprinted, and
 the other fragments append without overriding (R3). The fragments gain
 commits per task, ids, the converge/review split, spec amendments, a
@@ -47,7 +48,7 @@ tasks (spec SC-004)
 unreadable input (2); a `tasks.md` with no known layout declaration is never
 failed (SC-006)
 
-**Scale/Scope**: three scripts, five fragments rewritten, one template, the
+**Scale/Scope**: four scripts, five fragments rewritten, one template, the
 checks reworked, the constitution amended, README and CHANGELOG
 
 ## Constitution Check
@@ -64,8 +65,7 @@ branch carries and the first pull request merges.
   on v1.4.6 and compares every core section outside the replaced one;
   `extension.yml` joins the versions that move with the pin. Pass.
 - **III. Cheapest evidence**: every rule a file's shape or the history can
-  show gets a command (pairs, `[P]`, closes, findings rows, owner's list,
-  ids, coverage, commits per task, changed tests); each command's test
+  show gets a command (the table "Evidence per rule"); each command's test
   includes a core-written fixture it must fail on. The rest (amendments, the
   refactor step, the converge/review split, per-story delivery) ships on the
   owner's recorded decision of 2026-12-01, each with its metric, in the
@@ -94,7 +94,7 @@ specs/003-checkable-cadence/
 ├── contracts/
 │   ├── tasks-layout.md
 │   └── commands.md
-├── checklists/requirements.md
+├── checklists/{requirements,contracts}.md
 └── tasks.md
 ```
 
@@ -107,12 +107,12 @@ preset/
 └── templates/tasks-template.md # new: the layout, with its declaration
 extension/
 ├── extension.yml               # new: id cadence, provides scripts
-└── scripts/bash/{check-tasks,changed-tests,coverage}.sh          # new
+└── scripts/bash/{check-tasks,coverage,check-commits,changed-tests}.sh   # new
 tests/
 ├── check.sh                    # runs every tests/*-test.sh; lints extension scripts too
 ├── compose.sh, compose-test.sh # strategies from the manifest, sections, fingerprint, extension install
 ├── anchors.tsv                 # + kind column: passage | section | sha256
-├── check-tasks-test.sh, changed-tests-test.sh, coverage-test.sh  # new
+├── {check-tasks,coverage,check-commits,changed-tests}-test.sh    # new
 ├── fixtures/                   # new: tasks files, feature directories
 └── eval.sh, score.sh           # follow the move to preset/
 .specify/memory/constitution.md # 2.0.0
@@ -121,6 +121,40 @@ README.md, CHANGELOG.md, CLAUDE.md
 
 **Structure Decision**: two primitive directories instead of a manifest at
 the root, so each installs only its own files (R1).
+
+## Evidence per rule
+
+Decided before building (spec SC-002): every rule the README lists as
+unmeasured at 1.2.0, and what shows it from this version.
+
+| Rule (README, "1.1.0: not measured") | From 2.0.0 |
+|---|---|
+| Test tasks as test-then-code pairs per case | `check-tasks.sh`: `pair`, `test-task` |
+| Pairs are a story's only test tasks | `check-tasks.sh`: `pair` (a test task outside a pair cannot be well placed) |
+| No `[P]` within a phase laid out as pairs | `check-tasks.sh`: `parallel` |
+| `## Review findings` after the feature's close task | `check-tasks.sh`: `findings`, `close` |
+| A finding ends by kind; introduced defects never deferred | `check-tasks.sh`: `findings` (the allowed combinations); which ending applies first stays unmeasured |
+| Implement follows the task order | `check-commits.sh`: `no-commit`, `order`, `test-commit` |
+| A case found while building, and converge's gap tasks, as pairs | `check-tasks.sh` on convergence phases; `coverage.sh` for the case's id |
+| The Foundational phase laid out as pairs when its code deserves a test | `check-tasks.sh` once it holds a test task; whether it should is the project's rule, unmeasured |
+| Approvals after specify and plan | unmeasured: an agent's stop is behaviour |
+| Reproduce every finding before fixing | unmeasured |
+| Severity from reproduced impact, gating nothing | unmeasured |
+| Unfixed findings' regression tests removed once recorded | unmeasured |
+| A fix done when its test and the fast checks pass, undone after a second failed attempt | unmeasured |
+| One combined-diff review against a recorded base | unmeasured |
+| "The tests it touches" (the project's rule from 1.2.0) | unmeasured |
+| A story's close task marked only after its review | unmeasured |
+| Setup term; origin undecided when the start cannot run the test | unmeasured |
+| Fixes one at a time | unmeasured |
+| A converge gap that is an open finding's defect joins the owner's list | unmeasured |
+
+New in 2.0.0 and checked: ids and coverage (`coverage.sh`), owner's-list
+tasks unchecked (`check-tasks.sh`: `owner`), changes to tests listed
+(`changed-tests.sh`), no countermanded text (`compose.sh`). New and
+unmeasured, on the owner's decision of 2026-12-01: the converge/review
+split, spec amendments, the refactor step, per-story delivery, an
+implementation task prescribing no code.
 
 ## Complexity Tracking
 
