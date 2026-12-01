@@ -442,6 +442,8 @@ its metric.
   a shallow clone: they fail with the unreadable status and say why.
 - **EC-014**: an id defined twice in the spec: the coverage command names it
   and fails.
+- **EC-015**: a `tasks.md` with CRLF line endings, or with no newline after
+  its last line: read the same as one without either.
 
 ## Requirements *(mandatory)*
 
