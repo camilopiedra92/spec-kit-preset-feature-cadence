@@ -22,7 +22,8 @@ concurrency:
 
 env:
   # The release this preset is verified against. Bump it together with
-  # `requires.speckit_version` in preset.yml (constitution II).
+  # `requires.speckit_version` in preset/preset.yml and extension/extension.yml
+  # (constitution II).
   SPECKIT_PINNED: v1.4.6
 
 jobs:

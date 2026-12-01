@@ -23,7 +23,7 @@ named in its pull request (constitution V).
 **Purpose**: the two-primitive layout, with nothing changing behaviour yet.
 
 - [X] T001 Move `preset.yml` and `commands/` under `preset/` with `git mv`, and follow the move in tests/compose.sh, tests/compose-test.sh, tests/eval.sh, tests/eval-test.sh, .gitattributes, CLAUDE.md and the `SPECKIT_PINNED` comment of .github/workflows/ci.yml (which then names both manifests, constitution II), so `tests/check.sh` passes as before in preset/preset.yml
-- [ ] T002 Create the extension's manifest (id `cadence`, the preset's version and `requires.speckit_version`, `provides.scripts` naming `check-tasks`) in extension/extension.yml
+- [X] T002 Create the extension's manifest (id `cadence`, the preset's version and `requires.speckit_version`, `provides.scripts` naming `check-tasks`) in extension/extension.yml
 - [ ] T003 Lint the extension's scripts with the tests' in tests/check.sh
 
 ## Phase 2: Foundational (pull request 1)

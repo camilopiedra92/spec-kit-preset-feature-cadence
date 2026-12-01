@@ -1,0 +1,23 @@
+schema_version: "1.0"
+
+# The commands a project's checks call to see whether a feature follows the
+# cadence the preset beside this directory asks for. Released with the preset
+# under one tag and one version (specs/003-checkable-cadence/research.md, R1).
+# Each runs with no model and no network.
+extension:
+  id: "cadence"
+  name: "Feature cadence checks"
+  version: "1.2.0"
+  description: "Checks a feature's tasks.md and history against the feature-cadence preset's layout, with no model"
+  author: "camilopiedra92"
+  repository: "https://github.com/camilopiedra92/spec-kit-preset-feature-cadence"
+  license: "MIT"
+
+requires:
+  speckit_version: ">=1.4.6"
+
+provides:
+  scripts:
+    - name: "check-tasks"
+      file: "scripts/bash/check-tasks.sh"
+      description: "Checks a tasks.md against the layout it declares"
