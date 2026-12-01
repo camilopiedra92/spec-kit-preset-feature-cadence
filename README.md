@@ -172,7 +172,7 @@ Per rule, what round 1 showed against core:
 | Approval after specify and after plan (specify, plan) | none visible: core asked too, because R8's global bullet restated it | **kept unmeasured** on the owner's decision: R12 removed the global copy, so the preset is now its only owner; the next eval measures it first |
 | Test tasks first for a story with logic (tasks) | none visible: core wrote test tasks too, from the global tests-first rule; it does not reach `tasks.md` past core's "Tests are OPTIONAL" when that rule is absent | **superseded in 1.1.0** by test-then-code pairs; see "1.1.0: not measured" |
 | Close task per story, with or without review (tasks) | shown: present in both preset runs, absent in core | kept |
-| No suite inside a story; fast checks at a story's close (implement) | shown: 0 inside a story in both preset runs | kept; in 1.1.0 "the tests it touches" is defined (see "1.1.0: not measured") |
+| No suite inside a story; fast checks at a story's close (implement) | shown: 0 inside a story in both preset runs | kept; from 1.2.0 which tests run after a task is the project's rule, "the tests it touches" its default (see "1.2.0") |
 | Story review only when later stories build on it (tasks, implement) | shown: US1 and US2 reviewed, US3 not, in both runs | kept |
 | Feature close in order, converge once in a fresh context, one whole-diff review (implement, converge) | shown: once each in both runs; core ran no converge and one `/code-review` | kept |
 | A finding ends after at most two fix rounds; LOWs to the owner's list (implement) | shown: one round per finding; 8 and 9 items listed | **superseded in 1.1.0** by endings by kind and two attempts per fix; see "1.1.0: not measured" |
@@ -190,7 +190,8 @@ meaning: converge, started from the close, counts implement as run and leaves
 close tasks out of its inventory; its `unrequested` tasks go to the owner's
 list and stay unchecked, marked `(owner's list)`; the Foundational phase gets
 a close task with review; a close task names no file; phases outside a story
-run only the tests their tasks touch; fast checks are never a second script.
+run only the tests their tasks touch (from 1.2.0, the tests the project's rule
+names, this its default); fast checks are never a second script.
 
 **Released on the owner's decision, not on SC-008**: the owner stopped the
 eval after this round and chose to release. The cost target stands unmet as
@@ -275,6 +276,6 @@ carry a stopping condition. Kent Beck, "Augmented Coding: Beyond the Vibes":
 an agent deleting or disabling tests is a warning sign, which is why the
 reviewer reports each one. Spec Kit's quickstart: the person reviews each
 phase's result before the next. Not from a source: running only the tests a
-task touches inside a story, which comes from the author's history (an
+task touches inside a story (from 1.2.0 the project's rule, this its default), which comes from the author's history (an
 archived test-first preset measured 3 to 8.5 times the tokens for a suite run
 per case, with no gain).

@@ -36,12 +36,13 @@ is added to `tasks.md` as a test task and its implementation task at the end
 of its story, or of the Foundational phase, before that phase's close task,
 and built in turn.
 
-Which tests run after a task or a step is the project's own rules' (by
-default, when the project states none: every test that exercises the code it
-changed), but no suite runs inside a story: the fast checks run at its close, the full checks
-at the feature's. The same holds for the phases outside a story, such as
-setup and polish: the full checks at the feature's close cover them. That run is the validation of tests and
-coverage the completion criteria above ask for.
+Which tests run after a task or a refactoring step is the project's own
+rules' (by default, when the project states none: every test that exercises
+the code it changed), but no suite runs inside a story: the fast checks run at
+its close, the full checks at the feature's. The same holds for the phases
+outside a story, such as setup and polish: their tasks run the tests that rule
+names, and the full checks at the feature's close cover them. That run is the
+validation of tests and coverage the completion criteria above ask for.
 
 ### A story's close
 
@@ -70,8 +71,10 @@ At the `Close the feature` task, in this order:
    `tasks.md` and sort it, here and not as an ordinary phase:
    - A task that closes a gap between the code and the spec (`missing`,
      `partial`, `contradicts`) is replaced in `tasks.md` by a test task and
-     its implementation task, and built in that order; a gap whose code the
-     project's rules give no test gets the implementation task alone. A gap that is the defect of a
+     its implementation task, and built in that order; a gap whose code
+     deserves no test, by the project's rules or, when it states none, by
+     default (wiring, getters, wrappers, one-line delegations), gets the
+     implementation task alone. A gap that is the defect of a
      finding already ended deferred, decision or still open is not built: it
      joins that finding on the owner's list.
    - A task that would decide behaviour the spec never decided, and every
@@ -118,8 +121,10 @@ None is repeated after the fixes.
 regression test and run it: the finding is reproduced when the test fails for
 the reason the finding claims, as the project's own rules judge a test's
 failure (by default, when the project states none: on an assertion, or with
-the unhandled error the finding names). An import, collection or syntax error
-in the test itself is never a reproduction: fix the test and run it again.
+the unhandled error the finding names). Whatever the project's rules, a
+test that fails on its own import, collection or syntax error has not reached
+the code the finding names, so the finding is not reproduced yet: fix the
+test and run it again.
 A finding with no
 failing input — about the tests themselves (one deleted, skipped or
 weakened), dead code, a misleading name or message, a needless cost — is
