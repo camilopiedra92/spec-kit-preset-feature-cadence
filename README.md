@@ -54,9 +54,9 @@ It stacks with presets on other commands, such as
 It requires Spec Kit 1.4.6 or later.
 
 The checks it names come from the project's agent context file (`CLAUDE.md`,
-`AGENTS.md`): the full checks are the command CI runs, and the fast checks the
-same command with the long-running tests left out. A project that names no
-fast command runs the full checks at every story's close.
+`AGENTS.md`): the full checks can be the command CI runs, and the fast checks
+the same command with the long-running tests left out, for example. A project
+that names no fast command runs the full checks at every story's close.
 
 Once any preset is installed, Spec Kit's bash scripts resolve templates with
 `python3` and PyYAML. If the `python3` on your PATH lacks PyYAML, point
@@ -71,7 +71,8 @@ archive into a scratch project with the real CLI and checks that each of the
 three skills keeps its core body verbatim and its own description, and ends
 with its fragment; and that core still says each passage a fragment refers to
 (`tests/anchors.tsv`). CI runs it against the pinned Spec Kit release (1.4.6)
-on every push and pull request, and against the latest release weekly.
+on every pull request and push to `main`, and against the latest release
+weekly.
 `compose-test.sh` breaks a copy of the preset in eleven ways and checks that
 `compose.sh` refuses each for its own reason.
 
@@ -94,8 +95,11 @@ agent's test is trusted once seen failing. "On the risk of coding before
 testing" (arXiv 2607.05139): tests generated after faulty code detect fewer of
 its faults than tests generated independently of it; hence the cases come from
 the spec, listed in the task before its code. The default for which code gets
-a test (a branch, a computation, a parse, a state change) is the author's own
-rule, carried from 1.2.0, for a project that states none.
+a test, for a project that states none: the JUnit FAQ
+(junit.org/junit4/faq.html), "if it can't break on its own, it's too simple
+to break": a getter, a setter without validation, a method that only
+forwards its parameters; hence logic of its own, and not wiring, getters,
+wrappers or one-line delegations.
 
 **One review per story, of its diff only** (`speckit.implement`). Chroma,
 "Context Rot" (trychroma.com/research/context-rot): all 18 models tested lose
@@ -107,8 +111,10 @@ changes are reviewed more thoroughly. Superpowers, "subagent-driven-development"
 subagent per task, a commit per task, reviews with a spec-compliance verdict
 and a quality verdict, then one final review of the whole branch with a single
 fix wave; hence the two verdicts, the commit per task and the feature's
-whole-branch review. A feature with one story skips the story review: the
-whole-branch review covers the same diff.
+whole-branch review. A feature with one story skips the story review because
+the whole-branch review covers the same diff, and no review runs twice on one
+diff: a second reviewer of it "will always find something" (Anthropic,
+below).
 
 **Reproduce before rating; fix by severity; a review ends**
 (`speckit.implement`). BMAD, "Review a Change"
@@ -120,22 +126,37 @@ fixed) and a limit. Google, "The Standard of Code Review"
 (google.github.io/eng-practices/review/reviewer/standard.html): approve once a
 change improves code health even if it is not perfect, and a comment marked
 "Nit:" is the author's to take or leave; hence a LOW finding never blocks.
-arXiv 2604.10508: two repair rounds capture 76–95% of the achievable gain;
-hence two rounds. Kent Beck, "Augmented Coding: Beyond the Vibes": an agent
-deleting or disabling tests is a warning sign; hence the reviewer reports
-each test deleted, skipped or weakened. The re-check of the fixes' diff only:
-Gerrit's patch-set diffs, and Cursor's Bugbot
-(cursor.com/blog/bugbot-updates-june-2026), review what changed since the last
-review (read for 1.1.0).
+"How Many Tries Does It Take? Iterative Self-Repair in LLM Code Generation"
+(arXiv 2604.10508): "Most gains concentrate in the first two rounds"; hence
+two rounds. Kent Beck, "test && commit || revert" (2018; his post did not
+load here, read as described by David Tanzer, davidtanzer.net, 2019): code
+that fails its tests is reverted, not kept; hence a fix still failing after
+the last round is undone and the checks stay green. Kent Beck, "Augmented
+Coding: Beyond the Vibes" (tidyfirst.substack.com): an agent deleting or
+disabling tests is a warning sign; hence the reviewer reports each test
+deleted, skipped or weakened. The re-check of the fixes' diff only: Cursor's
+Bugbot (cursor.com/blog/bugbot-updates-june-2026) reviews what changed since
+the last review (read for 1.1.0).
 
 **The owner's list holds only decisions.** Observed in this repository's
 feature 004: its first foundational close sent three LOW findings to the
 owner's list, and none needed the owner (a later task covered one, one was
 not a defect, one was an untracked local directory).
 
+**What converge finds, and what it leaves out** (`speckit.converge`,
+`speckit.implement`). Core's converge builds its intent inventory from the
+requirements, plan decisions and principles "that impose buildable
+obligations"; a close task imposes none, so it stays out. Core defines an
+`unrequested` gap as "work not called for by the spec, plan, or tasks", and
+Spec Kit's quickstart has the person review each phase's result before the
+next: what the spec did not decide is the owner's to decide, so such a gap
+is left unbuilt for the owner.
+
 **Converge once, then hand back** (`speckit.converge`, `speckit.implement`).
 Core's converge only appends tasks and, once converged, recommends review;
 its handoff also recommends a follow-up converge, a loop with no stop of its
 own. Observed in the author's `ha` project: 12 converge passes over 6
 features under a converge-until-clean cadence (dotfiles commit `d650a75`).
-Anthropic, "Building effective agents": loops carry a stopping condition.
+Anthropic, "Building effective agents"
+(anthropic.com/engineering/building-effective-agents): loops carry a
+stopping condition.

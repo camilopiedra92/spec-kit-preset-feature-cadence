@@ -11,7 +11,7 @@ against published practice: Thoughtworks Technology Radar vol. 35 ("AI-driven
 documentation sprawl", Caution), Anthropic's Claude Code best practices, Kent
 Beck's Canon TDD, Superpowers' `subagent-driven-development`, Chroma's
 *Context Rot* report and Google's code review standard. Release 1.2.0 carried
-the cadence in 330 lines of fragments plus a findings procedure; 2.0.0 keeps
+the cadence in 331 lines of fragments plus a findings procedure; 2.0.0 keeps
 what that review found supported and drops the rest. Numbered 004 because the
 archived feature 003 (`archive/003-checkable-cadence`) used 003.
 
@@ -262,7 +262,7 @@ refers to, and see the checks fail naming it.
 
 ### Measurable Outcomes
 
-- **SC-001**: The fragments total at most 120 lines, against 1.2.0's 330.
+- **SC-001**: The fragments total at most 120 lines, against 1.2.0's 331.
 - **SC-002**: For a feature of three stories with logic, `tasks.md` holds at
   most half the tasks 1.2.0 lays out for the same spec.
 - **SC-003**: A feature's close runs converge exactly once and the

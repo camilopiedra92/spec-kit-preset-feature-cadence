@@ -8,7 +8,7 @@
 
 Release 2.0.0 of the preset: three appended fragments (`speckit.tasks`,
 `speckit.implement`, `speckit.converge`) of at most 120 lines in total replace
-1.2.0's five fragments of 330 lines. Tasks become test-first slices; a story
+1.2.0's five fragments of 331 lines. Tasks become test-first slices; a story
 closes with one review of its own diff and a capped re-check of the fixes; the
 feature closes with converge once, one whole-branch review and the owner's
 list. The repository keeps its composition check unchanged except for the

@@ -10,7 +10,7 @@ All notable changes to this preset are documented here. The format follows
 
 A lean cadence: fewer tasks, one review per story that ends, and a feature
 close that runs converge and the whole-branch review once each. The
-fragments total 115 lines, against 1.2.0's 330.
+fragments total 115 lines, against 1.2.0's 331.
 
 ### Changed
 
