@@ -1,2 +1,0 @@
-{"type":"system","subtype":"init","session_id":"s","skills":["feature-cadence","speckit-specify"]}
-{"type":"result","subtype":"success","total_cost_usd":0.1,"modelUsage":{"m1":{"costUSD":0.1,"inputTokens":1,"outputTokens":1,"cacheReadInputTokens":0,"cacheCreationInputTokens":0}}}
