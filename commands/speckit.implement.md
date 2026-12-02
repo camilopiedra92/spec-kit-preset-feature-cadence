@@ -7,7 +7,7 @@ constitution wins.
 The fast and full checks are the commands the project's agent context file
 names; with no fast command, the fast checks are the full ones. A fresh
 context is a subagent or a new session given the diff, `spec.md`, `plan.md`
-and `tasks.md`, and not this conversation; it edits nothing. The owner's list
+and `tasks.md`, and not this conversation; it edits no code. The owner's list
 holds what needs the owner's decision, reported at the feature's close. The
 closes below replace "Validate that tests pass and coverage meets
 requirements" above.
@@ -60,10 +60,11 @@ At `Close the feature`, in order, each step once:
 
 1. Run the full checks; fix and commit what fails.
 2. A fresh context runs `/speckit-converge`. Build the gaps it appends that
-   the spec decides, as above; mark `unrequested` ones, and any that would
-   decide behaviour the spec did not, `(owner's list)`, unbuilt.
+   the spec decides, as above. Leave unbuilt, marked `(owner's list)`, the
+   `unrequested` gaps and those that would decide behaviour the spec did not.
 3. A fresh context reviews the branch's whole diff for what the story reviews
    could not see: how the stories fit together, and this close's code. Its
-   findings follow a story's steps 2 to 5, in one fix round.
-4. Run the full checks and report the owner's list. "All tasks in tasks.md
-   completed and marked" above counts only the tasks not on it.
+   findings follow a story's steps 2 to 6, with one fix round.
+4. Run the full checks; fix and commit what fails. Report each finding of
+   this close and how it ended, then the owner's list. "All tasks in tasks.md
+   completed and marked" above counts only the tasks not on that list.
