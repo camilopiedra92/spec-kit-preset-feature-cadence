@@ -1,8 +1,8 @@
 # spec-kit-preset-feature-cadence Constitution
 
-A Spec Kit preset that carries the cadence of a feature — the owner's
-approvals, what runs after a task, a story and the feature, the fresh reviews
-and how their findings end — inside the core Spec Kit commands.
+A Spec Kit preset that carries the cadence of a feature — tasks as
+test-first slices, what runs at a story's close and the feature's, the fresh
+reviews and how their findings end — inside the core Spec Kit commands.
 
 ## Core Principles
 
@@ -64,4 +64,4 @@ Amending this file follows `/speckit-constitution`. Versions follow semantic
 versioning: MAJOR when a principle is removed or redefined, MINOR when one is
 added or materially expanded, PATCH for wording that keeps the meaning.
 
-**Version**: 2.0.0 | **Ratified**: 2026-12-01 | **Last Amended**: 2026-12-01
+**Version**: 2.0.1 | **Ratified**: 2026-12-01 | **Last Amended**: 2026-12-01
