@@ -11,3 +11,4 @@ speckit.tasks	Create parallel execution examples per user story
 speckit.tasks	Checklist Format (REQUIRED)
 speckit.implement	Validate that tests pass and coverage meets requirements
 speckit.implement	parallel tasks [P] can run together
+speckit.implement	All tasks in tasks.md completed and marked

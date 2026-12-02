@@ -53,3 +53,17 @@ ends there; one `with review` goes on:
 
 The close's report gives each finding and how it ended. No review runs twice
 on the same diff.
+
+### The feature's close
+
+At `Close the feature`, in order, each step once:
+
+1. Run the full checks; fix and commit what fails.
+2. A fresh context runs `/speckit-converge`. Build the gaps it appends that
+   the spec decides, as above; mark `unrequested` ones, and any that would
+   decide behaviour the spec did not, `(owner's list)`, unbuilt.
+3. A fresh context reviews the branch's whole diff for what the story reviews
+   could not see: how the stories fit together, and this close's code. Its
+   findings follow a story's steps 2 to 5, in one fix round.
+4. Run the full checks and report the owner's list. "All tasks in tasks.md
+   completed and marked" above counts only the tasks not on it.
