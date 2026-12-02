@@ -26,8 +26,8 @@ requirements" above.
 
 ### A story's close
 
-Run the fast checks; fix and commit what fails. A close `without review` ends there;
-one `with review` goes on:
+Run the fast checks; fix and commit what fails. A close `without review`
+ends there; one `with review` goes on:
 
 1. A fresh context reviews the story's diff. It returns two verdicts, whether
    the diff meets the story's acceptance scenarios and whether it is correct,

@@ -59,7 +59,7 @@ list.
 contract's story rows; `tests/check.sh` green.
 
 - [X] T006 [US2] Write commands/speckit.implement.md's opening, terms, "Inside a story" and "A story's close" with the finding rules, to the contract's § speckit.implement rows for FR-003–FR-007 and FR-016, and set the `speckit.implement` rows of tests/anchors.tsv they refer to; covers US2-AS1–AS7, EC-001, EC-003, EC-005, EC-006
-- [ ] T007 [US2] Close US2 with review
+- [X] T007 [US2] Close US2 with review
 
 **Checkpoint**: a story's close ends after one review and at most two
 re-checks.
