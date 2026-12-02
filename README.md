@@ -112,9 +112,10 @@ subagent per task, a commit per task, reviews with a spec-compliance verdict
 and a quality verdict, then one final review of the whole branch with a single
 fix wave; hence the two verdicts, the commit per task and the feature's
 whole-branch review. A feature with one story skips the story review because
-the whole-branch review covers the same diff, and no review runs twice on one
-diff: a second reviewer of it "will always find something" (Anthropic,
-below).
+the whole-branch review covers the same diff. That no review runs twice on one
+diff is this preset's inference from Anthropic's observation below: a reviewer
+asked to find problems "will always find something", so a second review of a
+diff already reviewed adds findings without a bar for ending them.
 
 **Reproduce before rating; fix by severity; a review ends**
 (`speckit.implement`). BMAD, "Review a Change"
@@ -145,12 +146,13 @@ not a defect, one was an untracked local directory).
 
 **What converge finds, and what it leaves out** (`speckit.converge`,
 `speckit.implement`). Core's converge builds its intent inventory from the
-requirements, plan decisions and principles "that impose buildable
-obligations"; a close task imposes none, so it stays out. Core defines an
-`unrequested` gap as "work not called for by the spec, plan, or tasks", and
-Spec Kit's quickstart has the person review each phase's result before the
-next: what the spec did not decide is the owner's to decide, so such a gap
-is left unbuilt for the owner.
+spec's requirements, success criteria and acceptance scenarios, and from the
+plan decisions and principles "that impose buildable obligations"; a close
+task is none of these, so it stays out. Core defines an `unrequested` gap as
+"work not called for by the spec, plan, or tasks", and Spec Kit's quickstart
+(github.github.com/spec-kit/quickstart.html) says to "review the result before
+moving to the next step": what the spec did not decide is the owner's to
+decide, so such a gap is left unbuilt for the owner.
 
 **Converge once, then hand back** (`speckit.converge`, `speckit.implement`).
 Core's converge only appends tasks and, once converged, recommends review;
