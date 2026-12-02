@@ -130,6 +130,6 @@ implement), but the release ships whole: 2.0.0 is tagged after
 
 ## Phase 6: Convergence
 
-- [ ] T016 Add to README.md's Sources an entry for the fragments' checks rule (commands/speckit.implement.md:7-8 and the closes: the fast and full checks are the commands the agent context file names, fast at a story's close, full at the feature's), which no Sources entry covers now that 1.2.0's eval record is gone per SC-004, US4-AS3 (partial)
+- [X] T016 Add to README.md's Sources an entry for the fragments' checks rule (commands/speckit.implement.md:7-8 and the closes: the fast and full checks are the commands the agent context file names, fast at a story's close, full at the feature's), which no Sources entry covers now that 1.2.0's eval record is gone per SC-004, US4-AS3 (partial)
 - [X] T017 State in commands/speckit.implement.md that a deleted or skipped test, like a weakened one, is fixed by restoring it (the fragment says only "a weakened test", lines 41 and 43), keeping the fragment within its 70 lines per EC-003 (partial)
 - [X] T018 Reconcile the story-diff range in commands/speckit.implement.md:23-25 ("from the parent of its first task's commit") with EC-006 and FR-016 ("since the previous close's commit"), including EC-006's case of tasks not committed separately from the previous story's, keeping the fragment within its 70 lines per EC-006, FR-016 (partial)

@@ -101,6 +101,14 @@ to break": a getter, a setter without validation, a method that only
 forwards its parameters; hence logic of its own, and not wiring, getters,
 wrappers or one-line delegations.
 
+**The checks, named by the project** (`speckit.implement`). Anthropic, Claude
+Code best practices (code.claude.com/docs/en/best-practices): "the single most
+useful line in your CLAUDE.md is the command that runs it"; hence the fast and
+full checks are the commands the agent context file names. The fast checks at
+a story's close and the full checks only at the feature's: observed in the
+author's history, an archived test-first preset that ran the suite per case
+spent 3 to 8.5 times the tokens with no gain (cited since 1.0).
+
 **One review per story, of its diff only** (`speckit.implement`). Chroma,
 "Context Rot" (trychroma.com/research/context-rot): all 18 models tested lose
 accuracy as input grows, so a story's diff is reviewed better than a whole
