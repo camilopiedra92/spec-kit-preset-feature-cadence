@@ -6,6 +6,6 @@ constitution wins.
 
 It runs once per feature, in a fresh context started by the feature's close
 in `/speckit-implement`, which meets the requirement above that implement has
-run. Leave the close tasks, `Close US<n> …` and `Close the feature`, out of
-the intent inventory: they leave no code to assess. Hand back to that close, which builds what was appended; do not
+run. Leave the close tasks, `Close US<n> …` and `Close the feature`, out
+of the intent inventory: they leave no code to assess. Hand back to that close, which builds what was appended; do not
 recommend a follow-up converge.

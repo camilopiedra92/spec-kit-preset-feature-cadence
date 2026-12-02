@@ -7,10 +7,10 @@ constitution wins.
 The fast and full checks are the commands the project's agent context file
 names; with no fast command, the fast checks are the full ones. A fresh
 context is a subagent or a new session given the diff, `spec.md`, `plan.md`
-and `tasks.md`, and not this conversation; it edits no code. The owner's list
-holds what needs the owner's decision, reported at the feature's close. The
-closes below replace "Validate that tests pass and coverage meets
-requirements" above.
+and `tasks.md`, and not this conversation; it edits nothing but the tasks
+converge appends. The owner's list holds what needs the owner's decision,
+reported at the feature's close. The closes below replace "Validate that tests
+pass and coverage meets requirements" above.
 
 ### Inside a story
 
@@ -46,7 +46,7 @@ ends there; one `with review` goes on:
 5. A fresh context re-checks only the fixes' diff: whether each finding is
    closed and whether a fix broke something. It raises nothing about lines
    the fixes did not touch.
-6. At most two fix rounds. A fix still failing after the second is undone, so
+6. At most two fix rounds. A fix still failing after the last is undone, so
    the checks are green, and its finding goes to the owner's list; so does a
    HIGH or MEDIUM finding whose fix would decide behaviour the spec did not.
    Either way the story closes and the run goes on.
