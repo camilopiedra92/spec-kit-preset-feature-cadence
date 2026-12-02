@@ -36,13 +36,13 @@ ends there; one `with review` goes on:
 2. Reproduce each finding before rating it: with a regression test that fails
    for the reason claimed or, when there is no failing input, by the lines
    that show it. A finding not reproduced is dismissed, with what was run.
-3. Rate it HIGH (a wrong result or an error on an acceptance scenario's
-   input, lost data, a security hole), MEDIUM (a wrong result or an error on
-   other allowed input, a test weakened) or LOW (no wrong result).
-4. Fix HIGH and MEDIUM findings behind their regression test; a weakened
-   test is fixed by restoring it. Fix a LOW finding in the same round when
-   its fix changes no behaviour; otherwise close it with its reason, such as
-   a later task that covers it. Commit each fix, with its test if it has one.
+3. Rate it HIGH (a wrong result or an error on an acceptance scenario's input,
+   lost data, a security hole), MEDIUM (one on other allowed input, or a test
+   deleted, skipped or weakened) or LOW (no wrong result).
+4. Fix HIGH and MEDIUM findings behind their regression test; a test deleted,
+   skipped or weakened is fixed by restoring it. Fix a LOW finding in the same
+   round when its fix changes no behaviour; otherwise close it with its
+   reason, such as a later task covering it. Commit each fix, with any test.
 5. A fresh context re-checks only the fixes' diff: whether each finding is
    closed and whether a fix broke something. It raises nothing about lines
    the fixes did not touch.
