@@ -27,7 +27,8 @@ fragments total 115 lines, against 1.2.0's 331.
   its fix changes no behaviour and otherwise closes it with its reason,
   re-checks only the fixes' diff, and stops after two rounds. The owner's
   list holds only decisions: findings still open, fixes that would decide
-  behaviour the spec did not, and converge's `unrequested` gaps.
+  behaviour the spec did not, and converge's gaps that are `unrequested` or
+  would decide such behaviour.
 - The feature's close runs the full checks, converge once, one whole-branch
   review with one fix round, and the full checks again, then reports each
   finding and the owner's list.

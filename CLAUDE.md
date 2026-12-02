@@ -1,9 +1,10 @@
 # spec-kit-preset-feature-cadence
 
-A Spec Kit preset that appends the feature cadence — the owner's two approvals
-before code, what runs after a task, a story and the feature, the fresh-context
-reviews and how their findings end — to the core `speckit-*` commands, so it
-travels with each project that installs it.
+A Spec Kit preset that appends the feature cadence — tasks as test-first
+slices, what runs at a story's close and the feature's, the fresh-context
+reviews and how their findings end — to the core `speckit-tasks`,
+`speckit-implement` and `speckit-converge` commands, so it travels with each
+project that installs it.
 
 ## Commands
 

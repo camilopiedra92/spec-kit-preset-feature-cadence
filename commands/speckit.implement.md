@@ -12,7 +12,7 @@ converge appends. The owner's list holds what needs the owner's decision,
 reported at the feature's close. The closes below replace "Validate that tests
 pass and coverage meets requirements" above.
 
-### Inside a story
+### Each task
 
 - Tasks run in their order in `tasks.md`, one at a time: this replaces
   "parallel tasks [P] can run together" above.
@@ -59,12 +59,12 @@ on the same diff.
 At `Close the feature`, in order, each step once:
 
 1. Run the full checks; fix and commit what fails.
-2. A fresh context runs `/speckit-converge`. Build the gaps it appends that
-   the spec decides, as above. Leave unbuilt, marked `(owner's list)`, the
-   `unrequested` gaps and those that would decide behaviour the spec did not.
-3. A fresh context reviews the branch's whole diff for what the story reviews
-   could not see: how the stories fit together, and this close's code. Its
-   findings follow a story's steps 2 to 6, with one fix round.
+2. A fresh context runs `/speckit-converge`. Build each gap it appends
+   test-first, its cited requirement as the case; leave unbuilt, marked
+   `(owner's list)`, those `unrequested` or deciding what the spec did not.
+3. A fresh context reviews the branch's whole diff as in a story's step 1,
+   above all for what story reviews could not see: how stories fit together,
+   and this close's code. Its findings follow steps 2 to 6, in one fix round.
 4. Run the full checks; fix and commit what fails. Report each finding of
    this close and how it ended, then the owner's list. "All tasks in tasks.md
    completed and marked" above counts only the tasks not on that list.
