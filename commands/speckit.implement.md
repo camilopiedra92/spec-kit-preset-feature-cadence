@@ -21,11 +21,12 @@ requirements" above.
   it fail for the reason the case predicts, write the simplest code that
   passes it, then refactor on green.
 - When a task's cases pass, commit it, the message starting with its id. A
-  story's diff runs from the parent of its first task's commit to its last.
+  story's diff runs from the parent of its first task's commit to the last
+  commit before its review.
 
 ### A story's close
 
-Run the fast checks and fix what fails. A close `without review` ends there;
+Run the fast checks; fix and commit what fails. A close `without review` ends there;
 one `with review` goes on:
 
 1. A fresh context reviews the story's diff. It returns two verdicts, whether
