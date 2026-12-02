@@ -102,7 +102,7 @@ every fragment rule found under the README's Sources.
 
 ## Close
 
-- [ ] T015 Close the feature
+- [X] T015 Close the feature
 
 ---
 
