@@ -7,7 +7,7 @@ schema_version: "1.0"
 preset:
   id: "feature-cadence"
   name: "Feature cadence"
-  version: "1.2.0"
+  version: "2.0.0"
   description: "A lean cadence for a Spec Kit feature: tasks as test-first slices, one scoped fresh review per story with at most two fix rounds, and a feature close that runs converge once and one whole-branch review"
   author: "camilopiedra92"
   repository: "https://github.com/camilopiedra92/spec-kit-preset-feature-cadence"

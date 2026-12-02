@@ -92,7 +92,7 @@ converge hands back to it.
 **Independent Test**: `tests/check.sh` green; `wc -l commands/*.md` ≤ 120;
 every fragment rule found under the README's Sources.
 
-- [ ] T012 [US4] Set `version: "2.0.0"` in preset.yml and move the CHANGELOG.md `[Unreleased]` section to `[2.0.0]`: what changed, what was removed, the update command, and that finished features' `## Review findings` tables stay as they are; covers US4-AS4, FR-015
+- [X] T012 [US4] Set `version: "2.0.0"` in preset.yml and move the CHANGELOG.md `[Unreleased]` section to `[2.0.0]`: what changed, what was removed, the update command, and that finished features' `## Review findings` tables stay as they are; covers US4-AS4, FR-015
 - [ ] T013 [US4] Rewrite README.md short: what the preset adds per command, when to use it and when not, install, Verified (the checks, as observed), and Sources with an entry for every rule of the contract, the eval record removed; covers US4-AS1–AS3, FR-015, SC-004
 - [ ] T014 [US4] Close US4 with review
 
