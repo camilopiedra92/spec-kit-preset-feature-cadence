@@ -104,7 +104,10 @@ else holds the whole feature against the spec.
 
 **Decision**: each task is committed when its cases pass, its message
 starting with the task id; each fix with its finding's regression test. A
-story's diff is the range since the previous close's commit (EC-006).
+story's diff runs from the parent of its first task's commit to the last
+commit before its review (EC-006). Amended during the US2 review: "since the
+previous close's commit" had no base for the first story, and a close makes
+no commit of its own.
 
 **Rationale**: a story's review needs that story's diff. Superpowers commits
 per task; 1.2.0 needed a throwaway git index to take a diff without commits.

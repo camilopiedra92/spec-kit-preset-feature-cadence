@@ -187,9 +187,10 @@ refers to, and see the checks fail naming it.
   the whole-branch review.
 - **EC-005**: The second fix round still fails: the fix is undone, so the
   checks are green, and the finding is on the owner's list.
-- **EC-006**: A story's diff cannot be taken because its tasks were not
-  committed separately from the previous story's: the review takes the diff
-  since the previous story's close commit.
+- **EC-006**: A story's tasks were not committed separately from the previous
+  story's: the review takes the diff from the parent of the first commit
+  holding the story's work, which may include the end of the previous story's.
+  The first story's diff starts at the branch's base the same way.
 
 ## Requirements *(mandatory)*
 
@@ -245,7 +246,8 @@ refers to, and see the checks fail naming it.
   the changelog MUST describe the move from 1.2.0.
 - **FR-016**: `/speckit-implement` MUST commit each task when its cases pass,
   its message starting with the task's id, and each fix with its regression
-  test, so that a story's diff is the range since the previous close's commit.
+  test, so that a story's diff runs from the parent of its first task's
+  commit to the last commit before its review.
 
 ### Key Entities
 
