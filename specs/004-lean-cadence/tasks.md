@@ -79,7 +79,7 @@ converge hands back to it.
 - [X] T008 [US3] Add "The feature's close" to commands/speckit.implement.md, to the contract's rows for FR-008–FR-011, keeping the whole fragment ≤ 70 lines, with its anchor rows; covers US3-AS1–AS6, EC-004
 - [X] T009 [US3] Rewrite commands/speckit.converge.md to the contract's § speckit.converge rows, ≤ 12 lines, with its anchor rows; covers US3-AS7, FR-012
 - [X] T010 [US3] Remove the speckit.specify and speckit.plan entries from preset.yml, delete commands/speckit.specify.md and commands/speckit.plan.md and their tests/anchors.tsv rows, and rewrite the three remaining descriptions and the preset description in preset.yml; covers FR-013
-- [ ] T011 [US3] Close US3 with review
+- [X] T011 [US3] Close US3 with review
 
 **Checkpoint**: the preset composes as three fragments.
 
